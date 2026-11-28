@@ -27,6 +27,36 @@ namespace CoreOCROnnx.SDK
         public string LicenseState { get; set; }
 
         /// <summary>
+        /// 授权类型，例如 Trial、LimitedTrial 或 Formal。
+        /// </summary>
+        [JsonProperty("license_type")]
+        public string LicenseType { get; set; }
+
+        /// <summary>
+        /// 授权文件规定的每图 OCR 文本块上限。
+        /// </summary>
+        [JsonProperty("ocr_max_text_blocks")]
+        public int? OcrMaxTextBlocks { get; set; }
+
+        /// <summary>
+        /// 授权类型的中文显示名称。
+        /// </summary>
+        [JsonIgnore]
+        public string LicenseTypeName
+        {
+            get
+            {
+                switch (LicenseType)
+                {
+                    case "Trial": return "试用授权";
+                    case "LimitedTrial": return "有限试用授权";
+                    case "Formal": return "正式授权";
+                    default: return string.IsNullOrWhiteSpace(LicenseType) ? "-" : LicenseType;
+                }
+            }
+        }
+
+        /// <summary>
         /// 客户信息
         /// </summary>
         [JsonProperty("customer")]

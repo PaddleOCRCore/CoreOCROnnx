@@ -23,6 +23,47 @@ public class HomeControllerTests
         Assert.Equal("request-code", ReadStringProperty(result.Data, "requestCode"));
     }
 
+    [Theory]
+    [InlineData("Trial", 0, "试用授权", null)]
+    [InlineData("Formal", 0, "正式授权", null)]
+    [InlineData("LimitedTrial", 5, "有限试用授权", "5 个/图")]
+    [InlineData("LimitedTrial", null, "有限试用授权", "未提供")]
+    public void GetLicenseStatus_ReturnsLicenseTypeAndApplicableLimit(
+        string licenseType, int? maxTextBlocks, string displayName, string? limitText)
+    {
+        var raw = new Newtonsoft.Json.Linq.JObject
+        {
+            ["activated"] = true,
+            ["license_type"] = licenseType
+        };
+        if (maxTextBlocks.HasValue)
+        {
+            raw["ocr_max_text_blocks"] = maxTextBlocks.Value;
+        }
+
+        LicenseStatus status = raw.ToObject<LicenseStatus>()!;
+        HomeController controller = CreateController(new FakeOcrService { Status = status });
+
+        ApiResult result = GetApiResult(controller.GetLicenseStatus());
+        Assert.Equal(System.Net.HttpStatusCode.OK, result.Status);
+        var data = Newtonsoft.Json.Linq.JObject.FromObject(result.Data);
+        var module = Assert.Single(data["modules"]!);
+        Assert.Equal(licenseType, (string?)module["LicenseType"]);
+        Assert.Equal(displayName, (string?)module["LicenseTypeName"]);
+        Assert.Equal(maxTextBlocks, (int?)module["OcrMaxTextBlocks"]);
+
+        string summary = (string)data["statusText"]!;
+        Assert.Contains($"授权类型: {displayName}", summary);
+        if (limitText == null)
+        {
+            Assert.DoesNotContain("OCR 文本块限制数", summary);
+        }
+        else
+        {
+            Assert.Contains($"OCR 文本块限制数: {limitText}", summary);
+        }
+    }
+
     [Fact]
     public async Task UploadLicense_ReturnsBadResultWhenFileMissing()
     {
@@ -104,6 +145,8 @@ public class HomeControllerTests
 
         public string Error { get; init; } = string.Empty;
 
+        public LicenseStatus? Status { get; init; }
+
         public bool ActivateLicense(string licenseFile)
         {
             Calls.Add(nameof(ActivateLicense));
@@ -125,7 +168,7 @@ public class HomeControllerTests
         public LicenseStatus GetLicenseStatusInfo()
         {
             Calls.Add(nameof(GetLicenseStatusInfo));
-            return new LicenseStatus { Activated = ActivateLicenseResult };
+            return Status ?? new LicenseStatus { Activated = ActivateLicenseResult };
         }
 
         public string GetError()

@@ -211,6 +211,9 @@ namespace CoreOCROnnx.WebApi.Controllers
                 ProductName = status?.ProductName,
                 Customer = status?.Customer,
                 LicenseId = status?.LicenseId,
+                LicenseType = status?.LicenseType,
+                LicenseTypeName = status?.LicenseTypeName,
+                OcrMaxTextBlocks = status?.OcrMaxTextBlocks,
                 ProductVersion = status?.Product_Version,
                 Platforms = status?.Platforms == null || status.Platforms.Count == 0 ? string.Empty : string.Join(", ", status.Platforms),
                 Products = LicenseModuleName,
@@ -254,6 +257,12 @@ namespace CoreOCROnnx.WebApi.Controllers
                     lines.Add($"客户信息: {DisplayValue(result.Customer)}");
                     lines.Add($"授权编号: {DisplayValue(result.LicenseId)}");
                     lines.Add($"授权版本: {DisplayValue(result.ProductVersion)}");
+                    lines.Add($"授权类型: {DisplayValue(result.LicenseTypeName)}");
+                    if (result.LicenseType == "LimitedTrial")
+                    {
+                        string limit = result.OcrMaxTextBlocks is > 0 ? $"{result.OcrMaxTextBlocks} 个/图" : "未提供";
+                        lines.Add($"OCR 文本块限制数: {limit}（适用于 GPU 及 Linux CPU）");
+                    }
                     lines.Add($"授权平台: {DisplayValue(result.Platforms)}");
                     lines.Add($"授权产品: {DisplayValue(result.Products)}");
                     lines.Add($"GPU权限: {(result.AllowGpu ? "允许" : "不允许")}");
@@ -345,6 +354,9 @@ namespace CoreOCROnnx.WebApi.Controllers
             public string? ProductName { get; set; }
             public string? Customer { get; set; }
             public string? LicenseId { get; set; }
+            public string? LicenseType { get; set; }
+            public string? LicenseTypeName { get; set; }
+            public int? OcrMaxTextBlocks { get; set; }
             public string? ProductVersion { get; set; }
             public string? Platforms { get; set; }
             public string? Products { get; set; }

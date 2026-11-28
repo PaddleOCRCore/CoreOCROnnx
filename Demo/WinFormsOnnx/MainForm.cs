@@ -163,6 +163,12 @@ namespace WinFormsApp
             builder.AppendLine($"产品名称: {(string.IsNullOrWhiteSpace(status.ProductName) ? "-" : status.ProductName)}");
             builder.AppendLine($"授权编号: {(string.IsNullOrWhiteSpace(status.LicenseId) ? "-" : status.LicenseId)}");
             builder.AppendLine($"授权版本: {(string.IsNullOrWhiteSpace(status.Product_Version) ? "-" : status.Product_Version)}");
+            builder.AppendLine($"授权类型: {status.LicenseTypeName}");
+            if (status.LicenseType == "LimitedTrial")
+            {
+                string limit = status.OcrMaxTextBlocks is > 0 ? $"{status.OcrMaxTextBlocks} 个/图" : "未提供";
+                builder.AppendLine($"OCR 文本块限制数: {limit}（适用于 GPU 及 Linux CPU）");
+            }
             builder.AppendLine($"授权状态描述: {(string.IsNullOrWhiteSpace(status.LicenseState) ? "-" : status.LicenseState)}");
             builder.AppendLine($"GPU权限: {(status.AllowGpu ? "允许" : "不允许")}");
             builder.AppendLine($"设备绑定: {(status.MachineBound ? "已绑定" : "未绑定")}");
@@ -218,7 +224,7 @@ namespace WinFormsApp
                         case 0:
                             OCREngine.det_infer = "PP-OCRv6_tiny_det.onnx";//OCR V6检测模型
                             OCREngine.rec_infer = "PP-OCRv6_tiny_rec.onnx";//OCR V6识别模型
-                            OCREngine.cls_infer = "ch_PP-LCNet_x1_0_textline_ori_cls_server.onnx";
+                            OCREngine.cls_infer = "ch_PP-LCNet_x0_25_textline_ori_cls_mobile.onnx";
                             OCREngine.keys = "ppocrv6tiny_dict.txt";
                             break;
                         case 1:
