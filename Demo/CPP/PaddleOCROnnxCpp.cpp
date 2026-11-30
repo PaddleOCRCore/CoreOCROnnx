@@ -51,13 +51,13 @@ int main()
     GetCurrentDirectoryA(MAX_PATH, path);
     string det_infer(path);
     //请将PaddleOCRRuntime下面所有文件复制到c++的生成Release运行目录
-    det_infer += "/models/ch_PP-OCRv5_mobile_det.onnx";
+    det_infer += "/models/PP-OCRv6_tiny_det.onnx";
     string rec_infer(path);
-    rec_infer += "/models/ch_PP-OCRv5_rec_mobile_infer.onnx";
+    rec_infer += "/models/PP-OCRv6_tiny_rec.onnx";
     string cls_infer(path);
-    cls_infer += "/models/ch_ppocr_mobile_v2.0_cls_infer.onnx";
+    cls_infer += "/models/ch_PP-LCNet_x0_25_textline_ori_cls_mobile.onnx";
     string keys(path);
-    keys += "/models/ppocrv5_dict.txt";
+    keys += "/models/ppocrv6tiny_dict.txt";
     OCRParameter parameter;
     parameter.use_gpu = false;//是否使用GPU
     parameter.cpu_threads = 8;//CPU预测时的线程数，默认8
