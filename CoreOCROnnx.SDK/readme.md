@@ -38,10 +38,12 @@ dotnet add package CoreOCRRuntime.Onnx.CPU.win-x64
 | `CoreOCRRuntime.Onnx.CPU.linux-x64` | Linux x64 | CPU |
 | `CoreOCRRuntime.DirectML.win-x64` | Windows x64 | DirectML GPU |
 | `CoreOCRRuntime.DirectML.win-x86` | Windows x86 | DirectML GPU |
-| `CoreOCRRuntime.OpenVino.CPU.win-x64` | Windows x64 | CPU |
-| `CoreOCRRuntime.OpenVino.GPU.win-x64` | Windows x64 | Intel GPU |
+| `CoreOCRRuntime.OpenVino.win-x64` | Windows x64 | CPU、Intel GPU |
+| `CoreOCRRuntime.OpenVino.linux-x64` | Linux x64 | CPU、Intel GPU |
 | `CoreOCRRuntime.TensorRT.GPU.win-x64` | Windows x64 | NVIDIA GPU |
 | `CoreOCRRuntime.TensorRT.GPU.linux-x64` | Linux x64 | NVIDIA GPU |
+
+从旧版 Windows OpenVINO CPU 或 GPU 包迁移时，将原包引用替换为 `CoreOCRRuntime.OpenVino.win-x64`。Windows 和 Linux 统一包都通过 `use_gpu` 选择 CPU 或 Intel GPU。Windows CPU 模式免费，Linux CPU 模式需要激活许可证，两平台的 GPU 模式均需 GPU 授权。
 
 不要在同一应用中同时安装多个后端运行时包，否则同名原生库可能产生冲突。TensorRT 运行时还要求兼容的 NVIDIA 驱动、CUDA 和 TensorRT 环境。
 

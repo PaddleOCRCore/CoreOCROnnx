@@ -15,6 +15,8 @@ python WindowsCpuDemo.py
 
 使用 64 位 Python。下载所需的 Windows x64 GPU 后端（DirectML、OpenVINO GPU 或 TensorRT GPU），将 `PaddleOCROnnx.dll` 和同包的依赖文件放到脚本旁的 `runtime` 目录。切换后端时，整套替换该目录下的运行时文件。TensorRT 所需的外部依赖见仓库主文档。[运行时下载](https://github.com/PaddleOCRCore/CoreOCROnnx/releases) · [后端与依赖说明](../../README.md)
 
+选择 OpenVINO 时，使用统一包 `CoreOCRRuntime.OpenVino.win-x64` 的原生文件。脚本中的 `use_gpu=True` 会选择 Intel GPU。
+
 将 GPU 许可证保存为 `models/paddleoce.lic`，把脚本中用到的模型和字典放到 `models` 目录。若使用后端专用格式，请在脚本中修改相应的模型路径。
 
 ```bash

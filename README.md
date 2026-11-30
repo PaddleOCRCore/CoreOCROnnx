@@ -1,82 +1,109 @@
 [<img src="https://img.shields.io/badge/Language-简体中文-red.svg">](README.md) [<img src="https://img.shields.io/badge/Language-English-blue.svg">](README_EN.md)
-# CoreOCR离线OCR组件，支持onnx及yolo,支持C#/C++/java/Python/Go语言开发
+# CoreOCR 离线 OCR 与 YOLO 推理组件
 <p align="center">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache%202-dfd.svg"></a>
     <a href="https://github.com/PaddleOCRCore/CoreOCROnnx/releases"><img src="https://github.com/PaddleOCRCore/CoreOCROnnx?color=ffa"></a>
     <a href="https://github.com/PaddleOCRCore/CoreOCROnnx/stargazers"><img src="https://img.shields.io/github/stars/PaddleOCRCore/CoreOCROnnx?color=ccf"></a>
 </p>
 
-## 一、简介
-免费离线极速版OCR组件，支持 ONNX Runtime、DirectML、OpenVINO 和 TensorRT 后端。不同后端的设备、平台及授权要求不同；应用只需选择一个与目标环境匹配的运行时包。支持C#/C++/java/Python/Go语言开发及多线程并发。
+## 简介
+CoreOCR 提供离线 PaddleOCR 文字识别和 YOLO 目标检测，支持 ONNX Runtime、DirectML、OpenVINO 和 TensorRT 后端及多线程并发。支持 C#、C++、Java、Python、Go 和易语言。
 喜欢的请给本项目点一个免费的Star
 
 支持最新PP-OCRv6/PP-OCRv5模型，向下兼容V4/V3模型
 
 Paddle推理库版本请移步：[PaddleOCRCore/PaddleOCRApi](https://github.com/PaddleOCRCore/PaddleOCRApi)
 
-支持YOLO模型
+[.NET 快速开始](#net-快速开始) · [Python 快速开始](#python-快速开始) · [示例与 Web API](#示例与-web-api) · [NuGet 后端与部署](#nuget-后端与部署) · [TensorRT 安装](#tensorrt-安装) · [OCR 性能测试](#ocr-性能测试) · [更新日志](#更新日志)
 
-# 本项目 OCR 后端性能测试报告
+## .NET 快速开始
 
-## 测试说明
-- 测试图片：洗发水图
-- 每个后端测试循环：50 次的平均时间
-- 初始化预热：benchmark 固定执行 2 次，不计入上述测试循环
-- 推理线程参数：8；所有选中后端使用同一参数
-- 方向分类（cls）：已开启；mostAngle=true
-- 其他处理耗时：全流程减去检测、方向分类和文字识别耗时，包含裁剪、旋转、结果组装与排序等开销
-- CPU 后端强制 `use_gpu=false`；GPU 后端固定使用设备 0
-- 本报告仅测试 OCR，不初始化或测试 YOLO 模型
+### 安装 NuGet 包
 
-## 测试环境
-
-- 操作系统：Microsoft Windows 11 专业版
-- GPU：NVIDIA GeForce RTX 5070 Ti
-
-## Windows11测试结果
-
-| 后端 | 设备 | 状态 | 检测平均 ms | 方向分类平均 ms | 文字识别平均 ms | 其他处理平均 ms | 全流程平均 ms | 每秒图片数 | 相对最快 |
-|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
-| ONNX CPU x86 | CPU | 通过 | 25.645 | 55.332 | 87.532 | 1.037 | 169.547 | 5.90 | 8.62x | 
-| ONNX CPU x64 | CPU | 通过 | 10.482 | 19.057 | 35.944 | 0.826 | 66.308 | 15.08 | 3.37x | 
-| ONNX DirectML x86 | GPU | 通过 | 6.846 | 19.425 | 84.069 | 1.015 | 111.356 | 8.98 | 5.66x | 
-| ONNX DirectML x64 | GPU | 通过 | 10.050 | 22.671 | 165.500 | 0.974 | 199.195 | 5.02 | 10.13x |
-| OpenVINO CPU x64 | CPU | 通过 | 35.467 | 26.214 | 120.258 | 0.923 | 182.862 | 5.47 | 9.30x | 
-| OpenVINO GPU x64 | GPU | 通过 | 19.607 | 20.369 | 59.206 | 0.948 | 100.130 | 9.99 | 5.09x | 
-| TensorRT GPU x64 | GPU | 通过 | 3.715 | 3.172 | 11.325 | 1.454 | 19.665 | 50.85 | 1.00x | 
-
-## Ubuntu24.04测试结果
-
-| 后端 | 设备 | 状态 | 检测平均 ms | 方向分类平均 ms | 文字识别平均 ms | 其他处理平均 ms | 全流程平均 ms | 每秒图片数 | 相对最快 |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| ONNX CPU x64 | CPU | 通过 | 11.223901 | 15.613500 | 47.821556 | 0.690671 | 75.349628 | 13.271466 | 0.529618 |
-| OpenVINO CPU x64 | CPU | 通过 | 24.259921 | 30.524850 | 86.820052 | 0.666809 | 142.271632 | 7.028808 | 1.000000 |
-| TensorRT GPU x64 | GPU | 通过 | 3.465908 | 3.236874 | 12.451773 | 1.618670 | 20.773225 | 48.138890 | 0.146011 | 
-
-## 二、运行环境
-项目运行环境为VS2022+.net10.0：
-
-核心文件 `PaddleOCROnnx.dll`（Linux 为 `PaddleOCROnnx.so`）是 C++ 动态链接库。其 CPU/GPU 能力取决于所使用的后端运行时包；应用进程的平台和架构必须与运行时包一致。
-
-### 运行时包下载
-
-推荐通过 [NuGet](https://www.nuget.org/packages?q=CoreOCRRuntime) 安装。C# 应用通常需要：
-
-1. `CoreOCROnnx.SDK`：C# 接口、数据模型和服务实现。
-2. 一个 `CoreOCRRuntime.*`：与目标操作系统、进程架构和推理设备匹配的原生运行时包。
-
-> 一个应用只能安装一个 runtime 包。多个包包含同名的 `PaddleOCROnnx.dll` 或 `PaddleOCROnnx.so`，同时引用会互相覆盖。需要发布多个后端时，请使用不同项目配置或独立发布目录。
-
-例如，Windows x64 CPU 项目可执行：
+在控制台项目的 `.csproj` 所在目录运行以下命令。示例使用 Windows x64 CPU 运行时及随包的 PP-OCRv6 tiny 模型。
 
 ```bash
 dotnet add package CoreOCROnnx.SDK
 dotnet add package CoreOCRRuntime.Onnx.CPU.win-x64
 ```
 
-本仓库源码已经通过项目引用使用 `CoreOCROnnx.SDK`，WebApi 项目只需保留一个所需的 `CoreOCRRuntime.*` 包引用。
+Linux x64 的 CPU 应用使用 `CoreOCRRuntime.Onnx.CPU.linux-x64`。GPU 应用按目标平台和设备选择相应的运行时包。Linux 或 GPU 应用需在初始化前激活许可证。[NuGet 后端与部署](#nuget-后端与部署)
 
-#### Runtime 包列表
+### C# OCR 示例
+
+将以下代码保存到控制台项目的 `Program.cs`，把 `input.jpg` 放在项目目录后运行 `dotnet run`。示例从构建输出的 `models` 目录读取模型和配套字典。
+
+```csharp
+using System;
+using System.IO;
+using CoreOCROnnx.SDK;
+
+string models = Path.Combine(AppContext.BaseDirectory, "models");
+var ocr = new OCRService();
+
+ocr.Init(new InitParamater
+{
+    det_infer = Path.Combine(models, "PP-OCRv6_tiny_det.onnx"),
+    cls_infer = Path.Combine(models, "ch_PP-LCNet_x0_25_textline_ori_cls_mobile.onnx"),
+    rec_infer = Path.Combine(models, "PP-OCRv6_tiny_rec.onnx"),
+    keyFile = Path.Combine(models, "ppocrv6tiny_dict.txt"),
+    paraType = EnumParaType.Class,
+    ocrpara = OCRParameter.CreateDefault()
+});
+
+try
+{
+    OCRResult result = ocr.Detect(File.ReadAllBytes("input.jpg"));
+    Console.WriteLine(result.StrRes);
+}
+finally
+{
+    ocr.FreeEngine();
+}
+```
+
+批量识别可以复用同一个已初始化的引擎，处理结束后再调用 `FreeEngine`。完整 JSON 结果可以通过 `result.JsonText` 获取。[.NET SDK 文档](./CoreOCROnnx.SDK/readme.md)
+
+## Python 快速开始
+
+使用 64 位 Python 3.9 或以上版本。PyPI 提供 Windows x64 和 Linux x86_64 的 CPU 运行时，Linux 需要 glibc 2.39 或以上版本。[PyPI 项目页](https://pypi.org/project/coreocr/)
+
+```bash
+python -m pip install coreocr
+```
+
+将代码保存为 `ocr_demo.py`，把 `input.jpg` 放在当前目录，再运行 `python ocr_demo.py`。首次初始化会按需下载 PP-OCRv6 tiny 模型和配套字典，缓存齐全后可离线运行。
+
+```python
+from coreocr import CoreOCROnnx
+
+CoreOCROnnx.Init()
+try:
+    result = CoreOCROnnx.Detect("input.jpg")
+    print(result["strRes"])
+finally:
+    CoreOCROnnx.FreeEngine()
+```
+
+可通过 `result["textBlocks"]` 逐行处理识别结果。已有本地模型时，可以使用 `CoreOCROnnx.Init({"models_root": "./models"})`。[Python OCR、YOLO 和 Windows GPU 示例](./Demo/Python/README.md)
+
+## 示例与 Web API
+
+- [C# WinForms](./Demo/WinFormsOnnx)
+- [C++](./Demo/CPP)
+- [Go](./Demo/GoDemo)
+- [Python](./Demo/Python/README.md)
+- [Web API 部署与接口文档](./CoreOCROnnx.WebApi/README.md)
+
+<img src="./CoreOCROnnx.SDK/OCRRuntime/ocrDemo.png" width="800px;" alt="WinForms OCR 示例" />
+
+## NuGet 后端与部署
+
+构建本仓库需要 Visual Studio 2022 或更新版本以及 .NET 10 SDK。原生运行库在 Windows 为 `PaddleOCROnnx.dll`，在 Linux 为 `PaddleOCROnnx.so`。应用进程的操作系统和架构必须与运行时包匹配。
+
+### 运行时包列表
+
+C# 应用使用 `CoreOCROnnx.SDK` 和一个匹配目标环境的运行时包。本仓库的 Web API 已通过项目引用使用 SDK，可以直接选择运行时包。不同后端使用同名原生库，分别发布到独立目录。[NuGet 运行时包](https://www.nuget.org/packages?q=CoreOCRRuntime)
 
 | NuGet 包 | 平台/架构 | 推理设备 | 主要模型格式 | License 要求 |
 | --- | --- | --- | --- | --- |
@@ -85,8 +112,8 @@ dotnet add package CoreOCRRuntime.Onnx.CPU.win-x64
 | `CoreOCRRuntime.Onnx.CPU.linux-x64` | Linux x64 | CPU | `.onnx` | 需要 |
 | `CoreOCRRuntime.DirectML.win-x86` | Windows x86 | DirectML GPU，也可使用 CPU | `.onnx` | CPU 不需要；GPU 需要 |
 | `CoreOCRRuntime.DirectML.win-x64` | Windows x64 | DirectML GPU，也可使用 CPU | `.onnx` | CPU 不需要；GPU 需要 |
-| `CoreOCRRuntime.OpenVino.CPU.win-x64` | Windows x64 | CPU | `.onnx`、`.xml` + `.bin` | 不需要 |
-| `CoreOCRRuntime.OpenVino.GPU.win-x64` | Windows x64 | Intel GPU，也包含 CPU 插件 | `.onnx`、`.xml` + `.bin` | CPU 不需要；GPU 需要 |
+| `CoreOCRRuntime.OpenVino.win-x64` | Windows x64 | CPU、Intel GPU | `.onnx`、`.xml` + `.bin` | CPU 免费，GPU 需要授权 |
+| `CoreOCRRuntime.OpenVino.linux-x64` | Linux x64 | CPU、Intel GPU | `.onnx`、`.xml` + `.bin` | CPU 和 GPU 均需激活，GPU 需要相应授权 |
 | `CoreOCRRuntime.TensorRT.GPU.win-x64` | Windows x64 | NVIDIA GPU | `.onnx`、`.engine`、`.plan` | 需要 GPU 授权 |
 | `CoreOCRRuntime.TensorRT.GPU.linux-x64` | Linux x64 | NVIDIA GPU | `.onnx`、`.engine`、`.plan` | 需要 GPU 授权 |
 
@@ -94,42 +121,29 @@ dotnet add package CoreOCRRuntime.Onnx.CPU.win-x64
 
 - 通用 CPU 部署或希望减少外部依赖：选择对应平台的 ONNX Runtime CPU 包。
 - Windows 上使用 AMD、Intel 或 NVIDIA GPU：选择 DirectML 包。
-- Windows Intel CPU 或 Intel GPU：选择对应的 OpenVINO 包。
+- Windows 和 Linux 上使用 OpenVINO 部署 CPU 或 Intel GPU 推理时，按操作系统选择对应的 OpenVINO 包。
 - Windows/Linux NVIDIA GPU 且性能优先：选择 TensorRT 包。
 
 Runtime 包附带 PP-OCRv6 ONNX 示例模型、识别字典和相关资源，安装或发布后可在应用输出目录中找到，也可以替换为自己的兼容模型。Windows 包还提供 License 申请码工具；Linux 请通过 SDK 的 `GetLicenseRequestCode()` 获取申请码。发布时请保留实际使用的模型和字典文件。
 
-#### 授权与原生依赖
+### 授权与原生依赖
 
 - Windows CPU 模式免费，不需要激活 License。
 - Windows GPU 模式（DirectML、OpenVINO GPU、TensorRT）需要激活允许 GPU 的 License。
 - Linux 无论使用 CPU 还是 GPU 都需要激活 License；NuGet 包不包含已激活的商业 License。
 - 需要授权时，请在最终部署机器上获取申请码，并前往 [CoreOCR 在线授权](http://ocr.axinw.com) 申请匹配当前机器、平台和产品版本的 License。
-- DirectML/OpenVINO 的依赖文件由对应 runtime 包带入输出目录，请勿只复制 `PaddleOCROnnx.dll`。
-- TensorRT runtime 包不包含 NVIDIA TensorRT、CUDA 和显卡驱动，目标机器需另行安装 TensorRT 11.1、CUDA 12.9 Runtime 及兼容驱动。
+- DirectML/OpenVINO 的依赖文件由对应 runtime 包带入输出目录。手动部署时，请复制完整的运行时文件。
+- TensorRT 部署需要 TensorRT 11.1、CUDA 12.9 和兼容的 NVIDIA 驱动。[TensorRT 安装](#tensorrt-安装)
 
 需要手动部署原生文件时，可从 [GitHub Releases](https://github.com/PaddleOCRCore/CoreOCROnnx/releases) 下载对应版本。必须复制压缩包内的完整后端依赖，不能混用不同后端或不同架构的文件。
 
-### Python 示例
-
-提供 Windows 免费 CPU、Windows GPU 和 Linux CPU 三个独立 Python 示例。CPU 使用 pip 安装的 `coreocr`，GPU 通过替换运行时 DLL 选择后端。[Python 示例](./Demo/Python/README.md)
-
-### [WebApi接口文档](./PaddleOCROnnxApi/README.md)
-WebApi部署后可供前端调用。
-
-### WinFormDemo预览：
-
-<img src="./CoreOCROnnx.SDK/OCRRuntime/ocrDemo.png" width="800px;" />
-
-依赖库列表参考：
-
-## 三、调用参数说明
+## 调用参数
 | 参数名称                     | 默认值 | 值说明                                                                                   |
 | ---------------------------- | ------ | ---------------------------------------------------------------------------------------- |
 | det_model_dir                | -      | 检测模型inference model地址                                                              |
 | cls_model_dir                | -      | 方向分类器inference model地址                                                            |
 | rec_infer                    | -      | 文字识别模型inference model地址                                                          |
-| keys                         | -      | 文字识别字典文件,V5和V4的不通用                                                          |
+| keys                         | -      | 与识别模型配套的字典文件。PP-OCRv6 tiny 使用 `ppocrv6tiny_dict.txt`。 |
 | 通用参数                     | --     | -- |
 | cpu_mem                      | 4000   | CPU内存占用上限，单位MB。-1表示不限制                                                    |
 | cpu_math_library_num_threads | 10     | CPU预测时的线程数，在机器核数充足的情况下，该值越大，预测速度越快                        |
@@ -203,165 +217,57 @@ Paddle_API bool CALL_CONV YoloInitJson(const char* modelPath, const char* parame
 - `parameterjson`：YOLO 初始化参数 JSON 字符串。
 - 返回值：成功返回 `true`，失败返回 `false`；错误信息可通过 `GetError` 获取。
 
-## 四、OpenVINO 后端说明
+## TensorRT 安装
 
-当前 C# WebApi/WinForms 仍然通过 `PaddleOCROnnx.dll` 调用 CoreOCR 运行时。ONNX Runtime 后端和 OpenVINO 后端的 DLL 文件名相同，导出的 C API 函数名、调用约定和参数保持一致，C# 端的 `DllImport` 声明通常不需要修改，只需要按需替换对应后端的运行时包。
+TensorRT 后端需要 **TensorRT 11.1 + CUDA 12.9**。部署环境为 Windows 或 Linux x64，需使用 NVIDIA GPU、兼容 CUDA 12.9 的驱动和允许 GPU 推理的许可证。
 
-OpenVINO 后端支持：
+| 依赖 | NVIDIA 官方下载 |
+| --- | --- |
+| TensorRT 11.1.0.106 | [Windows x64（ZIP）](https://developer.download.nvidia.com/compute/machine-learning/tensorrt/11.1.0/zip/TensorRT-Enterprise-11.1.0.106-Windows-amd64-cuda-12.9-Release-external.zip) · [Linux x86_64（TAR.ZST）](https://developer.download.nvidia.com/compute/machine-learning/tensorrt/11.1.0/tars/TensorRT-Enterprise-11.1.0.106-Linux-x86_64-cuda-12.9-Release-external.tar.zst) |
+| CUDA 12.9 | [CUDA 12.9.2 下载页](https://developer.nvidia.com/cuda-12-9-2-download-archive) |
 
-- PaddleOCR：检测、方向分类、文字识别
-- YOLO：detect、pose、classification、seg、obb 以及现有 Tensor 接口
+1. 安装 CUDA 12.9，解压对应平台的 TensorRT 压缩包，并选择同平台的 `CoreOCRRuntime.TensorRT.GPU.win-x64` 或 `CoreOCRRuntime.TensorRT.GPU.linux-x64`。
+2. Windows 将 TensorRT 的 DLL 目录加入应用进程的 `PATH`，或将 DLL 与 `PaddleOCROnnx.dll` 放在同一运行目录。确保可加载 `nvinfer_11.dll`、`nvonnxparser_11.dll`、配套的 builder resource DLL 和 CUDA 运行库。
+3. Linux 将 TensorRT 的 `lib` 目录加入系统动态库搜索路径或 `LD_LIBRARY_PATH`。确保可加载 `libnvinfer.so.11`、`libnvonnxparser.so.11`、配套的 builder resource 库和 CUDA 运行库。
 
-OpenVINO 后端的 GPU 表示 OpenVINO Intel GPU，不是 CUDA，也不是 DirectML。
+## OCR 性能测试
 
-### 部署文件
+### 测试说明
 
-部署 OpenVINO 后端时不要只复制 `PaddleOCROnnx.dll`，需要将 OpenVINO 运行时包中的依赖文件一起复制到 C# 程序运行目录。
+- 模型为 PP-OCRv6 tiny。
+- 测试图片为同一张洗发水图。
+- 每个后端先执行 2 次初始化预热，再循环 60 次，取后 50 次统计。
+- 推理线程参数为 8。
+- 方向分类（cls）已开启，`mostAngle=true`。
+- 其他耗时为全流程减去检测、方向分类和文字识别耗时，包括裁剪、旋转、结果组装与排序。
+- CPU 后端使用 `use_gpu=false`，GPU 后端使用设备 0。
+- 测试范围为单张图片的 OCR。FPS 按 `1000 / 整图平均耗时（ms）` 换算。「相对最快耗时」表示平台内相对最低平均耗时的倍数，保留两位小数。
 
-CPU 版至少包含：
+### 测试环境
 
-```text
-PaddleOCROnnx.dll
-openvino.dll
-openvino_c.dll
-openvino_intel_cpu_plugin.dll
-openvino_ir_frontend.dll
-openvino_onnx_frontend.dll
-plugins.xml
-```
+- 操作系统为 Windows 11 和 Ubuntu 24.04 LTS，CPU 均为 Intel Core Ultra 7 265K。
+- 两份报告均记录了 NVIDIA GeForce RTX 5070 Ti。Windows 报告还列出了 Intel Graphics。TensorRT 使用 NVIDIA GPU，OpenVINO GPU 使用 Intel GPU。
 
-如果发布包包含 GPU 插件，还会包含：
+### Windows 11 测试结果
 
-```text
-openvino_intel_gpu_plugin.dll
-cache.json
-```
+| 后端 | 设备 | 状态 | 整图平均 ms | P50 ms | P95 ms | FPS | 检测 ms | 方向分类 ms | 识别 ms | 其他 ms | 相对最快耗时 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| TensorRT GPU x64 | GPU | 通过 | 19.68 | 20.1 | 21.82 | 50.82 | 2.77 | 3.81 | 12.32 | 0.78 | 1.00x |
+| ONNX CPU x64 | CPU | 通过 | 27.63 | 27.48 | 28.73 | 36.2 | 8.6 | 5.8 | 12.49 | 0.73 | 1.41x |
+| ONNX CPU x86 | CPU | 通过 | 71.22 | 70.23 | 78.92 | 14.04 | 22.04 | 11.42 | 36.91 | 0.86 | 3.63x |
+| OpenVINO CPU x64 | CPU | 通过 | 26.2 | 25.96 | 28.14 | 38.17 | 5.55 | 4.86 | 15.09 | 0.7 | 1.34x |
+| OpenVINO GPU x64 | GPU | 通过 | 66.14 | 66.03 | 68.11 | 15.12 | 17.61 | 7.23 | 40.52 | 0.77 | 3.37x |
+| ONNX DirectML x64 | GPU | 通过 | 19.6 | 19.61 | 20.16 | 51.01 | 4.33 | 2.95 | 11.61 | 0.71 | 1.00x |
+| ONNX DirectML x86 | GPU | 通过 | 47.1 | 46.69 | 49.09 | 21.23 | 5.17 | 3.15 | 37.91 | 0.88 | 2.40x |
 
-包含 GPU 插件的 OpenVINO 包可同时支持 CPU/GPU。`use_gpu=false` 时走 CPU，`use_gpu=true` 时走 OpenVINO `GPU` 设备。未包含 GPU 插件的包如果传 `use_gpu=true` 会初始化失败。
+### Ubuntu 24.04 LTS 测试结果
 
-### 模型格式
-
-当前 OpenVINO 包包含的 frontend 为：
-
-```text
-ir
-onnx
-```
-
-因此当前项目支持两类模型路径：
-
-- ONNX：传入 `.onnx` 文件路径
-- OpenVINO IR：传入 `.xml` 文件路径，旁边必须有同名 `.bin`
-
-使用 OpenVINO IR 的 PaddleOCR 示例：
-
-```text
-det_infer = models\PP-OCRv5_mobile_det_ov\inference.xml
-cls_infer = models\PP-OCRv5_mobile_cls_ov\inference.xml
-rec_infer = models\PP-OCRv5_mobile_rec_ov\inference.xml
-keys      = models\keys.txt
-```
-
-注意：不要把模型目录直接传给 `Init` / `Initjson`。例如下面这种路径会失败：
-
-```text
-models\PP-OCRv5_mobile_det_ov
-```
-
-应传具体的 `.xml` 文件：
-
-```text
-models\PP-OCRv5_mobile_det_ov\inference.xml
-```
-
-如果错误信息中出现 `model format: ""`，通常表示传入的是目录或没有扩展名的路径。OpenVINO 无法从目录名判断模型格式。
-
-YOLO 的 `YoloInitJson` 同样支持传入 `.onnx` 或 OpenVINO IR 的 `.xml` 文件路径。
-
-### C# 端兼容性
-
-OpenVINO 后端保持以下导出函数不变：
-
-```text
-Init
-Initjson
-Detect
-DetectMat
-DetectByte
-DetectBase64
-FreeEngine
-GetError
-FreeResultBuffer
-YoloInitJson
-YoloDetect
-YoloDetectMat
-YoloDetectByte
-YoloDetectBase64
-YoloDetectTensor
-YoloDetectMatTensor
-YoloDetectByteTensor
-YoloDetectBase64Tensor
-YoloFreeTensor
-YoloFreeEngine
-```
-
-因此 C# 端主要需要确认：
-
-- DLL 和 OpenVINO 依赖文件在同一运行目录
-- 进程为 x64
-- IR 模型传入的是 `.xml` 文件路径，不是模型目录
-- GPU 参数的含义为 OpenVINO Intel GPU
-
-## 五、TensorRT 后端说明
-
-TensorRT 后端通过 `PaddleOCROnnx.dll` 提供 PaddleOCR 与 YOLO 推理，保持现有 C API、调用约定和 C# `DllImport` 声明不变。调用方需要替换 TensorRT 版 DLL 及其运行时依赖，不需要修改接口名称。
-
-### 环境要求
-
-- Windows 10/11 x64 或 Linux x64
-- 64 位应用进程，不支持 x86/Win32
-- NVIDIA GPU，不支持 CPU、Intel GPU、AMD GPU、DirectML 或 OpenVINO 设备
-- TensorRT 11.1
-- CUDA 12.9 Runtime
-- 与 CUDA 12.9 和目标 GPU 兼容的 NVIDIA 显卡驱动
-- C# WebApi/WinForms 项目必须以 x64 运行，不能使用 `Any CPU` 选择 32 位进程
-
-TensorRT 始终在 NVIDIA GPU 上执行。OCR 与 YOLO 初始化都会进行 GPU 授权检查。历史参数 `use_gpu` 仅为 ABI 兼容保留，设置为 `false` 不会切换到 CPU；`gpu_id` 用于选择 CUDA 设备，默认值为 `0`。
-
-### Windows 部署文件
-
-部署时不要只复制 `PaddleOCROnnx.dll`。需要将构建输出目录中的 TensorRT 11.1 和 CUDA 12.9 Runtime DLL 一起复制到 WebApi/WinForms 程序运行目录，其中至少包括：
-
-```text
-PaddleOCROnnx.dll
-nvinfer_11.dll
-nvonnxparser_11.dll
-nvinfer_builder_resource_*.dll
-cudart64_*.dll
-```
-
-实际发布时应以 TensorRT 构建输出目录中的 DLL 集合为准，并保持这些文件位于 `PaddleOCROnnx.dll` 同目录或系统可搜索路径中。缺少依赖时，C# 通常会报告无法加载 DLL 或找不到指定模块。
-
-### 模型格式与 engine 缓存
-
-TensorRT 后端支持以下模型路径：
-
-- `.onnx`：首次初始化时解析 ONNX、选择适合当前 GPU 的 CUDA tactic，并在模型同目录生成 `.fp32.engine` 缓存。
-- `.engine` / `.plan`：直接加载 TensorRT 序列化 engine，不再执行 ONNX 构建。
-
-第一次从 ONNX 初始化可能需要数十秒，并占用较多 GPU 显存；缓存生成后，后续初始化会直接加载 engine，启动速度更快。源 ONNX 文件更新后，旧缓存会自动失效并重新构建。模型目录必须允许当前进程写入，否则无法保存 engine 缓存。
-
-TensorRT engine 与生成它的 TensorRT 版本、操作系统、GPU 架构及构建配置相关，不是可跨机器任意复用的通用模型格式。更换 GPU、升级 TensorRT/CUDA 或修改动态输入范围后，应删除旧 `.engine` 并在目标机器上重新生成。直接传入 `.engine`/`.plan` 时，如果反序列化失败，初始化会直接返回失败，不会回退到 ONNX。
-
-### 与其他后端的区别
-
-| 后端 | 设备 | 常用模型格式 | `use_gpu=false` |
-| ---- | ---- | ------------ | --------------- |
-| ONNX Runtime CPU | CPU | `.onnx` | 使用 CPU |
-| DirectML | Windows AMD/Intel/NVIDIA GPU，也可使用 CPU | `.onnx` | 使用 CPU |
-| OpenVINO | CPU 或 Intel GPU，取决于插件 | `.onnx`、`.xml` + `.bin` | 使用 CPU |
-| TensorRT | 仅 NVIDIA GPU | `.onnx`、`.engine`、`.plan` | 仍使用 NVIDIA GPU |
-
+| 后端 | 设备 | 状态 | 整图平均 ms | P50 ms | P95 ms | FPS | 检测 ms | 方向分类 ms | 识别 ms | 其他 ms | 相对最快耗时 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| TensorRT GPU x64 | GPU | 通过 | 18.29 | 18.15 | 22.06 | 54.67 | 2.77 | 3.48 | 11.47 | 0.56 | 1.00x |
+| ONNX CPU x64 | CPU | 通过 | 35.03 | 34.88 | 36.53 | 28.54 | 10 | 7.04 | 17.41 | 0.59 | 1.92x |
+| OpenVINO CPU x64 | CPU | 通过 | 29.22 | 29.2 | 31.24 | 34.22 | 5.59 | 3.92 | 19.1 | 0.62 | 1.60x |
+| OpenVINO GPU x64 | GPU | 通过 | 101.21 | 100.29 | 108.61 | 9.88 | 21.48 | 10.16 | 68.85 | 0.72 | 5.53x |
 
 ## 开发交流群
 
@@ -376,6 +282,18 @@ TensorRT engine 与生成它的 TensorRT 版本、操作系统、GPU 架构及�
 <img src="./CoreOCROnnx.SDK/OCRRuntime/donate.jpg" width="300px;" />
 
 ## 更新日志
+
+### v4.3.0 `2026.11.30`
+
+- 重点优化原生推理库 `PaddleOCROnnx.dll`，大幅提升后端 OCR 识别速度。[性能测试](#ocr-性能测试)
+- 将 Windows OpenVINO 的 CPU 和 Intel GPU 运行时合并为一个包，并新增同样支持 CPU 和 Intel GPU 的 Linux x64 包。
+
+### v4.2.1 `2026.9.22`
+
+- 升级 OCR 运行库以加快识别，默认使用 8 个 CPU 推理线程，并允许配置 OCR 引擎实例数以提高并发吞吐量。
+- 支持中文模型和图片路径，可按需返回单字坐标。
+- 更新 C++、C#、Go、Python 和 WinForms 示例，改进 WinForms 批量识别的异步处理与日志输出。[GitHub 发布说明](https://github.com/PaddleOCRCore/CoreOCROnnx/releases/tag/v4.2.1)
+
 ### v4.1.0 `2026.7.15`
 - 增加后端TensorRT支持。
 ### v4.0.0 `2026.6.7`

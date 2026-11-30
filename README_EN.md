@@ -1,5 +1,5 @@
 [<img src="https://img.shields.io/badge/Language-简体中文-red.svg">](README.md) [<img src="https://img.shields.io/badge/Language-English-blue.svg">](README_EN.md)
-# CoreOCR Offline OCR Component with ONNX and YOLO Support for C#, C++, Java, Python, and Go
+# CoreOCR Offline OCR and YOLO Inference
 
 <p align="center">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache%202-dfd.svg"></a>
@@ -7,9 +7,9 @@
     <a href="https://github.com/PaddleOCRCore/CoreOCROnnx/stargazers"><img src="https://img.shields.io/github/stars/PaddleOCRCore/CoreOCROnnx?color=ccf"></a>
 </p>
 
-## 1. Introduction
+## Introduction
 
-CoreOCR is a free, fast, offline OCR component supporting ONNX Runtime, DirectML, OpenVINO, and TensorRT backends. Platform, device, and licensing requirements vary by backend; an application only needs one runtime package matching its target environment. The component supports multithreaded concurrent development in C#, C++, Java, Python, and Go.
+CoreOCR provides offline PaddleOCR text recognition and YOLO object detection. It supports concurrent inference with the ONNX Runtime, DirectML, OpenVINO, and TensorRT backends. Supported languages include C#, C++, Java, Python, Go, and E Language (易语言).
 
 If you find this project useful, please give it a free Star.
 
@@ -17,33 +17,96 @@ Supports the latest PP-OCRv6 and PP-OCRv5 models and is backward compatible with
 
 For the Paddle Inference version, see [PaddleOCRCore/PaddleOCRApi](https://github.com/PaddleOCRCore/PaddleOCRApi).
 
-YOLO models are also supported.
+[.NET Quick Start](#net-quick-start) · [Python Quick Start](#python-quick-start) · [Demos and Web API](#demos-and-web-api) · [NuGet Backends and Deployment](#nuget-backends-and-deployment) · [TensorRT Installation](#tensorrt-installation) · [OCR Performance](#ocr-performance) · [Changelog](#changelog)
 
-## 2. Runtime Environment
+## .NET Quick Start
 
-The project requires Visual Studio 2022 or later and .NET 10.0.
+### Install the NuGet packages
 
-1. The core file, `PaddleOCROnnx.dll` (`PaddleOCROnnx.so` on Linux), is a C++ dynamic library. Its CPU/GPU capabilities depend on the selected backend runtime package. The application platform and process architecture must match the runtime package.
-
-### Runtime Package Downloads
-
-Installing through [NuGet](https://www.nuget.org/packages?q=CoreOCRRuntime) is recommended. A C# application normally needs:
-
-1. `CoreOCROnnx.SDK` for the C# interfaces, data models, and service implementations.
-2. One `CoreOCRRuntime.*` native runtime package matching the target operating system, process architecture, and inference device.
-
-> Install only one runtime package per application. These packages contain the same `PaddleOCROnnx.dll` or `PaddleOCROnnx.so` filename, so installing multiple runtimes causes files to overwrite one another. Use separate project configurations or publish directories when distributing multiple backends.
-
-For example, a Windows x64 CPU project can use:
+Run these commands in the directory containing the console project's `.csproj`. This example uses the Windows x64 CPU runtime and its bundled PP-OCRv6 tiny models.
 
 ```bash
 dotnet add package CoreOCROnnx.SDK
 dotnet add package CoreOCRRuntime.Onnx.CPU.win-x64
 ```
 
-This repository already references `CoreOCROnnx.SDK` as a source project. The Web API project therefore only needs one desired `CoreOCRRuntime.*` package reference.
+For Linux x64 CPU inference, use `CoreOCRRuntime.Onnx.CPU.linux-x64`. For GPU inference, choose a runtime for the target platform and device. Activate the license before initialization on Linux and when using a GPU. [NuGet backends and deployment](#nuget-backends-and-deployment)
 
-#### Runtime Packages
+### C# OCR example
+
+Save this code as `Program.cs` in the console project. Place `input.jpg` in the project directory and run `dotnet run`. The example loads the models and matching dictionary from the build output's `models` directory.
+
+```csharp
+using System;
+using System.IO;
+using CoreOCROnnx.SDK;
+
+string models = Path.Combine(AppContext.BaseDirectory, "models");
+var ocr = new OCRService();
+
+ocr.Init(new InitParamater
+{
+    det_infer = Path.Combine(models, "PP-OCRv6_tiny_det.onnx"),
+    cls_infer = Path.Combine(models, "ch_PP-LCNet_x0_25_textline_ori_cls_mobile.onnx"),
+    rec_infer = Path.Combine(models, "PP-OCRv6_tiny_rec.onnx"),
+    keyFile = Path.Combine(models, "ppocrv6tiny_dict.txt"),
+    paraType = EnumParaType.Class,
+    ocrpara = OCRParameter.CreateDefault()
+});
+
+try
+{
+    OCRResult result = ocr.Detect(File.ReadAllBytes("input.jpg"));
+    Console.WriteLine(result.StrRes);
+}
+finally
+{
+    ocr.FreeEngine();
+}
+```
+
+For batch recognition, reuse the initialized engine and call `FreeEngine` when finished. Read the full JSON result through `result.JsonText`. [.NET SDK documentation](./CoreOCROnnx.SDK/readme.md)
+
+## Python Quick Start
+
+Use 64-bit Python 3.9 or newer. PyPI provides CPU runtimes for Windows x64 and Linux x86_64. Linux requires glibc 2.39 or newer. [PyPI project page](https://pypi.org/project/coreocr/)
+
+```bash
+python -m pip install coreocr
+```
+
+Save the code as `ocr_demo.py`, put `input.jpg` in the working directory, and run `python ocr_demo.py`. The first initialization downloads the PP-OCRv6 tiny models and matching dictionary. Once cached, the models can run offline.
+
+```python
+from coreocr import CoreOCROnnx
+
+CoreOCROnnx.Init()
+try:
+    result = CoreOCROnnx.Detect("input.jpg")
+    print(result["strRes"])
+finally:
+    CoreOCROnnx.FreeEngine()
+```
+
+Read `result["textBlocks"]` to process individual lines. To use local models, call `CoreOCROnnx.Init({"models_root": "./models"})`. [Python OCR, YOLO, and Windows GPU demos](./Demo/Python/README.md)
+
+## Demos and Web API
+
+- [C# WinForms](./Demo/WinFormsOnnx)
+- [C++](./Demo/CPP)
+- [Go](./Demo/GoDemo)
+- [Python](./Demo/Python/README.md)
+- [Web API deployment and endpoints](./CoreOCROnnx.WebApi/README.md)
+
+<img src="./CoreOCROnnx.SDK/OCRRuntime/ocrDemo.png" width="800px;" alt="WinForms OCR demo" />
+
+## NuGet Backends and Deployment
+
+Building this repository requires Visual Studio 2022 or later and the .NET 10 SDK. The native library is `PaddleOCROnnx.dll` on Windows and `PaddleOCROnnx.so` on Linux. Match the application process's operating system and architecture to the runtime package.
+
+### Runtime Packages
+
+A C# application uses `CoreOCROnnx.SDK` and one runtime package for its target environment. The Web API already references the SDK project, so select the runtime package directly. Backends share native library filenames, so publish them to separate directories. [NuGet runtime packages](https://www.nuget.org/packages?q=CoreOCRRuntime)
 
 | NuGet package | Platform/architecture | Inference device | Main model formats | License requirement |
 | --- | --- | --- | --- | --- |
@@ -52,8 +115,8 @@ This repository already references `CoreOCROnnx.SDK` as a source project. The We
 | `CoreOCRRuntime.Onnx.CPU.linux-x64` | Linux x64 | CPU | `.onnx` | Required |
 | `CoreOCRRuntime.DirectML.win-x86` | Windows x86 | DirectML GPU; CPU is also available | `.onnx` | Not required for CPU; required for GPU |
 | `CoreOCRRuntime.DirectML.win-x64` | Windows x64 | DirectML GPU; CPU is also available | `.onnx` | Not required for CPU; required for GPU |
-| `CoreOCRRuntime.OpenVino.CPU.win-x64` | Windows x64 | CPU | `.onnx`, `.xml` + `.bin` | Not required |
-| `CoreOCRRuntime.OpenVino.GPU.win-x64` | Windows x64 | Intel GPU; also includes the CPU plugin | `.onnx`, `.xml` + `.bin` | Not required for CPU; required for GPU |
+| `CoreOCRRuntime.OpenVino.win-x64` | Windows x64 | CPU and Intel GPU | `.onnx`, `.xml` + `.bin` | CPU mode is free, GPU mode requires a GPU license |
+| `CoreOCRRuntime.OpenVino.linux-x64` | Linux x64 | CPU and Intel GPU | `.onnx`, `.xml` + `.bin` | Both modes require activation, GPU mode requires a GPU license |
 | `CoreOCRRuntime.TensorRT.GPU.win-x64` | Windows x64 | NVIDIA GPU | `.onnx`, `.engine`, `.plan` | GPU license required |
 | `CoreOCRRuntime.TensorRT.GPU.linux-x64` | Linux x64 | NVIDIA GPU | `.onnx`, `.engine`, `.plan` | GPU license required |
 
@@ -61,42 +124,30 @@ Selection guide:
 
 - For general CPU deployments or minimal external dependencies, choose the ONNX Runtime CPU package for the target platform.
 - For AMD, Intel, or NVIDIA GPUs on Windows, choose DirectML.
-- For Intel CPUs or Intel GPUs on Windows, choose the corresponding OpenVINO package.
+- For OpenVINO inference on a CPU or Intel GPU, choose the package for Windows or Linux.
 - For maximum performance on NVIDIA GPUs on Windows or Linux, choose TensorRT.
 
 Runtime packages include PP-OCRv6 ONNX sample models, recognition dictionaries, and related resources. These files are placed in the application output after installation or publishing. Windows packages also provide a license request-code utility; on Linux, obtain the request code through the SDK's `GetLicenseRequestCode()` method. You may replace the sample models with your own compatible models; keep every model and dictionary used by the deployed application.
 
-#### Licensing and Native Dependencies
+### Licensing and Native Dependencies
 
 - Windows CPU mode is free and does not require license activation.
 - Windows GPU modes (DirectML, OpenVINO GPU, and TensorRT) require a license that permits GPU use.
 - Linux requires license activation for both CPU and GPU use. NuGet packages do not include an activated commercial license.
 - When a license is required, generate the request code on the final deployment machine and apply for a license matching that machine, platform, and product version at [CoreOCR Online Licensing](http://ocr.axinw.com).
-- DirectML and OpenVINO dependencies are copied by their runtime packages. Do not deploy only `PaddleOCROnnx.dll`.
-- TensorRT runtime packages do not include NVIDIA TensorRT, CUDA, or a graphics driver. Install TensorRT 11.1, CUDA 12.9 Runtime, and a compatible NVIDIA driver on the target machine.
+- The DirectML and OpenVINO runtime packages copy their dependencies into the output directory. For manual deployment, copy the complete runtime.
+- TensorRT deployments require TensorRT 11.1, CUDA 12.9, and a compatible NVIDIA driver. [TensorRT installation](#tensorrt-installation)
 
 For manual native-library deployment, download the matching version from [GitHub Releases](https://github.com/PaddleOCRCore/CoreOCROnnx/releases). Copy the complete dependency set from the archive, and never mix files from different backends or architectures.
 
-### Python Demo
-
-The standalone Python demos cover Windows free CPU, Windows GPU, and Linux CPU. The CPU demos use `coreocr` from pip. Select the GPU backend by replacing the native runtime files. [Python demo instructions](./Demo/Python/README.md)
-
-### [Web API Documentation](./CoreOCROnnx.WebApi/README.md)
-
-After deployment, the Web API can be called by frontend applications.
-
-### WinForms Demo Preview
-
-<img src="./CoreOCROnnx.SDK/OCRRuntime/ocrDemo.png" width="800px;" />
-
-## 3. Parameters
+## Parameters
 
 | Parameter | Default | Description |
 | --------- | ------- | ----------- |
 | det_model_dir | - | Path to the text detection inference model. |
 | cls_model_dir | - | Path to the text direction classifier inference model. |
 | rec_infer | - | Path to the text recognition inference model. |
-| keys | - | Path to the text recognition dictionary. V5 and V4 dictionaries are not interchangeable. |
+| keys | - | Path to the dictionary paired with the recognition model. PP-OCRv6 tiny uses `ppocrv6tiny_dict.txt`. |
 | General parameters | -- | -- |
 | cpu_mem | 4000 | CPU memory limit in MB. Use `-1` for no limit. |
 | cpu_math_library_num_threads | 10 | Number of CPU inference threads. More threads generally improve inference speed when sufficient CPU cores are available. |
@@ -170,164 +221,57 @@ Paddle_API bool CALL_CONV YoloInitJson(const char* modelPath, const char* parame
 - `parameterjson`: YOLO initialization parameters as a JSON string.
 - Return value: `true` on success or `false` on failure. Call `GetError` for error details.
 
-## 4. OpenVINO Backend
+## TensorRT Installation
 
-The C# Web API and WinForms applications call the CoreOCR runtime through `PaddleOCROnnx.dll`. The ONNX Runtime and OpenVINO backends use the same DLL name, exported C API function names, calling conventions, and parameters. The C# `DllImport` declarations generally require no changes; replace only the backend runtime package as needed.
+The TensorRT backend requires **TensorRT 11.1 and CUDA 12.9**, a Windows or Linux x64 process, an NVIDIA GPU, a driver compatible with CUDA 12.9, and a license that permits GPU inference.
 
-The OpenVINO backend supports:
+| Dependency | NVIDIA downloads |
+| --- | --- |
+| TensorRT 11.1.0.106 | [Windows x64 (ZIP)](https://developer.download.nvidia.com/compute/machine-learning/tensorrt/11.1.0/zip/TensorRT-Enterprise-11.1.0.106-Windows-amd64-cuda-12.9-Release-external.zip) · [Linux x86_64 (TAR.ZST)](https://developer.download.nvidia.com/compute/machine-learning/tensorrt/11.1.0/tars/TensorRT-Enterprise-11.1.0.106-Linux-x86_64-cuda-12.9-Release-external.tar.zst) |
+| CUDA 12.9 | [CUDA 12.9.2 download page](https://developer.nvidia.com/cuda-12-9-2-download-archive) |
 
-- PaddleOCR: detection, direction classification, and text recognition
-- YOLO: detect, pose, classification, segmentation, OBB, and the existing Tensor APIs
+1. Install CUDA 12.9, extract the TensorRT archive for your platform, and select the matching CoreOCR runtime package, `CoreOCRRuntime.TensorRT.GPU.win-x64` or `CoreOCRRuntime.TensorRT.GPU.linux-x64`.
+2. On Windows, add the TensorRT DLL directory to the application's `PATH` or place the DLLs alongside `PaddleOCROnnx.dll`. Ensure the process can load `nvinfer_11.dll`, `nvonnxparser_11.dll`, the matching builder resource DLLs, and the CUDA runtime.
+3. On Linux, add TensorRT's `lib` directory to the system library search path or `LD_LIBRARY_PATH`. Ensure the process can load `libnvinfer.so.11`, `libnvonnxparser.so.11`, the matching builder resource libraries, and the CUDA runtime.
 
-An OpenVINO GPU means an Intel GPU supported by OpenVINO, not CUDA or DirectML.
+## OCR Performance
 
-### Deployment Files
+### Test Method
 
-Do not deploy `PaddleOCROnnx.dll` by itself. Copy its OpenVINO dependencies from the runtime package to the C# application output directory as well.
+- The model was PP-OCRv6 tiny.
+- Every backend used the same image of a shampoo bottle.
+- Each backend ran two initialization warm-up passes, then 60 iterations. The statistics use the final 50 iterations.
+- The inference thread setting was 8.
+- Angle classification was enabled with `mostAngle=true`.
+- Other time is the end-to-end time minus detection, angle classification, and recognition. It includes cropping, rotation, result assembly, and sorting.
+- CPU backends used `use_gpu=false`. GPU backends used device 0.
+- The benchmark measures OCR on a single image. FPS is `1000 / mean end-to-end latency in ms`. Relative latency is measured against the lowest mean latency on the same platform and rounded to two decimal places.
 
-The CPU package includes at least:
+### Test Environment
 
-```text
-PaddleOCROnnx.dll
-openvino.dll
-openvino_c.dll
-openvino_intel_cpu_plugin.dll
-openvino_ir_frontend.dll
-openvino_onnx_frontend.dll
-plugins.xml
-```
+- Windows 11 and Ubuntu 24.04 LTS both used an Intel Core Ultra 7 265K.
+- Both reports listed an NVIDIA GeForce RTX 5070 Ti. The Windows report also listed Intel Graphics. TensorRT used the NVIDIA GPU and OpenVINO GPU used the Intel GPU.
 
-Packages that include the GPU plugin also contain:
+### Windows 11 Results
 
-```text
-openvino_intel_gpu_plugin.dll
-cache.json
-```
+| Backend | Device | Status | Mean end-to-end ms | P50 ms | P95 ms | FPS | Detection ms | Angle classification ms | Recognition ms | Other ms | Relative to fastest |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| TensorRT GPU x64 | GPU | Passed | 19.68 | 20.1 | 21.82 | 50.82 | 2.77 | 3.81 | 12.32 | 0.78 | 1.00x |
+| ONNX CPU x64 | CPU | Passed | 27.63 | 27.48 | 28.73 | 36.2 | 8.6 | 5.8 | 12.49 | 0.73 | 1.41x |
+| ONNX CPU x86 | CPU | Passed | 71.22 | 70.23 | 78.92 | 14.04 | 22.04 | 11.42 | 36.91 | 0.86 | 3.63x |
+| OpenVINO CPU x64 | CPU | Passed | 26.2 | 25.96 | 28.14 | 38.17 | 5.55 | 4.86 | 15.09 | 0.7 | 1.34x |
+| OpenVINO GPU x64 | GPU | Passed | 66.14 | 66.03 | 68.11 | 15.12 | 17.61 | 7.23 | 40.52 | 0.77 | 3.37x |
+| ONNX DirectML x64 | GPU | Passed | 19.6 | 19.61 | 20.16 | 51.01 | 4.33 | 2.95 | 11.61 | 0.71 | 1.00x |
+| ONNX DirectML x86 | GPU | Passed | 47.1 | 46.69 | 49.09 | 21.23 | 5.17 | 3.15 | 37.91 | 0.88 | 2.40x |
 
-An OpenVINO package containing the GPU plugin supports both CPU and GPU execution. Set `use_gpu=false` for the CPU or `use_gpu=true` for the OpenVINO `GPU` device. Initialization fails if `use_gpu=true` is used with a package that does not contain the GPU plugin.
+### Ubuntu 24.04 LTS Results
 
-### Model Formats
-
-The current OpenVINO package includes the following frontends:
-
-```text
-ir
-onnx
-```
-
-The project therefore accepts two model path formats:
-
-- ONNX: a path to an `.onnx` file
-- OpenVINO IR: a path to an `.xml` file with a matching `.bin` file beside it
-
-Example PaddleOCR configuration using OpenVINO IR:
-
-```text
-det_infer = models\PP-OCRv5_mobile_det_ov\inference.xml
-cls_infer = models\PP-OCRv5_mobile_cls_ov\inference.xml
-rec_infer = models\PP-OCRv5_mobile_rec_ov\inference.xml
-keys      = models\keys.txt
-```
-
-Do not pass a model directory directly to `Init` or `Initjson`. For example, this path fails:
-
-```text
-models\PP-OCRv5_mobile_det_ov
-```
-
-Pass the specific `.xml` file instead:
-
-```text
-models\PP-OCRv5_mobile_det_ov\inference.xml
-```
-
-An error containing `model format: ""` usually means that a directory or a path without a file extension was provided. OpenVINO cannot determine a model format from a directory name.
-
-YOLO's `YoloInitJson` also accepts either an `.onnx` file or an OpenVINO IR `.xml` file.
-
-### C# Compatibility
-
-The OpenVINO backend preserves the following exports:
-
-```text
-Init
-Initjson
-Detect
-DetectMat
-DetectByte
-DetectBase64
-FreeEngine
-GetError
-FreeResultBuffer
-YoloInitJson
-YoloDetect
-YoloDetectMat
-YoloDetectByte
-YoloDetectBase64
-YoloDetectTensor
-YoloDetectMatTensor
-YoloDetectByteTensor
-YoloDetectBase64Tensor
-YoloFreeTensor
-YoloFreeEngine
-```
-
-On the C# side, verify that:
-
-- The DLL and all OpenVINO dependencies are in the same output directory.
-- The process runs as x64.
-- An IR model path points to an `.xml` file rather than a model directory.
-- GPU parameters refer to an OpenVINO Intel GPU.
-
-## 5. TensorRT Backend
-
-The TensorRT backend provides PaddleOCR and YOLO inference through `PaddleOCROnnx.dll` while preserving the existing C API, calling conventions, and C# `DllImport` declarations. Replace the DLL and its runtime dependencies with the TensorRT versions; no interface names need to change.
-
-### Requirements
-
-- Windows 10/11 x64 or Linux x64
-- A 64-bit application process; x86/Win32 is not supported
-- An NVIDIA GPU; CPU, Intel GPU, AMD GPU, DirectML, and OpenVINO devices are not supported
-- TensorRT 11.1
-- CUDA 12.9 Runtime
-- An NVIDIA graphics driver compatible with CUDA 12.9 and the target GPU
-- C# Web API and WinForms projects must run as x64 and must not use an `Any CPU` configuration that selects a 32-bit process
-
-TensorRT always runs on an NVIDIA GPU. OCR and YOLO initialization both perform a GPU license check. The legacy `use_gpu` parameter is retained only for ABI compatibility; setting it to `false` does not switch to the CPU. `gpu_id` selects the CUDA device and defaults to `0`.
-
-### Windows Deployment Files
-
-Do not deploy `PaddleOCROnnx.dll` by itself. Copy the TensorRT 11.1 and CUDA 12.9 Runtime DLLs from the build output directory to the Web API or WinForms application output directory. At minimum, these include:
-
-```text
-PaddleOCROnnx.dll
-nvinfer_11.dll
-nvonnxparser_11.dll
-nvinfer_builder_resource_*.dll
-cudart64_*.dll
-```
-
-For a release, use the complete DLL set from the TensorRT build output. Keep these files beside `PaddleOCROnnx.dll` or in a system search path. If a dependency is missing, C# typically reports that the DLL could not be loaded or that the specified module could not be found.
-
-### Model Formats and Engine Cache
-
-The TensorRT backend supports the following model paths:
-
-- `.onnx`: on first initialization, TensorRT parses the ONNX model, selects CUDA tactics for the current GPU, and creates an `.fp32.engine` cache beside the model.
-- `.engine` / `.plan`: loads a serialized TensorRT engine directly without building it from ONNX.
-
-The first initialization from ONNX may take tens of seconds and use substantial GPU memory. Later initializations load the generated engine cache and start faster. If the source ONNX file changes, the old cache is invalidated and rebuilt automatically. The process must have write access to the model directory so that the engine cache can be saved.
-
-A TensorRT engine depends on the TensorRT version, operating system, GPU architecture, and build configuration used to create it. It is not a generally portable model format. After changing the GPU, upgrading TensorRT/CUDA, or modifying the dynamic input range, delete the old `.engine` file and rebuild it on the target machine. If a directly supplied `.engine` or `.plan` file cannot be deserialized, initialization fails without falling back to ONNX.
-
-### Backend Comparison
-
-| Backend | Device | Common model formats | Behavior when `use_gpu=false` |
-| ------- | ------ | -------------------- | ----------------------------- |
-| ONNX Runtime CPU | CPU | `.onnx` | Uses the CPU |
-| DirectML | AMD/Intel/NVIDIA GPU on Windows; CPU is also available | `.onnx` | Uses the CPU |
-| OpenVINO | CPU or Intel GPU, depending on installed plugins | `.onnx`, `.xml` + `.bin` | Uses the CPU |
-| TensorRT | NVIDIA GPU only | `.onnx`, `.engine`, `.plan` | Still uses the NVIDIA GPU |
+| Backend | Device | Status | Mean end-to-end ms | P50 ms | P95 ms | FPS | Detection ms | Angle classification ms | Recognition ms | Other ms | Relative to fastest |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| TensorRT GPU x64 | GPU | Passed | 18.29 | 18.15 | 22.06 | 54.67 | 2.77 | 3.48 | 11.47 | 0.56 | 1.00x |
+| ONNX CPU x64 | CPU | Passed | 35.03 | 34.88 | 36.53 | 28.54 | 10 | 7.04 | 17.41 | 0.59 | 1.92x |
+| OpenVINO CPU x64 | CPU | Passed | 29.22 | 29.2 | 31.24 | 34.22 | 5.59 | 3.92 | 19.1 | 0.62 | 1.60x |
+| OpenVINO GPU x64 | GPU | Passed | 101.21 | 100.29 | 108.61 | 9.88 | 21.48 | 10.16 | 68.85 | 0.72 | 5.53x |
 
 ## Developer Community
 
@@ -342,6 +286,17 @@ If this project has helped you, scan the QR code below to buy the author a coffe
 <img src="./CoreOCROnnx.SDK/OCRRuntime/donate.jpg" width="300px;" />
 
 ## Changelog
+
+### v4.3.0 `2026.11.30`
+
+- Optimized `PaddleOCROnnx.dll`, the native inference library, to substantially improve OCR recognition speed. [OCR performance results](#ocr-performance)
+- Unified the Windows OpenVINO CPU and Intel GPU runtime packages and added a Linux x64 package with both inference modes.
+
+### v4.2.1 `2026.9.22`
+
+- Updated the OCR runtime for faster recognition, set the default to eight CPU inference threads, and made the number of OCR engine instances configurable for concurrent inference.
+- Added support for Chinese characters in model and image paths and made character-level bounding boxes available on request.
+- Updated the C++, C#, Go, Python, and WinForms demos and improved asynchronous processing and logging for batch recognition in WinForms. [GitHub release notes](https://github.com/PaddleOCRCore/CoreOCROnnx/releases/tag/v4.2.1)
 
 ### v4.1.0 `2026.7.15`
 
