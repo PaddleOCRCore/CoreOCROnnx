@@ -26,6 +26,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Update="wwwroot/**/*" CopyToOutputDirectory="PreserveNewest" />
     <None Update="StartOCRApi.bat">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
