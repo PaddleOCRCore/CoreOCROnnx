@@ -179,6 +179,7 @@ opencv_world470d.dll
 /CoreOCROnnx.SDK/obj/Debug
 /CoreOCROnnx.SDK/obj/Release
 /CoreOCROnnx.SDK/obj
+/CoreOCROnnx.WebApi.Tests
 /x64
 /Demo/Python/__pycache__
 /Nuget
