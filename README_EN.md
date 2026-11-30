@@ -77,6 +77,10 @@ Runtime packages include PP-OCRv6 ONNX sample models, recognition dictionaries, 
 
 For manual native-library deployment, download the matching version from [GitHub Releases](https://github.com/PaddleOCRCore/CoreOCROnnx/releases). Copy the complete dependency set from the archive, and never mix files from different backends or architectures.
 
+### Python Demo
+
+The standalone Python demos cover Windows free CPU, Windows GPU, and Linux CPU. The CPU demos use `coreocr` from pip. Select the GPU backend by replacing the native runtime files. [Python demo instructions](./Demo/Python/README.md)
+
 ### [Web API Documentation](./CoreOCROnnx.WebApi/README.md)
 
 After deployment, the Web API can be called by frontend applications.

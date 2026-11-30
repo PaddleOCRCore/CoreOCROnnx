@@ -110,6 +110,10 @@ Runtime 包附带 PP-OCRv6 ONNX 示例模型、识别字典和相关资源，安
 
 需要手动部署原生文件时，可从 [GitHub Releases](https://github.com/PaddleOCRCore/CoreOCROnnx/releases) 下载对应版本。必须复制压缩包内的完整后端依赖，不能混用不同后端或不同架构的文件。
 
+### Python 示例
+
+提供 Windows 免费 CPU、Windows GPU 和 Linux CPU 三个独立 Python 示例。CPU 使用 pip 安装的 `coreocr`，GPU 通过替换运行时 DLL 选择后端。[Python 示例](./Demo/Python/README.md)
+
 ### [WebApi接口文档](./PaddleOCROnnxApi/README.md)
 WebApi部署后可供前端调用。
 
