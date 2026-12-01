@@ -265,6 +265,15 @@ namespace CoreOCROnnx.WebApi
         /// <summary>
         /// 授权文件路径，存在时初始化前自动激活
         /// </summary>
-        public string OCRLicense { get; set; } = @"models\paddleocr.lic";
+        public string OCRLicense { get; set; } = string.Empty;
+
+        internal string ResolveLicensePath()
+        {
+            string path = string.IsNullOrWhiteSpace(OCRLicense)
+                ? Path.Combine("models", OperatingSystem.IsLinux() ? "paddleocr-lnux.lic" : "paddleocr.lic")
+                : OCRLicense;
+
+            return Path.GetFullPath(path, AppContext.BaseDirectory);
+        }
     }
 }

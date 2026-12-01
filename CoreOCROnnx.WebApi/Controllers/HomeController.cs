@@ -85,7 +85,7 @@ namespace CoreOCROnnx.WebApi.Controllers
                 }
 
                 List<LicenseValidationResult> results = [CreateValidationResult(status.Activated, status, _ocrService.GetError())];
-                string licensePath = ResolveLicensePath(_ocrConfig.OCRLicense);
+                string licensePath = _ocrConfig.ResolveLicensePath();
                 return Json(OkApiResult(new
                 {
                     modules = results,
@@ -146,7 +146,7 @@ namespace CoreOCROnnx.WebApi.Controllers
                     }));
                 }
 
-                string licensePath = ResolveLicensePath(_ocrConfig.OCRLicense);
+                string licensePath = _ocrConfig.ResolveLicensePath();
                 Directory.CreateDirectory(Path.GetDirectoryName(licensePath)!);
                 System.IO.File.Copy(tempPath, licensePath, true);
 
@@ -223,18 +223,6 @@ namespace CoreOCROnnx.WebApi.Controllers
                 MachineCode = status?.MachineCode,
                 Message = activated ? "授权文件有效。" : (string.IsNullOrWhiteSpace(error) ? "授权文件对该模块无效。" : error)
             };
-        }
-
-        private static string ResolveLicensePath(string licensePath)
-        {
-            if (string.IsNullOrWhiteSpace(licensePath))
-            {
-                licensePath = Path.Combine("models", "paddleocr.lic");
-            }
-
-            return Path.IsPathRooted(licensePath)
-                ? licensePath
-                : Path.Combine(AppContext.BaseDirectory, licensePath);
         }
 
         private static string BuildLicenseSummary(IEnumerable<LicenseValidationResult> results, string licensePath, bool licenseSaved)

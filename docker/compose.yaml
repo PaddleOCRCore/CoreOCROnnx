@@ -1,0 +1,31 @@
+name: coreocronnx
+
+services:
+  ocrwebapi:
+    image: coreocronnx-webapi:4.3.0-linux-x64
+    container_name: coreocronnx-webapi
+    platform: linux/amd64
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "${COREOCR_BIND_ADDRESS:-0.0.0.0}:${COREOCR_PORT:-17865}:17865"
+    volumes:
+      - license:/var/lib/coreocr
+      - ./models:/app/models
+      - type: bind
+        source: ./appsettings.json
+        target: /app/appsettings.json
+        read_only: true
+        bind:
+          create_host_path: false
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "--http1.0", "-H", "Host:", "-fsS", "-o", "/dev/null", "http://127.0.0.1:17865/openapi/v1.json"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  license:

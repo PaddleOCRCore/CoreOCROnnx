@@ -131,6 +131,8 @@ YOLO模式下raw返回裁剪后的Tensor摘要和后处理检测结果，不返�
 
 /Home/UploadLicense表单字段名为file，文件大小不超过1MB。授权验证成功后会保存到OCRConfig.OCRLicense配置的位置。
 
+`OCRConfig.OCRLicense` 留空时，Linux 默认使用程序目录下的 `models/paddleocr-lnux.lic`，Windows 默认使用 `models/paddleocr.lic`。
+
 图片OCR识别：/OCRService/GetOCRText 
 
 提交方式：POST
@@ -228,7 +230,7 @@ OCRConfig和YOLOConfig都支持models_root配置，表示模型根目录，支�
     "rec_infer": "PP-OCRv6_tiny_rec.onnx",
     "cls_infer": "ch_PP-LCNet_x0_25_textline_ori_cls_mobile.onnx",
     "keyFile": "ppocrv6tiny_dict.txt",
-    "OCRLicense": "models/paddleocr.lic"
+    "OCRLicense": ""
 },
 "YOLOConfig": {
     "models_root": "models",

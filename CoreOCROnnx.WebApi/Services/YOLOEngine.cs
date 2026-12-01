@@ -44,9 +44,9 @@ namespace CoreOCROnnx.WebApi.Services
 
             try
             {
-                if (_yoloConfig.use_gpu && !_ocrEngine.ActivateLicenseIfExists())
+                if (!_ocrEngine.ActivateLicenseForEngine(_yoloConfig.use_gpu))
                 {
-                    InitializeMessage = "授权文件未激活，无法初始化GPU模式";
+                    InitializeMessage = OCREngine.LicenseRequiredMessage;
                     return InitializeMessage;
                 }
 

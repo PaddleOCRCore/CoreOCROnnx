@@ -1,0 +1,12 @@
+**
+!CoreOCROnnx.SDK/
+!CoreOCROnnx.SDK/**
+!CoreOCROnnx.WebApi/
+!CoreOCROnnx.WebApi/**
+!docker/
+!docker/entrypoint.sh
+**/bin/
+**/obj/
+**/.vs/
+**/*.lic
+**/*.user

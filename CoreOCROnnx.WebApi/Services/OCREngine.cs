@@ -49,8 +49,8 @@ namespace CoreOCROnnx.WebApi.Services
                 return true;
             }
 
-            string licensePath = ResolvePath(_ocrConfig.OCRLicense);
-            if (string.IsNullOrWhiteSpace(licensePath) || !File.Exists(licensePath))
+            string licensePath = _ocrConfig.ResolveLicensePath();
+            if (!File.Exists(licensePath))
             {
                 return false;
             }
@@ -62,25 +62,17 @@ namespace CoreOCROnnx.WebApi.Services
         }
 
         /// <summary>
-        /// GPU初始化前自动激活授权文件，CPU模式不强制授权。
+        /// Linux 或 GPU 初始化前自动激活授权文件。
         /// </summary>
         /// <returns></returns>
-        public bool ActivateGpuLicenseIfExists()
+        internal bool ActivateLicenseForEngine(bool useGpu)
         {
-            return !_ocrConfig.use_gpu || ActivateLicenseIfExists();
+            return (!OperatingSystem.IsLinux() && !useGpu) || ActivateLicenseIfExists();
         }
 
-        private static string ResolvePath(string path)
-        {
-            if (string.IsNullOrWhiteSpace(path))
-            {
-                return string.Empty;
-            }
-
-            return Path.IsPathRooted(path)
-                ? path
-                : Path.Combine(AppContext.BaseDirectory, path);
-        }
+        internal static string LicenseRequiredMessage => OperatingSystem.IsLinux()
+            ? "授权文件未激活，无法初始化 Linux 引擎"
+            : "授权文件未激活，无法初始化GPU模式";
 
         private static string ResolveModelRoot(string modelsRoot)
         {
@@ -146,9 +138,9 @@ namespace CoreOCROnnx.WebApi.Services
             string msg = "";
             try
             {
-                if (!ActivateGpuLicenseIfExists())
+                if (!ActivateLicenseForEngine(_ocrConfig.use_gpu))
                 {
-                    return "授权文件未激活，无法初始化GPU模式";
+                    return LicenseRequiredMessage;
                 }
 
                 _ocrService.Init(para);
