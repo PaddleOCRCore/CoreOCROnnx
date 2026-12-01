@@ -1,13 +1,14 @@
 [<img src="https://img.shields.io/badge/Language-简体中文-red.svg">](README.md) [<img src="https://img.shields.io/badge/Language-English-blue.svg">](README_EN.md)
-# CoreOCR 离线 OCR 与 YOLO 推理组件
+<h1 align="center">CoreOCROnnx 离线 OCR 与 YOLO 推理组件</h1>
 <p align="center">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache%202-dfd.svg"></a>
-    <a href="https://github.com/PaddleOCRCore/CoreOCROnnx/releases"><img src="https://github.com/PaddleOCRCore/CoreOCROnnx?color=ffa"></a>
+    <a href="https://github.com/PaddleOCRCore/CoreOCROnnx/releases"><img src="https://img.shields.io/github/v/release/PaddleOCRCore/CoreOCROnnx?color=ffa"></a>
+    <a href="https://www.nuget.org/packages/CoreOCROnnx.SDK"><img src="https://img.shields.io/nuget/v/CoreOCROnnx.SDK?label=NuGet" alt="CoreOCROnnx.SDK on NuGet"></a>
     <a href="https://github.com/PaddleOCRCore/CoreOCROnnx/stargazers"><img src="https://img.shields.io/github/stars/PaddleOCRCore/CoreOCROnnx?color=ccf"></a>
 </p>
 
 ## 简介
-CoreOCR 提供离线 PaddleOCR 文字识别和 YOLO 目标检测，支持 ONNX Runtime、DirectML、OpenVINO 和 TensorRT 后端及多线程并发。支持 C#、C++、Java、Python、Go 和易语言。
+CoreOCROnnx 提供离线 PaddleOCR 文字识别和 YOLO 目标检测，支持 ONNX Runtime、DirectML、OpenVINO 和 TensorRT 后端及多线程并发。支持 C#、C++、Java、Python、Go 和易语言。
 喜欢的请给本项目点一个免费的Star
 
 支持最新PP-OCRv6/PP-OCRv5模型，向下兼容V4/V3模型
@@ -108,15 +109,15 @@ C# 应用使用 `CoreOCROnnx.SDK` 和一个匹配目标环境的运行时包。�
 
 | NuGet 包 | 平台/架构 | 推理设备 | 主要模型格式 | License 要求 |
 | --- | --- | --- | --- | --- |
-| `CoreOCRRuntime.Onnx.CPU.win-x86` | Windows x86 | CPU | `.onnx` | 不需要 |
-| `CoreOCRRuntime.Onnx.CPU.win-x64` | Windows x64 | CPU | `.onnx` | 不需要 |
-| `CoreOCRRuntime.Onnx.CPU.linux-x64` | Linux x64 | CPU | `.onnx` | 需要 |
-| `CoreOCRRuntime.DirectML.win-x86` | Windows x86 | DirectML GPU，也可使用 CPU | `.onnx` | CPU 不需要；GPU 需要 |
-| `CoreOCRRuntime.DirectML.win-x64` | Windows x64 | DirectML GPU，也可使用 CPU | `.onnx` | CPU 不需要；GPU 需要 |
-| `CoreOCRRuntime.OpenVino.win-x64` | Windows x64 | CPU、Intel GPU | `.onnx`、`.xml` + `.bin` | CPU 免费，GPU 需要授权 |
-| `CoreOCRRuntime.OpenVino.linux-x64` | Linux x64 | CPU、Intel GPU | `.onnx`、`.xml` + `.bin` | CPU 和 GPU 均需激活，GPU 需要相应授权 |
-| `CoreOCRRuntime.TensorRT.GPU.win-x64` | Windows x64 | NVIDIA GPU | `.onnx`、`.engine`、`.plan` | 需要 GPU 授权 |
-| `CoreOCRRuntime.TensorRT.GPU.linux-x64` | Linux x64 | NVIDIA GPU | `.onnx`、`.engine`、`.plan` | 需要 GPU 授权 |
+| [`CoreOCRRuntime.Onnx.CPU.win-x86`](https://www.nuget.org/packages/CoreOCRRuntime.Onnx.CPU.win-x86) | Windows x86 | CPU | `.onnx` | 不需要 |
+| [`CoreOCRRuntime.Onnx.CPU.win-x64`](https://www.nuget.org/packages/CoreOCRRuntime.Onnx.CPU.win-x64) | Windows x64 | CPU | `.onnx` | 不需要 |
+| [`CoreOCRRuntime.Onnx.CPU.linux-x64`](https://www.nuget.org/packages/CoreOCRRuntime.Onnx.CPU.linux-x64) | Linux x64 | CPU | `.onnx` | 需要 |
+| [`CoreOCRRuntime.DirectML.win-x86`](https://www.nuget.org/packages/CoreOCRRuntime.DirectML.win-x86) | Windows x86 | DirectML GPU，也可使用 CPU | `.onnx` | CPU 不需要；GPU 需要 |
+| [`CoreOCRRuntime.DirectML.win-x64`](https://www.nuget.org/packages/CoreOCRRuntime.DirectML.win-x64) | Windows x64 | DirectML GPU，也可使用 CPU | `.onnx` | CPU 不需要；GPU 需要 |
+| [`CoreOCRRuntime.OpenVino.win-x64`](https://www.nuget.org/packages/CoreOCRRuntime.OpenVino.win-x64) | Windows x64 | CPU、Intel GPU | `.onnx`、`.xml` + `.bin` | CPU 免费，GPU 需要授权 |
+| [`CoreOCRRuntime.OpenVino.linux-x64`](https://www.nuget.org/packages/CoreOCRRuntime.OpenVino.linux-x64) | Linux x64 | CPU、Intel GPU | `.onnx`、`.xml` + `.bin` | CPU 和 GPU 均需激活，GPU 需要相应授权 |
+| [`CoreOCRRuntime.TensorRT.GPU.win-x64`](https://www.nuget.org/packages/CoreOCRRuntime.TensorRT.GPU.win-x64) | Windows x64 | NVIDIA GPU | `.onnx`、`.engine`、`.plan` | 需要 GPU 授权 |
+| [`CoreOCRRuntime.TensorRT.GPU.linux-x64`](https://www.nuget.org/packages/CoreOCRRuntime.TensorRT.GPU.linux-x64) | Linux x64 | NVIDIA GPU | `.onnx`、`.engine`、`.plan` | 需要 GPU 授权 |
 
 选择建议：
 
@@ -132,7 +133,7 @@ Runtime 包附带 PP-OCRv6 ONNX 示例模型、识别字典和相关资源，安
 - Windows CPU 模式免费，不需要激活 License。
 - Windows GPU 模式（DirectML、OpenVINO GPU、TensorRT）需要激活允许 GPU 的 License。
 - Linux 无论使用 CPU 还是 GPU 都需要激活 License；NuGet 包不包含已激活的商业 License。
-- 需要授权时，请在最终部署机器上获取申请码，并前往 [CoreOCR 在线授权](http://ocr.axinw.com) 申请匹配当前机器、平台和产品版本的 License。
+- 需要授权时，请在最终部署机器上获取申请码，并前往 [CoreOCROnnx 在线授权](http://ocr.axinw.com) 申请匹配当前机器、平台和产品版本的 License。
 - DirectML/OpenVINO 的依赖文件由对应 runtime 包带入输出目录。手动部署时，请复制完整的运行时文件。
 - TensorRT 部署需要 TensorRT 11.1、CUDA 12.9 和兼容的 NVIDIA 驱动。[TensorRT 安装](#tensorrt-安装)
 

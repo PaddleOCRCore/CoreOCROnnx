@@ -1,15 +1,15 @@
 [<img src="https://img.shields.io/badge/Language-简体中文-red.svg">](README.md) [<img src="https://img.shields.io/badge/Language-English-blue.svg">](README_EN.md)
-# CoreOCR Offline OCR and YOLO Inference
-
+<h1 align="center">CoreOCROnnx Offline OCR and YOLO Inference</h1>
 <p align="center">
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache%202-dfd.svg"></a>
-    <a href="https://github.com/PaddleOCRCore/CoreOCROnnx/releases"><img src="https://github.com/PaddleOCRCore/CoreOCROnnx?color=ffa"></a>
+    <a href="https://github.com/PaddleOCRCore/CoreOCROnnx/releases"><img src="https://img.shields.io/github/v/release/PaddleOCRCore/CoreOCROnnx?color=ffa"></a>
+    <a href="https://www.nuget.org/packages/CoreOCROnnx.SDK"><img src="https://img.shields.io/nuget/v/CoreOCROnnx.SDK?label=NuGet" alt="CoreOCROnnx.SDK on NuGet"></a>
     <a href="https://github.com/PaddleOCRCore/CoreOCROnnx/stargazers"><img src="https://img.shields.io/github/stars/PaddleOCRCore/CoreOCROnnx?color=ccf"></a>
 </p>
 
 ## Introduction
 
-CoreOCR provides offline PaddleOCR text recognition and YOLO object detection. It supports concurrent inference with the ONNX Runtime, DirectML, OpenVINO, and TensorRT backends. Supported languages include C#, C++, Java, Python, Go, and E Language (易语言).
+CoreOCROnnx provides offline PaddleOCR text recognition and YOLO object detection. It supports concurrent inference with the ONNX Runtime, DirectML, OpenVINO, and TensorRT backends. Supported languages include C#, C++, Java, Python, Go, and E Language (易语言).
 
 If you find this project useful, please give it a free Star.
 
@@ -111,15 +111,15 @@ A C# application uses `CoreOCROnnx.SDK` and one runtime package for its target e
 
 | NuGet package | Platform/architecture | Inference device | Main model formats | License requirement |
 | --- | --- | --- | --- | --- |
-| `CoreOCRRuntime.Onnx.CPU.win-x86` | Windows x86 | CPU | `.onnx` | Not required |
-| `CoreOCRRuntime.Onnx.CPU.win-x64` | Windows x64 | CPU | `.onnx` | Not required |
-| `CoreOCRRuntime.Onnx.CPU.linux-x64` | Linux x64 | CPU | `.onnx` | Required |
-| `CoreOCRRuntime.DirectML.win-x86` | Windows x86 | DirectML GPU; CPU is also available | `.onnx` | Not required for CPU; required for GPU |
-| `CoreOCRRuntime.DirectML.win-x64` | Windows x64 | DirectML GPU; CPU is also available | `.onnx` | Not required for CPU; required for GPU |
-| `CoreOCRRuntime.OpenVino.win-x64` | Windows x64 | CPU and Intel GPU | `.onnx`, `.xml` + `.bin` | CPU mode is free, GPU mode requires a GPU license |
-| `CoreOCRRuntime.OpenVino.linux-x64` | Linux x64 | CPU and Intel GPU | `.onnx`, `.xml` + `.bin` | Both modes require activation, GPU mode requires a GPU license |
-| `CoreOCRRuntime.TensorRT.GPU.win-x64` | Windows x64 | NVIDIA GPU | `.onnx`, `.engine`, `.plan` | GPU license required |
-| `CoreOCRRuntime.TensorRT.GPU.linux-x64` | Linux x64 | NVIDIA GPU | `.onnx`, `.engine`, `.plan` | GPU license required |
+| [`CoreOCRRuntime.Onnx.CPU.win-x86`](https://www.nuget.org/packages/CoreOCRRuntime.Onnx.CPU.win-x86) | Windows x86 | CPU | `.onnx` | Not required |
+| [`CoreOCRRuntime.Onnx.CPU.win-x64`](https://www.nuget.org/packages/CoreOCRRuntime.Onnx.CPU.win-x64) | Windows x64 | CPU | `.onnx` | Not required |
+| [`CoreOCRRuntime.Onnx.CPU.linux-x64`](https://www.nuget.org/packages/CoreOCRRuntime.Onnx.CPU.linux-x64) | Linux x64 | CPU | `.onnx` | Required |
+| [`CoreOCRRuntime.DirectML.win-x86`](https://www.nuget.org/packages/CoreOCRRuntime.DirectML.win-x86) | Windows x86 | DirectML GPU; CPU is also available | `.onnx` | Not required for CPU; required for GPU |
+| [`CoreOCRRuntime.DirectML.win-x64`](https://www.nuget.org/packages/CoreOCRRuntime.DirectML.win-x64) | Windows x64 | DirectML GPU; CPU is also available | `.onnx` | Not required for CPU; required for GPU |
+| [`CoreOCRRuntime.OpenVino.win-x64`](https://www.nuget.org/packages/CoreOCRRuntime.OpenVino.win-x64) | Windows x64 | CPU and Intel GPU | `.onnx`, `.xml` + `.bin` | CPU mode is free, GPU mode requires a GPU license |
+| [`CoreOCRRuntime.OpenVino.linux-x64`](https://www.nuget.org/packages/CoreOCRRuntime.OpenVino.linux-x64) | Linux x64 | CPU and Intel GPU | `.onnx`, `.xml` + `.bin` | Both modes require activation, GPU mode requires a GPU license |
+| [`CoreOCRRuntime.TensorRT.GPU.win-x64`](https://www.nuget.org/packages/CoreOCRRuntime.TensorRT.GPU.win-x64) | Windows x64 | NVIDIA GPU | `.onnx`, `.engine`, `.plan` | GPU license required |
+| [`CoreOCRRuntime.TensorRT.GPU.linux-x64`](https://www.nuget.org/packages/CoreOCRRuntime.TensorRT.GPU.linux-x64) | Linux x64 | NVIDIA GPU | `.onnx`, `.engine`, `.plan` | GPU license required |
 
 Selection guide:
 
@@ -135,7 +135,7 @@ Runtime packages include PP-OCRv6 ONNX sample models, recognition dictionaries, 
 - Windows CPU mode is free and does not require license activation.
 - Windows GPU modes (DirectML, OpenVINO GPU, and TensorRT) require a license that permits GPU use.
 - Linux requires license activation for both CPU and GPU use. NuGet packages do not include an activated commercial license.
-- When a license is required, generate the request code on the final deployment machine and apply for a license matching that machine, platform, and product version at [CoreOCR Online Licensing](http://ocr.axinw.com).
+- When a license is required, generate the request code on the final deployment machine and apply for a license matching that machine, platform, and product version at [CoreOCROnnx Online Licensing](http://ocr.axinw.com).
 - The DirectML and OpenVINO runtime packages copy their dependencies into the output directory. For manual deployment, copy the complete runtime.
 - TensorRT deployments require TensorRT 11.1, CUDA 12.9, and a compatible NVIDIA driver. [TensorRT installation](#tensorrt-installation)
 
