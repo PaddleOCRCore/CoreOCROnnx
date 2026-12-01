@@ -45,6 +45,7 @@ jobs:
         run: python3 .github/scripts/smoke-docker.py
 
       - name: Publish the tested image to Docker Hub
+        id: publish
         if: >-
           (github.event_name == 'push' && steps.version.outputs.stable == 'true') ||
           (github.event_name == 'workflow_dispatch' && inputs.publish &&
@@ -77,3 +78,13 @@ jobs:
             docker tag coreocronnx-ci:smoke "$DOCKERHUB_IMAGE:$tag"
             docker push "$DOCKERHUB_IMAGE:$tag"
           done
+
+      - name: Update Docker Hub Overview
+        if: steps.publish.outcome == 'success'
+        continue-on-error: true
+        uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: ${{ vars.DOCKERHUB_IMAGE }}
+          readme-filepath: docker/DOCKERHUB.md
