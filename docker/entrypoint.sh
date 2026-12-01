@@ -25,10 +25,6 @@ copy_missing() {
     trap - EXIT
 }
 
-for model in /app/default-models/*; do
-    copy_missing "$model" "/app/models/${model##*/}" 0644
-done
-
 machine_id_file=/var/lib/coreocr/machine-id
 if [ ! -s "$machine_id_file" ]; then
     umask 077
@@ -41,14 +37,23 @@ if [ ! -s "$machine_id_file" ]; then
 fi
 
 if [ ! -e /var/lib/coreocr/license-migrated ]; then
-    for old_license in /var/lib/coreocr/paddleocr-lnux.lic /var/lib/coreocr/paddleocr.lic; do
-        if [ -f "$old_license" ]; then
-            copy_missing "$old_license" /app/models/paddleocr-lnux.lic 0600
-            break
-        fi
-    done
+    if [ ! -f /app/models/paddleocr-lnux.lic ]; then
+        for old_license in /var/lib/coreocr/paddleocr-linux.lic /var/lib/coreocr/paddleocr-lnux.lic /var/lib/coreocr/paddleocr.lic; do
+            if [ -f "$old_license" ]; then
+                copy_missing "$old_license" /app/models/paddleocr-linux.lic 0600
+                break
+            fi
+        done
+    fi
     touch /var/lib/coreocr/license-migrated
 fi
+
+for model in /app/default-models/*; do
+    if [ "${model##*/}" = paddleocr-linux.lic ] && [ -f /app/models/paddleocr-lnux.lic ]; then
+        continue
+    fi
+    copy_missing "$model" "/app/models/${model##*/}" 0644
+done
 
 chown "$app_uid:$app_gid" /var/lib/coreocr "$machine_id_file" /app/Nlogs /app/wwwroot/UploadFile
 exec setpriv --reuid "$app_uid" --regid "$app_gid" --clear-groups dotnet CoreOCROnnx.WebApi.dll "$@"

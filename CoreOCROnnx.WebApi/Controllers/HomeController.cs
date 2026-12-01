@@ -76,7 +76,7 @@ namespace CoreOCROnnx.WebApi.Controllers
         {
             try
             {
-                _ocrEngine.ActivateLicenseIfExists();
+                _ocrEngine.ActivateLicenseIfExists(out string? activationError);
                 LicenseStatus status = _ocrService.GetLicenseStatusInfo();
                 if (status == null)
                 {
@@ -84,7 +84,7 @@ namespace CoreOCROnnx.WebApi.Controllers
                     return Json(BadApiResult("未获取到授权状态。" + error));
                 }
 
-                List<LicenseValidationResult> results = [CreateValidationResult(status.Activated, status, _ocrService.GetError())];
+                List<LicenseValidationResult> results = [CreateValidationResult(status.Activated, status, activationError)];
                 string licensePath = _ocrConfig.ResolveLicensePath();
                 return Json(OkApiResult(new
                 {
@@ -94,8 +94,8 @@ namespace CoreOCROnnx.WebApi.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "获取GPU授权状态失败");
-                return Json(BadApiResult("获取GPU授权状态失败：" + ex.Message));
+                _logger.LogError(ex, "获取授权状态失败");
+                return Json(BadApiResult("获取授权状态失败：" + ex.Message));
             }
         }
 
@@ -183,8 +183,9 @@ namespace CoreOCROnnx.WebApi.Controllers
             try
             {
                 bool activated = _ocrService.ActivateLicense(licensePath);
+                string? error = activated ? null : _ocrService.GetError();
                 LicenseStatus status = _ocrService.GetLicenseStatusInfo();
-                return CreateValidationResult(activated, status, _ocrService.GetError());
+                return CreateValidationResult(activated, status, error);
             }
             catch (Exception ex)
             {
@@ -229,7 +230,7 @@ namespace CoreOCROnnx.WebApi.Controllers
         {
             List<string> lines =
             [
-                $"{DateTime.Now:HH:mm:ss.fff}: GPU授权状态检查",
+                $"{DateTime.Now:HH:mm:ss.fff}: 授权状态检查",
                 "===============================================",
                 licenseSaved ? $"授权文件已保存: {licensePath}" : $"授权文件路径: {licensePath}"
             ];

@@ -42,8 +42,11 @@ namespace CoreOCROnnx.WebApi.Services
         /// 初始化前自动激活授权文件
         /// </summary>
         /// <returns></returns>
-        public bool ActivateLicenseIfExists()
+        public bool ActivateLicenseIfExists() => ActivateLicenseIfExists(out _);
+
+        internal bool ActivateLicenseIfExists(out string? error)
         {
+            error = null;
             if (_licenseActivated)
             {
                 return true;
@@ -52,11 +55,14 @@ namespace CoreOCROnnx.WebApi.Services
             string licensePath = _ocrConfig.ResolveLicensePath();
             if (!File.Exists(licensePath))
             {
+                error = "未找到授权文件。";
                 return false;
             }
 
             Console.WriteLine($"licensePath:{licensePath}");
             _licenseActivated = _ocrService.ActivateLicense(licensePath);
+            if (!_licenseActivated)
+                error = _ocrService.GetError();
             Console.WriteLine(_licenseActivated ? "License activated!" : "License activation failed!");
             return _licenseActivated;
         }

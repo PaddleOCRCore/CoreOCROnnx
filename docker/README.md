@@ -25,7 +25,7 @@ docker compose -f docker/compose.yaml up -d --force-recreate --wait
 
 ## 首次激活 Linux 授权
 
-打开首页获取授权请求码，申请 Linux 授权。把授权保存为 `docker/models/paddleocr-lnux.lic`，或在首页上传 `.lic` 文件。网页上传会写入配置指定的授权路径，默认直接保存到宿主机的 `docker/models/`。授权就绪后重建容器，再上传图片测试文字识别和目标检测。
+Linux 默认授权文件为 `docker/models/paddleocr-linux.lic`，首次启动会从镜像补齐随包的授权文件。已有独立授权时可替换该文件，或在首页上传 `.lic` 文件。网页上传会写入配置指定的路径。旧版文件名 `paddleocr-lnux.lic` 仍可使用。替换文件后重建容器，再上传图片测试文字识别和目标检测。
 
 从旧镜像升级时，启动脚本会把卷内的旧授权复制到宿主机的默认授权路径，已有文件优先。Compose 命名卷 `license` 继续保存容器的机器标识。运行 `down -v` 会删除该标识，重新生成后可能需要重新申请授权。
 

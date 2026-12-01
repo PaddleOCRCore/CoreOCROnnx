@@ -269,11 +269,22 @@ namespace CoreOCROnnx.WebApi
 
         internal string ResolveLicensePath()
         {
+            string defaultPath = Path.Combine(AppContext.BaseDirectory, "models",
+                OperatingSystem.IsLinux() ? "paddleocr-linux.lic" : "paddleocr.lic");
             string path = string.IsNullOrWhiteSpace(OCRLicense)
-                ? Path.Combine("models", OperatingSystem.IsLinux() ? "paddleocr-lnux.lic" : "paddleocr.lic")
-                : OCRLicense;
+                ? defaultPath
+                : Path.GetFullPath(OCRLicense, AppContext.BaseDirectory);
 
-            return Path.GetFullPath(path, AppContext.BaseDirectory);
+            if (OperatingSystem.IsLinux())
+            {
+                string legacyPath = Path.Combine(AppContext.BaseDirectory, "models", "paddleocr-lnux.lic");
+                if (path == legacyPath && !File.Exists(legacyPath))
+                    return defaultPath;
+                if (path == defaultPath && !File.Exists(defaultPath) && File.Exists(legacyPath))
+                    return legacyPath;
+            }
+
+            return path;
         }
     }
 }
