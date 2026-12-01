@@ -1,0 +1,46 @@
+name: test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-x64:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Publish WebAPI and check Windows runtime
+        shell: pwsh
+        run: |
+          $output = Join-Path $env:RUNNER_TEMP 'coreocr-win-x64'
+          dotnet publish CoreOCROnnx.WebApi/CoreOCROnnx.WebApi.csproj `
+            -c Release -r win-x64 --no-self-contained -o $output
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path (Join-Path $output 'CoreOCROnnx.WebApi.dll') -PathType Leaf)) {
+            throw 'Missing published WebAPI assembly.'
+          }
+          if (-not (Get-ChildItem -Path $output -Filter 'PaddleOCROnnx.dll' -Recurse -File)) {
+            throw 'Missing published Windows OCR runtime.'
+          }
+
+  linux-x64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Build and smoke-test the Docker image
+        run: python3 .github/scripts/smoke-docker.py

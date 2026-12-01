@@ -37,3 +37,17 @@ docker compose -f docker/compose.yaml logs --tail=100 ocrwebapi
 ```
 
 更新源码后，重新运行首次部署命令即可构建并启动新镜像。
+
+## GitHub Actions
+
+`test` 在 `master` 更新和发起针对 `master` 的 PR 时验证 Windows x64 发布及 Linux x64 容器，也可手动运行。`docker` 可在 Actions 页面手动运行，默认只构建并验证镜像。勾选 `publish` 后推送到 Docker Hub。从 `master` 手动发布时，还可以勾选 `update_latest`。
+
+在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 中设置以下仓库级配置。
+
+| 类型 | 名称 | 值 |
+| --- | --- | --- |
+| Repository variable | `DOCKERHUB_IMAGE` | `paddleocrcore/coreocronnx-webapi` |
+| Repository variable | `DOCKERHUB_USERNAME` | 有推送权限的 Docker Hub 登录账号 |
+| Repository secret | `DOCKERHUB_TOKEN` | 该账号具有推送权限的访问令牌 |
+
+推送 `vX.Y.Z` 稳定版本标签后，工作流先验证容器，再发布版本、提交和 `latest` 镜像标签，最后发布 GitHub Release。`vX.Y.Z-rc.1` 等预发布标签只构建和验证镜像。手动运行可按需发布 Docker 镜像，选择预发布标签时仍只执行验证。

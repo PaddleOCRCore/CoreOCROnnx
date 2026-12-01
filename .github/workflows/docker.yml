@@ -1,0 +1,103 @@
+name: docker
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Push the validated image to Docker Hub
+        type: boolean
+        default: false
+      update_latest:
+        description: Also update latest when publishing from master
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      stable: ${{ steps.version.outputs.stable }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Classify version tag
+        id: version
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: |
+          stable_version='v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)'
+          version_tag="^${stable_version}(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$"
+          if [[ ! "$GITHUB_REF_NAME" =~ $version_tag || ${#GITHUB_REF_NAME} -gt 129 ]]; then
+            echo '::error::Use vX.Y.Z or vX.Y.Z-prerelease for a Docker release.'
+            exit 1
+          fi
+          if [[ "$GITHUB_REF_NAME" =~ ^${stable_version}$ ]]; then
+            echo 'stable=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build and smoke-test the Docker image
+        run: python3 .github/scripts/smoke-docker.py
+
+      - name: Publish the tested image to Docker Hub
+        if: >-
+          (github.event_name == 'push' && steps.version.outputs.stable == 'true') ||
+          (github.event_name == 'workflow_dispatch' && inputs.publish &&
+            (github.ref_type == 'branch' || steps.version.outputs.stable == 'true'))
+        shell: bash
+        env:
+          DOCKERHUB_IMAGE: ${{ vars.DOCKERHUB_IMAGE }}
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          UPDATE_LATEST: ${{ inputs.update_latest }}
+        run: |
+          if [[ ! "$DOCKERHUB_IMAGE" =~ ^[a-z0-9]+([._-][a-z0-9]+)*/[a-z0-9]+([._-][a-z0-9]+)*$ ]]; then
+            echo '::error::Set DOCKERHUB_IMAGE to a Docker Hub namespace/repository.'
+            exit 1
+          fi
+          if [[ -z "$DOCKERHUB_USERNAME" || -z "$DOCKERHUB_TOKEN" ]]; then
+            echo '::error::Set the DOCKERHUB_USERNAME variable and DOCKERHUB_TOKEN secret.'
+            exit 1
+          fi
+
+          tags=("sha-${GITHUB_SHA:0:12}")
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            tags+=("${GITHUB_REF_NAME#v}" latest)
+          elif [[ "$GITHUB_REF" == refs/heads/master && "$UPDATE_LATEST" == true ]]; then
+            tags+=(latest)
+          fi
+
+          printf '%s' "$DOCKERHUB_TOKEN" | docker login --username "$DOCKERHUB_USERNAME" --password-stdin
+          for tag in "${tags[@]}"; do
+            docker tag coreocronnx-ci:smoke "$DOCKERHUB_IMAGE:$tag"
+            docker push "$DOCKERHUB_IMAGE:$tag"
+          done
+
+  release:
+    needs: docker
+    if: github.event_name == 'push' && needs.docker.outputs.stable == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if is_draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft); then
+            if [[ "$is_draft" == true ]]; then
+              gh release edit "$GITHUB_REF_NAME" --draft=false --prerelease=false
+            fi
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes --title "$GITHUB_REF_NAME"
+          fi
