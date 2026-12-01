@@ -94,6 +94,7 @@ finally:
 - [Go](./Demo/GoDemo)
 - [Python](./Demo/Python/README.md)
 - [Web API 部署与接口文档](./CoreOCROnnx.WebApi/README.md)
+- [Docker 安装与模型映射](./docker/README.md)
 
 <img src="./CoreOCROnnx.SDK/OCRRuntime/ocrDemo.png" width="800px;" alt="WinForms OCR 示例" />
 

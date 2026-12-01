@@ -97,6 +97,7 @@ Read `result["textBlocks"]` to process individual lines. To use local models, ca
 - [Go](./Demo/GoDemo)
 - [Python](./Demo/Python/README.md)
 - [Web API deployment and endpoints](./CoreOCROnnx.WebApi/README.md)
+- [Docker installation and model mounts](./docker/README.md)
 
 <img src="./CoreOCROnnx.SDK/OCRRuntime/ocrDemo.png" width="800px;" alt="WinForms OCR demo" />
 
