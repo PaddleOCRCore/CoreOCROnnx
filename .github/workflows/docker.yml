@@ -21,8 +21,6 @@ jobs:
   docker:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    outputs:
-      stable: ${{ steps.version.outputs.stable }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -79,25 +77,3 @@ jobs:
             docker tag coreocronnx-ci:smoke "$DOCKERHUB_IMAGE:$tag"
             docker push "$DOCKERHUB_IMAGE:$tag"
           done
-
-  release:
-    needs: docker
-    if: github.event_name == 'push' && needs.docker.outputs.stable == 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    steps:
-      - name: Publish GitHub Release
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          if is_draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft); then
-            if [[ "$is_draft" == true ]]; then
-              gh release edit "$GITHUB_REF_NAME" --draft=false --prerelease=false
-            fi
-          else
-            gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes --title "$GITHUB_REF_NAME"
-          fi

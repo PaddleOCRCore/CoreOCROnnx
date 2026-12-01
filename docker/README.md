@@ -46,8 +46,8 @@ docker compose -f docker/compose.yaml logs --tail=100 ocrwebapi
 
 | 类型 | 名称 | 值 |
 | --- | --- | --- |
-| Repository variable | `DOCKERHUB_IMAGE` | `paddleocrcore/coreocronnx-webapi` |
+| Repository variable | `DOCKERHUB_IMAGE` | `paddleocrcore/coreocr-webapi` |
 | Repository variable | `DOCKERHUB_USERNAME` | 有推送权限的 Docker Hub 登录账号 |
 | Repository secret | `DOCKERHUB_TOKEN` | 该账号具有推送权限的访问令牌 |
 
-推送 `vX.Y.Z` 稳定版本标签后，工作流先验证容器，再发布版本、提交和 `latest` 镜像标签，最后发布 GitHub Release。`vX.Y.Z-rc.1` 等预发布标签只构建和验证镜像。手动运行可按需发布 Docker 镜像，选择预发布标签时仍只执行验证。
+推送 `vX.Y.Z` 稳定版本标签会分别启动 `docker` 和 `release` 工作流。`docker` 在容器验证通过后推送版本、提交和 `latest` 镜像标签。`release` 独立发布 GitHub Release。推送 `vX.Y.Z-rc.1` 等预发布标签只启动 Docker 构建和验证。手动运行 `docker` 可按需发布镜像，选择预发布标签时只执行验证。

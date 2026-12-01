@@ -1,9 +1,9 @@
-name: coreocronnx
+name: coreocr
 
 services:
   ocrwebapi:
-    image: coreocronnx-webapi:4.3.0-linux-x64
-    container_name: coreocronnx-webapi
+    image: coreocr-webapi:4.3.0-linux-x64
+    container_name: coreocr-webapi
     platform: linux/amd64
     build:
       context: ..
