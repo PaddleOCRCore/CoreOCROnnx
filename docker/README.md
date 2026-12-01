@@ -2,6 +2,17 @@
 
 需要支持 Linux `amd64` 容器的 Docker Engine。镜像使用 .NET 10 和 ONNX Runtime CPU，附带 PP-OCRv6 tiny、识别字典和 YOLOv8s 模型。
 
+## 使用 Docker Hub 镜像
+
+从仓库根目录运行下面的命令。镜像标签可使用已发布的 `latest` 或具体版本号。
+
+```bash
+docker run -d --name coreocr-webapi -p 17865:17865 --mount "type=bind,source=${PWD}/docker/models,target=/app/models" --mount type=volume,source=coreocr_license,target=/var/lib/coreocr paddleocrcore/coreocr-webapi:latest
+```
+
+`--mount` 需要宿主机的 `docker/models/` 目录已存在。镜像启动时会自动填充缺少的文件。`coreocr_license` 卷用于保存授权所用的容器机器标识。[Docker Hub 镜像](https://hub.docker.com/r/paddleocrcore/coreocr-webapi)
+
+
 ## 使用 Docker Compose 构建并启动
 
 安装 Docker Compose 后，从仓库根目录运行下面的命令。
@@ -30,25 +41,6 @@ docker compose -f docker/compose.yaml up -d --build --wait
 docker compose -f docker/compose.yaml up -d --force-recreate --wait
 ```
 
-## 使用 Docker Hub 镜像
-
-从仓库根目录运行下面的命令。镜像标签可使用已发布的 `latest` 或具体版本号。
-
-```bash
-docker run -d --name coreocr-webapi -p 17865:17865 --mount "type=bind,source=${PWD}/docker/models,target=/app/models" --mount type=volume,source=coreocr_license,target=/var/lib/coreocr paddleocrcore/coreocr-webapi:latest
-```
-
-`--mount` 需要宿主机的 `docker/models/` 目录已存在。镜像启动时会自动填充缺少的文件。`coreocr_license` 卷用于保存授权所用的容器机器标识。[Docker Hub 镜像](https://hub.docker.com/r/paddleocrcore/coreocr-webapi)
-
-## 首次激活 Linux 授权
-
-Linux 默认授权文件为 `docker/models/paddleocr-linux.lic`，首次启动会从镜像补齐随包的授权文件。
-默认授权仅支持识别前5个文本块，可登录http://ocr.axinw.com申请正式授权。
-申请正式授权后可替换该文件，或在首页上传 `.lic` 文件。网页上传会写入配置指定的路径。
-旧版文件名 `paddleocr-lnux.lic` 仍可使用。替换文件后重建容器，再上传图片测试文字识别和目标检测。
-
-从旧镜像升级时，启动脚本会把卷内的旧授权复制到宿主机的默认授权路径，已有文件优先。Compose 命名卷 `license` 继续保存容器的机器标识。运行 `down -v` 会删除该标识，重新生成后可能需要重新申请授权。
-
 ## 查看日志与更新
 
 ```bash
@@ -58,16 +50,12 @@ docker compose -f docker/compose.yaml logs --tail=100 ocrwebapi
 
 更新源码后，重新运行首次部署命令即可构建并启动新镜像。
 
-## GitHub Actions
 
-`test` 在 `master` 更新和发起针对 `master` 的 PR 时验证 Windows x64 发布及 Linux x64 容器，也可手动运行。`docker` 可在 Actions 页面手动运行，默认只构建并验证镜像。勾选 `publish` 后推送到 Docker Hub。从 `master` 手动发布时，还可以勾选 `update_latest`。
+## Linux 授权
 
-在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 中设置以下仓库级配置。
+Linux 默认授权文件为 `docker/models/paddleocr-linux.lic`，首次启动会从镜像补齐随包的授权文件。
+默认授权仅支持识别前5个文本块，可登录http://ocr.axinw.com 申请正式授权。
+申请正式授权后可替换该文件，或在首页上传 `.lic` 文件。网页上传会写入配置指定的路径。
+旧版文件名 `paddleocr-lnux.lic` 仍可使用。替换文件后重建容器，再上传图片测试文字识别和目标检测。
 
-| 类型 | 名称 | 值 |
-| --- | --- | --- |
-| Repository variable | `DOCKERHUB_IMAGE` | `paddleocrcore/coreocr-webapi` |
-| Repository variable | `DOCKERHUB_USERNAME` | 有推送权限的 Docker Hub 登录账号 |
-| Repository secret | `DOCKERHUB_TOKEN` | 该账号具有推送权限的访问令牌 |
-
-推送 `vX.Y.Z` 稳定版本标签会分别启动 `docker` 和 `release` 工作流。`docker` 在容器验证通过后推送版本、提交和 `latest` 镜像标签。`release` 独立发布 GitHub Release。推送 `vX.Y.Z-rc.1` 等预发布标签只启动 Docker 构建和验证。手动运行 `docker` 可按需发布镜像，选择预发布标签时只执行验证。
+从旧镜像升级时，启动脚本会把卷内的旧授权复制到宿主机的默认授权路径，已有文件优先。Compose 命名卷 `license` 继续保存容器的机器标识。运行 `down -v` 会删除该标识，重新生成后可能需要重新申请授权。
