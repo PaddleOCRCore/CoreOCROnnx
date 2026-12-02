@@ -45,12 +45,17 @@ extern "C" {
     __declspec(dllimport) const char* __stdcall DetectScreen();
 
     /// <summary>
-    /// 截取 Windows 屏幕矩形并执行 OCR。右下角坐标不包含在区域内。
-    /// 行框和字符框相对于截图左上角。两个 BMP 输出参数须同时提供或省略。
+    /// 截取指定窗口的客户区矩形并执行 OCR。坐标为客户区物理像素，右侧和下侧不包含。
+    /// 行框和字符框相对于截图左上角。需要 Windows 10 1903 或更新版本。
+    /// 两个 BMP 输出参数须同时提供或同时传入 nullptr。
     /// 分别使用 FreeResultBuffer 释放返回的 JSON 和 BMP 指针。
     /// </summary>
-    __declspec(dllimport) const char* __stdcall DetectScreenRect(int x1, int y1, int x2, int y2,
+    __declspec(dllimport) const char* __stdcall DetectWindowRect(std::uintptr_t hwnd, int x1, int y1, int x2, int y2,
         unsigned char** bmpData = nullptr, std::size_t* bmpSize = nullptr);
+
+    /// <summary>识别整个窗口客户区。BMP 输出及释放方式与 DetectWindowRect 相同。</summary>
+    __declspec(dllimport) const char* __stdcall DetectWindowClient(std::uintptr_t hwnd,
+        unsigned char** bmpData, std::size_t* bmpSize);
     __declspec(dllimport) int __stdcall FreeEngine();
 
     /// <summary>

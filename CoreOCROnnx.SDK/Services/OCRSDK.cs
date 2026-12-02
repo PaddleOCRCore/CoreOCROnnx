@@ -207,11 +207,18 @@ namespace CoreOCROnnx.SDK
         internal static extern IntPtr DetectScreen();
 
         [DllImport(dllFileName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
-        internal static extern IntPtr DetectScreenRect(int x1, int y1, int x2, int y2,
+        internal static extern IntPtr DetectWindowRect(IntPtr hwnd, int x1, int y1, int x2, int y2,
             IntPtr bmpData, IntPtr bmpSize);
 
         [DllImport(dllFileName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
-        internal static extern IntPtr DetectScreenRect(int x1, int y1, int x2, int y2,
+        internal static extern IntPtr DetectWindowRect(IntPtr hwnd, int x1, int y1, int x2, int y2,
+            out IntPtr bmpData, out UIntPtr bmpSize);
+
+        [DllImport(dllFileName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
+        internal static extern IntPtr DetectWindowClient(IntPtr hwnd, IntPtr bmpData, IntPtr bmpSize);
+
+        [DllImport(dllFileName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
+        internal static extern IntPtr DetectWindowClient(IntPtr hwnd,
             out IntPtr bmpData, out UIntPtr bmpSize);
 
         /// <summary>

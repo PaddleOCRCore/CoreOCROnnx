@@ -222,16 +222,34 @@ namespace CoreOCROnnx.SDK
         }
 
         /// <inheritdoc />
-        public OCRResult DetectScreenRect(int x1, int y1, int x2, int y2)
+        public OCRResult DetectWindowRect(IntPtr hwnd, int x1, int y1, int x2, int y2)
         {
-            return GetResult(OCRSDK.DetectScreenRect(x1, y1, x2, y2, IntPtr.Zero, IntPtr.Zero));
+            return GetResult(OCRSDK.DetectWindowRect(hwnd, x1, y1, x2, y2, IntPtr.Zero, IntPtr.Zero));
         }
 
         /// <inheritdoc />
-        public OCRResult DetectScreenRect(int x1, int y1, int x2, int y2, out byte[] bmpData)
+        public OCRResult DetectWindowRect(IntPtr hwnd, int x1, int y1, int x2, int y2, out byte[] bmpData)
+        {
+            var ptrResult = OCRSDK.DetectWindowRect(hwnd, x1, y1, x2, y2, out var ptrBmp, out var bmpSize);
+            return GetResultWithBmp(ptrResult, ptrBmp, bmpSize, out bmpData);
+        }
+
+        /// <inheritdoc />
+        public OCRResult DetectWindowClient(IntPtr hwnd)
+        {
+            return GetResult(OCRSDK.DetectWindowClient(hwnd, IntPtr.Zero, IntPtr.Zero));
+        }
+
+        /// <inheritdoc />
+        public OCRResult DetectWindowClient(IntPtr hwnd, out byte[] bmpData)
+        {
+            var ptrResult = OCRSDK.DetectWindowClient(hwnd, out var ptrBmp, out var bmpSize);
+            return GetResultWithBmp(ptrResult, ptrBmp, bmpSize, out bmpData);
+        }
+
+        private OCRResult GetResultWithBmp(IntPtr ptrResult, IntPtr ptrBmp, UIntPtr bmpSize, out byte[] bmpData)
         {
             bmpData = new byte[0];
-            var ptrResult = OCRSDK.DetectScreenRect(x1, y1, x2, y2, out var ptrBmp, out var bmpSize);
             try
             {
                 var result = GetResult(ptrResult);
