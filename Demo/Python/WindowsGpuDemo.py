@@ -81,7 +81,7 @@ ocr_config = {
     "doAngle": True,  # 启用方向分类
     "mostAngle": True,  # 方向分类使用角度投票
     "visualize": True,  # 生成 OCR 标注图
-    "return_visualization": True,  # 在检测结果中返回标注图
+    "returnVis": True,  # 在检测结果中返回标注图
     "enable_log": False,
     "isOutputConsole": True,
     "returnCharBoxes": False,  # 返回字符框
@@ -99,8 +99,8 @@ check(dll.Initjson(
 try:
     ocr = read_result(dll.Detect(image), "Detect")
     print(ocr["strRes"])
-    if ocr_config["visualize"] and ocr_config["return_visualization"]:
-        (HERE / "ocr_result.jpg").write_bytes(base64.b64decode(ocr["visualization_jpeg"]))
+    if ocr_config["visualize"] and ocr_config["returnVis"]:
+        (HERE / "ocr_result.jpg").write_bytes(base64.b64decode(ocr["visJpeg"]))
 finally:
     check(dll.FreeEngine() == 0, "FreeEngine")
 
@@ -108,7 +108,7 @@ finally:
 yolo_model = MODELS / "yolov8s.onnx"
 yolo_config = {
     "use_gpu": True, "gpu_id": GPU_ID, "model_type": 1, "confidence_threshold": 0.25,
-    "visualize": True, "return_visualization": True,
+    "visualize": True, "returnVis": True,
 }
 check(dll.YoloInitJson(str(yolo_model).encode("utf-8"), json.dumps(yolo_config).encode("utf-8")),
       "YoloInitJson")
@@ -117,6 +117,6 @@ try:
     print(f"Detections: {yolo['count']}")
     for detection in yolo["detections"]:
         print(detection.get("class_name", detection["class_id"]), detection["confidence"])
-    (HERE / "yolo_result.jpg").write_bytes(base64.b64decode(yolo["visualization_jpeg"]))
+    (HERE / "yolo_result.jpg").write_bytes(base64.b64decode(yolo["visJpeg"]))
 finally:
     check(dll.YoloFreeEngine() == 0, "YoloFreeEngine")
