@@ -202,6 +202,18 @@ namespace CoreOCROnnx.SDK
 
         [DllImport(dllFileName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
         internal static extern IntPtr DetectBase64(string base64);
+
+        [DllImport(dllFileName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
+        internal static extern IntPtr DetectScreen();
+
+        [DllImport(dllFileName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
+        internal static extern IntPtr DetectScreenRect(int x1, int y1, int x2, int y2,
+            IntPtr bmpData, IntPtr bmpSize);
+
+        [DllImport(dllFileName, CallingConvention = CallingConvention.StdCall, SetLastError = true)]
+        internal static extern IntPtr DetectScreenRect(int x1, int y1, int x2, int y2,
+            out IntPtr bmpData, out UIntPtr bmpSize);
+
         /// <summary>
         /// 释放OCR实例
         /// </summary>

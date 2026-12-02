@@ -38,6 +38,19 @@ extern "C" {
     __declspec(dllimport) const char* __stdcall DetectByte(unsigned char* imagebytedata,
         std::size_t size);
     __declspec(dllimport) const char* __stdcall DetectBase64(const char* imagebase64);
+
+    /// <summary>
+    /// 截取 Windows 主显示器并执行 OCR。使用 FreeResultBuffer 释放返回的 JSON 指针。
+    /// </summary>
+    __declspec(dllimport) const char* __stdcall DetectScreen();
+
+    /// <summary>
+    /// 截取 Windows 屏幕矩形并执行 OCR。右下角坐标不包含在区域内。
+    /// 行框和字符框相对于截图左上角。两个 BMP 输出参数须同时提供或省略。
+    /// 分别使用 FreeResultBuffer 释放返回的 JSON 和 BMP 指针。
+    /// </summary>
+    __declspec(dllimport) const char* __stdcall DetectScreenRect(int x1, int y1, int x2, int y2,
+        unsigned char** bmpData = nullptr, std::size_t* bmpSize = nullptr);
     __declspec(dllimport) int __stdcall FreeEngine();
 
     /// <summary>

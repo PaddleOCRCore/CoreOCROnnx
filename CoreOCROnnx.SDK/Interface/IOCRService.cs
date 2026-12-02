@@ -86,6 +86,28 @@ namespace CoreOCROnnx.SDK
         OCRResult DetectBase64(string base64);
 
         /// <summary>
+        /// 截取 Windows 主显示器并执行 OCR。
+        /// </summary>
+        OCRResult DetectScreen();
+
+        /// <summary>
+        /// 截取 Windows 屏幕矩形并执行 OCR。右下角坐标不包含在区域内。
+        /// 行框和字符框相对于截图左上角。
+        /// </summary>
+        OCRResult DetectScreenRect(int x1, int y1, int x2, int y2);
+
+        /// <summary>
+        /// 截取 Windows 屏幕矩形并执行 OCR。右下角坐标不包含在区域内。
+        /// 行框和字符框相对于截图左上角。
+        /// </summary>
+        /// <param name="x1">左上角横坐标。</param>
+        /// <param name="y1">左上角纵坐标。</param>
+        /// <param name="x2">右下角横坐标。</param>
+        /// <param name="y2">右下角纵坐标。</param>
+        /// <param name="bmpData">原始截图的 BMP 字节。</param>
+        OCRResult DetectScreenRect(int x1, int y1, int x2, int y2, out byte[] bmpData);
+
+        /// <summary>
         /// 初始化YOLO模型
         /// </summary>
         /// <param name="modelPath">YOLO ONNX模型路径</param>

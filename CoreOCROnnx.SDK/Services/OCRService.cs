@@ -215,6 +215,43 @@ namespace CoreOCROnnx.SDK
             }
         }
 
+        /// <inheritdoc />
+        public OCRResult DetectScreen()
+        {
+            return GetResult(OCRSDK.DetectScreen());
+        }
+
+        /// <inheritdoc />
+        public OCRResult DetectScreenRect(int x1, int y1, int x2, int y2)
+        {
+            return GetResult(OCRSDK.DetectScreenRect(x1, y1, x2, y2, IntPtr.Zero, IntPtr.Zero));
+        }
+
+        /// <inheritdoc />
+        public OCRResult DetectScreenRect(int x1, int y1, int x2, int y2, out byte[] bmpData)
+        {
+            bmpData = new byte[0];
+            var ptrResult = OCRSDK.DetectScreenRect(x1, y1, x2, y2, out var ptrBmp, out var bmpSize);
+            try
+            {
+                var result = GetResult(ptrResult);
+                if (ptrBmp != IntPtr.Zero)
+                {
+                    var bytes = new byte[checked((int)bmpSize.ToUInt64())];
+                    Marshal.Copy(ptrBmp, bytes, 0, bytes.Length);
+                    bmpData = bytes;
+                }
+                return result;
+            }
+            finally
+            {
+                if (ptrBmp != IntPtr.Zero)
+                {
+                    OCRSDK.FreeResultBuffer(ptrBmp);
+                }
+            }
+        }
+
         /// <summary>
         /// 初始化YOLO模型
         /// </summary>
