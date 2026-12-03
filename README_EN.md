@@ -318,3 +318,33 @@ If this project has helped you, scan the QR code below to buy the author a coffe
 ## License
 
 This project is released under the [Apache License Version 2.0](./LICENSE). Contributions are welcome.
+
+## Use Restrictions and Disclaimer for CoreOCROnnx and the Companion E Language Module
+
+This disclaimer applies to the CoreOCROnnx recognition engine, the CoreOCR module for calling the engine from E Language, and all accompanying sample programs, API documentation, and utilities (collectively, the "Software"). Please read this disclaimer in full before using the Software. By downloading, installing, copying, or using the Software, you are deemed to have fully understood and agreed to all of its terms.
+
+### 1. Conditions for Lawful Use
+
+You may use the Software's features, including screen capture, text recognition, and object detection, only if you comply with all applicable laws and regulations and have obtained all legally required authorizations for the intended use. Any use beyond the scope of your lawful authorization is expressly prohibited.
+
+### 2. Prohibited Uses
+
+#### Game Assistance and Cheating
+
+You must not use the Software to develop, test, run, sell, or distribute to others any game assistance tools, cheats, or automated cheating scripts. Prohibited uses include using the Software's window capture, text recognition, or object detection features to implement automatic aiming, automated combat, unattended farming of in-game resources, automatic task completion, circumvention of or interference with anti-cheat mechanisms, or other functions that undermine fair play.
+
+You must not indirectly help third parties engage in any of these prohibited gaming activities, including by wrapping or repackaging the Software, providing a remote recognition API, or processing recognition requests on another party's behalf.
+
+#### Unlawful Activities and Infringement
+
+You must not use the Software to commit fraud, steal other people's account credentials, unlawfully monitor their activities, misappropriate trade secrets, or engage in any other activity that violates applicable laws or regulations.
+
+Without the express written authorization of the screen owner and the parties concerned with the content, you must not capture another person's screen, recognize the contents of private communications, or extract sensitive personal information. You must not unlawfully collect, store, use, sell to others, or distribute personally identifiable information, account credentials, private data, or any other legally protected information.
+
+### 3. Responsibility and Limitation of Liability
+
+If you violate any prohibition in Section 2, you are solely responsible for all resulting consequences, including game account bans, device restrictions, financial losses to you or third parties, enforcement action by platform operators, administrative penalties, and any resulting criminal liability.
+
+To the fullest extent permitted by the laws of the People's Republic of China, the developers and publishers of the Software bear no direct or indirect liability for your prohibited use or any resulting consequences. They are under no obligation to provide any assistance, defense, or compensation in connection with your prohibited use.
+
+Nothing in this disclaimer excludes or limits any statutory liability that cannot lawfully be excluded or limited.
