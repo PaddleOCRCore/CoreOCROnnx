@@ -12,8 +12,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="CoreOCRRuntime.Onnx.CPU.win-x64" Version="4.3.0" Condition="'$(RuntimeIdentifier)' != 'linux-x64'" />
-    <PackageReference Include="CoreOCRRuntime.Onnx.CPU.linux-x64" Version="4.3.0" Condition="'$(RuntimeIdentifier)' == 'linux-x64'" />
+    <PackageReference Include="CoreOCRRuntime.Onnx.CPU.win-x64" Version="4.3.1" Condition="'$(RuntimeIdentifier)' != 'linux-x64'" />
+    <PackageReference Include="CoreOCRRuntime.Onnx.CPU.linux-x64" Version="4.3.1" Condition="'$(RuntimeIdentifier)' == 'linux-x64'" />
     <PackageReference Include="Scalar.AspNetCore.Microsoft" Version="2.17.3" />
     <PackageReference Include="SkiaSharp" Version="3.119.1" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.1" Condition="'$(RuntimeIdentifier)' == 'linux-x64'" />
