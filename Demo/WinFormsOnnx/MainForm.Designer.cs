@@ -213,7 +213,7 @@ namespace WinFormsApp
             mainMenu.Items.AddRange(new ToolStripItem[] { licenseMenu, toolsMenu, helpMenu });
             mainMenu.Location = new Point(0, 0);
             mainMenu.Name = "mainMenu";
-            mainMenu.Size = new Size(1200, 25);
+            mainMenu.Size = new Size(1260, 25);
             mainMenu.TabIndex = 2;
             // 
             // licenseMenu
@@ -226,21 +226,21 @@ namespace WinFormsApp
             // licenseRequestMenu
             // 
             licenseRequestMenu.Name = "licenseRequestMenu";
-            licenseRequestMenu.Size = new Size(180, 22);
+            licenseRequestMenu.Size = new Size(160, 22);
             licenseRequestMenu.Text = "生成授权申请码";
             licenseRequestMenu.Click += ToolStripMenuItemGetLicenseRequestCode_Click;
             // 
             // licenseTrialMenu
             // 
             licenseTrialMenu.Name = "licenseTrialMenu";
-            licenseTrialMenu.Size = new Size(180, 22);
+            licenseTrialMenu.Size = new Size(160, 22);
             licenseTrialMenu.Text = "免费试用 GPU";
             licenseTrialMenu.Click += ToolStripMenuItemApplyGPUTrial_Click;
             // 
             // licenseStatusMenu
             // 
             licenseStatusMenu.Name = "licenseStatusMenu";
-            licenseStatusMenu.Size = new Size(180, 22);
+            licenseStatusMenu.Size = new Size(160, 22);
             licenseStatusMenu.Text = "查看 GPU 授权";
             licenseStatusMenu.Click += ToolStripMenuItemCheckLicense_Click;
             // 
@@ -292,14 +292,14 @@ namespace WinFormsApp
             statusStrip.Items.AddRange(new ToolStripItem[] { configurationLabel, operationLabel, durationLabel });
             statusStrip.Location = new Point(0, 738);
             statusStrip.Name = "statusStrip";
-            statusStrip.Size = new Size(1200, 22);
+            statusStrip.Size = new Size(1260, 22);
             statusStrip.SizingGrip = false;
             statusStrip.TabIndex = 1;
             // 
             // configurationLabel
             // 
             configurationLabel.Name = "configurationLabel";
-            configurationLabel.Size = new Size(1185, 17);
+            configurationLabel.Size = new Size(1245, 17);
             configurationLabel.Spring = true;
             configurationLabel.TextAlign = ContentAlignment.MiddleLeft;
             // 
@@ -372,7 +372,7 @@ namespace WinFormsApp
             ocrHeader.Name = "ocrHeader";
             ocrHeader.RowCount = 1;
             ocrHeader.RowStyles.Add(new RowStyle());
-            ocrHeader.Size = new Size(1168, 140);
+            ocrHeader.Size = new Size(1228, 140);
             ocrHeader.TabIndex = 0;
             // 
             // ocrSettings
@@ -386,7 +386,7 @@ namespace WinFormsApp
             ocrSettings.Margin = new Padding(0, 0, 8, 0);
             ocrSettings.Name = "ocrSettings";
             ocrSettings.Padding = new Padding(10, 8, 10, 8);
-            ocrSettings.Size = new Size(704, 140);
+            ocrSettings.Size = new Size(741, 140);
             ocrSettings.TabIndex = 0;
             ocrSettings.TabStop = false;
             ocrSettings.Text = "识别设置";
@@ -425,7 +425,7 @@ namespace WinFormsApp
             ocrSettingsLayout.RowStyles.Add(new RowStyle());
             ocrSettingsLayout.RowStyles.Add(new RowStyle());
             ocrSettingsLayout.RowStyles.Add(new RowStyle());
-            ocrSettingsLayout.Size = new Size(684, 108);
+            ocrSettingsLayout.Size = new Size(721, 108);
             ocrSettingsLayout.TabIndex = 0;
             // 
             // ocrSetting0A
@@ -449,7 +449,7 @@ namespace WinFormsApp
             ocrModel.Location = new Point(95, 4);
             ocrModel.Margin = new Padding(3, 4, 5, 4);
             ocrModel.Name = "ocrModel";
-            ocrModel.Size = new Size(138, 25);
+            ocrModel.Size = new Size(157, 25);
             ocrModel.TabIndex = 1;
             // 
             // ocrSetting0B
@@ -457,7 +457,7 @@ namespace WinFormsApp
             ocrSetting0B.Anchor = AnchorStyles.Right;
             ocrSetting0B.AutoSize = true;
             ocrSetting0B.ForeColor = Color.FromArgb(71, 85, 105);
-            ocrSetting0B.Location = new Point(310, 8);
+            ocrSetting0B.Location = new Point(313, 8);
             ocrSetting0B.Margin = new Padding(4, 0, 8, 0);
             ocrSetting0B.Name = "ocrSetting0B";
             ocrSetting0B.Size = new Size(32, 17);
@@ -470,10 +470,10 @@ namespace WinFormsApp
             ocrDevice.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             ocrDevice.DropDownStyle = ComboBoxStyle.DropDownList;
             ocrDevice.Items.AddRange(new object[] { "CPU", "GPU" });
-            ocrDevice.Location = new Point(353, 4);
+            ocrDevice.Location = new Point(356, 4);
             ocrDevice.Margin = new Padding(3, 4, 5, 4);
             ocrDevice.Name = "ocrDevice";
-            ocrDevice.Size = new Size(130, 25);
+            ocrDevice.Size = new Size(148, 25);
             ocrDevice.TabIndex = 3;
             ocrDevice.SelectedIndexChanged += UpdateStatus;
             // 
@@ -492,11 +492,11 @@ namespace WinFormsApp
             // 
             // ocrGpuId
             // 
-            ocrGpuId.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            ocrGpuId.Anchor = AnchorStyles.Left;
             ocrGpuId.Location = new Point(95, 37);
             ocrGpuId.Margin = new Padding(3, 4, 5, 4);
             ocrGpuId.Name = "ocrGpuId";
-            ocrGpuId.Size = new Size(138, 23);
+            ocrGpuId.Size = new Size(67, 23);
             ocrGpuId.TabIndex = 5;
             // 
             // ocrRepeatLabel
@@ -532,10 +532,10 @@ namespace WinFormsApp
             ocrSettingsLayout.SetColumnSpan(ocrToggles, 4);
             ocrToggles.Controls.Add(ocrCharacterBoxes);
             ocrToggles.Controls.Add(ocrNativeVisualization);
-            ocrToggles.Location = new Point(238, 70);
+            ocrToggles.Location = new Point(257, 70);
             ocrToggles.Margin = new Padding(0);
             ocrToggles.Name = "ocrToggles";
-            ocrToggles.Size = new Size(446, 31);
+            ocrToggles.Size = new Size(464, 31);
             ocrToggles.TabIndex = 14;
             // 
             // ocrCharacterBoxes
@@ -567,7 +567,7 @@ namespace WinFormsApp
             ocrSetting1B.Anchor = AnchorStyles.Right;
             ocrSetting1B.AutoSize = true;
             ocrSetting1B.ForeColor = Color.FromArgb(71, 85, 105);
-            ocrSetting1B.Location = new Point(492, 8);
+            ocrSetting1B.Location = new Point(513, 8);
             ocrSetting1B.Margin = new Padding(4, 0, 8, 0);
             ocrSetting1B.Name = "ocrSetting1B";
             ocrSetting1B.Size = new Size(60, 17);
@@ -578,7 +578,7 @@ namespace WinFormsApp
             // ocrThreads
             // 
             ocrThreads.Anchor = AnchorStyles.Left;
-            ocrThreads.Location = new Point(563, 5);
+            ocrThreads.Location = new Point(584, 5);
             ocrThreads.Margin = new Padding(3, 4, 5, 4);
             ocrThreads.Name = "ocrThreads";
             ocrThreads.Size = new Size(69, 23);
@@ -590,23 +590,23 @@ namespace WinFormsApp
             ocrSetting2A.Anchor = AnchorStyles.Right;
             ocrSetting2A.AutoSize = true;
             ocrSetting2A.ForeColor = Color.FromArgb(71, 85, 105);
-            ocrSetting2A.Location = new Point(242, 40);
+            ocrSetting2A.Location = new Point(261, 40);
             ocrSetting2A.Margin = new Padding(4, 0, 8, 0);
             ocrSetting2A.Name = "ocrSetting2A";
-            ocrSetting2A.Size = new Size(100, 17);
+            ocrSetting2A.Size = new Size(84, 17);
             ocrSetting2A.TabIndex = 8;
-            ocrSetting2A.Text = "内存上限（MB）";
+            ocrSetting2A.Text = "内存上限(MB)";
             ocrSetting2A.TextAlign = ContentAlignment.MiddleRight;
             // 
             // ocrMemory
             // 
             ocrMemory.Anchor = AnchorStyles.Left;
-            ocrMemory.Location = new Point(353, 37);
+            ocrMemory.Location = new Point(356, 37);
             ocrMemory.Margin = new Padding(3, 4, 5, 4);
             ocrMemory.Maximum = new decimal(new int[] { 8000, 0, 0, 0 });
             ocrMemory.Minimum = new decimal(new int[] { 1, 0, 0, int.MinValue });
             ocrMemory.Name = "ocrMemory";
-            ocrMemory.Size = new Size(130, 23);
+            ocrMemory.Size = new Size(65, 23);
             ocrMemory.TabIndex = 9;
             // 
             // ocrSetting2B
@@ -614,7 +614,7 @@ namespace WinFormsApp
             ocrSetting2B.Anchor = AnchorStyles.Right;
             ocrSetting2B.AutoSize = true;
             ocrSetting2B.ForeColor = Color.FromArgb(71, 85, 105);
-            ocrSetting2B.Location = new Point(508, 40);
+            ocrSetting2B.Location = new Point(529, 40);
             ocrSetting2B.Margin = new Padding(4, 0, 8, 0);
             ocrSetting2B.Name = "ocrSetting2B";
             ocrSetting2B.Size = new Size(44, 17);
@@ -625,7 +625,7 @@ namespace WinFormsApp
             // ocrInstances
             // 
             ocrInstances.Anchor = AnchorStyles.Left;
-            ocrInstances.Location = new Point(563, 37);
+            ocrInstances.Location = new Point(584, 37);
             ocrInstances.Margin = new Padding(3, 4, 5, 4);
             ocrInstances.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
             ocrInstances.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
@@ -641,11 +641,11 @@ namespace WinFormsApp
             ocrActions.BackColor = Color.White;
             ocrActions.Controls.Add(ocrActionButtons);
             ocrActions.Dock = DockStyle.Fill;
-            ocrActions.Location = new Point(712, 0);
+            ocrActions.Location = new Point(749, 0);
             ocrActions.Margin = new Padding(0);
             ocrActions.Name = "ocrActions";
             ocrActions.Padding = new Padding(10, 8, 10, 8);
-            ocrActions.Size = new Size(456, 140);
+            ocrActions.Size = new Size(479, 140);
             ocrActions.TabIndex = 1;
             ocrActions.TabStop = false;
             ocrActions.Text = "操作";
@@ -675,7 +675,7 @@ namespace WinFormsApp
             ocrActionButtons.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
             ocrActionButtons.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
             ocrActionButtons.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            ocrActionButtons.Size = new Size(436, 108);
+            ocrActionButtons.Size = new Size(459, 108);
             ocrActionButtons.TabIndex = 0;
             ocrActionButtons.ClientSizeChanged += ActionGrid_ClientSizeChanged;
             // 
@@ -758,7 +758,7 @@ namespace WinFormsApp
             ocrClear.ForeColor = Color.FromArgb(30, 41, 59);
             ocrClear.Location = new Point(289, 39);
             ocrClear.Name = "ocrClear";
-            ocrClear.Size = new Size(144, 30);
+            ocrClear.Size = new Size(167, 30);
             ocrClear.TabIndex = 4;
             ocrClear.Text = "清空列表";
             ocrClear.UseVisualStyleBackColor = false;
@@ -874,7 +874,7 @@ namespace WinFormsApp
             ocrContentSplit.Panel2.Controls.Add(ocrResultTools);
             ocrContentSplit.Panel2MinSize = 180;
             ocrContentSplit.Size = new Size(1040, 511);
-            ocrContentSplit.SplitterDistance = 504;
+            ocrContentSplit.SplitterDistance = 503;
             ocrContentSplit.SplitterWidth = 7;
             ocrContentSplit.TabIndex = 0;
             // 
@@ -888,7 +888,7 @@ namespace WinFormsApp
             ocrPreviewArea.Dock = DockStyle.Fill;
             ocrPreviewArea.Location = new Point(0, 41);
             ocrPreviewArea.Name = "ocrPreviewArea";
-            ocrPreviewArea.Size = new Size(504, 470);
+            ocrPreviewArea.Size = new Size(503, 470);
             ocrPreviewArea.TabIndex = 0;
             ocrPreviewArea.DragDrop += ocr_DragDrop;
             ocrPreviewArea.DragEnter += Image_DragEnter;
@@ -916,7 +916,7 @@ namespace WinFormsApp
             ocrPreviewHint.ForeColor = Color.FromArgb(71, 85, 105);
             ocrPreviewHint.Location = new Point(0, 0);
             ocrPreviewHint.Name = "ocrPreviewHint";
-            ocrPreviewHint.Size = new Size(504, 470);
+            ocrPreviewHint.Size = new Size(503, 470);
             ocrPreviewHint.TabIndex = 1;
             ocrPreviewHint.Text = "打开、拖入或粘贴图片";
             ocrPreviewHint.TextAlign = ContentAlignment.MiddleCenter;
@@ -936,7 +936,7 @@ namespace WinFormsApp
             ocrPreviewTools.Margin = new Padding(0);
             ocrPreviewTools.Name = "ocrPreviewTools";
             ocrPreviewTools.Padding = new Padding(4);
-            ocrPreviewTools.Size = new Size(504, 41);
+            ocrPreviewTools.Size = new Size(503, 41);
             ocrPreviewTools.TabIndex = 1;
             // 
             // ocrPreviewLabel
@@ -985,7 +985,7 @@ namespace WinFormsApp
             ocrResultTabs.Location = new Point(0, 0);
             ocrResultTabs.Name = "ocrResultTabs";
             ocrResultTabs.SelectedIndex = 0;
-            ocrResultTabs.Size = new Size(529, 465);
+            ocrResultTabs.Size = new Size(530, 465);
             ocrResultTabs.TabIndex = 0;
             ocrResultTabs.SelectedIndexChanged += UpdateStatus;
             // 
@@ -996,7 +996,7 @@ namespace WinFormsApp
             ocrResultTab.Location = new Point(4, 26);
             ocrResultTab.Name = "ocrResultTab";
             ocrResultTab.Padding = new Padding(8);
-            ocrResultTab.Size = new Size(521, 435);
+            ocrResultTab.Size = new Size(522, 435);
             ocrResultTab.TabIndex = 0;
             ocrResultTab.Text = "结果";
             // 
@@ -1012,7 +1012,7 @@ namespace WinFormsApp
             ocrResult.Name = "ocrResult";
             ocrResult.ReadOnly = true;
             ocrResult.ScrollBars = ScrollBars.Vertical;
-            ocrResult.Size = new Size(505, 419);
+            ocrResult.Size = new Size(506, 419);
             ocrResult.TabIndex = 0;
             // 
             // ocrJsonTab
@@ -1080,7 +1080,7 @@ namespace WinFormsApp
             ocrResultTools.Margin = new Padding(0);
             ocrResultTools.Name = "ocrResultTools";
             ocrResultTools.Padding = new Padding(4);
-            ocrResultTools.Size = new Size(529, 46);
+            ocrResultTools.Size = new Size(530, 46);
             ocrResultTools.TabIndex = 1;
             // 
             // ocrCopy
@@ -1166,7 +1166,7 @@ namespace WinFormsApp
             yoloHeader.Name = "yoloHeader";
             yoloHeader.RowCount = 1;
             yoloHeader.RowStyles.Add(new RowStyle());
-            yoloHeader.Size = new Size(1168, 163);
+            yoloHeader.Size = new Size(1228, 163);
             yoloHeader.TabIndex = 0;
             // 
             // yoloSettings
@@ -1180,7 +1180,7 @@ namespace WinFormsApp
             yoloSettings.Margin = new Padding(0, 0, 8, 0);
             yoloSettings.Name = "yoloSettings";
             yoloSettings.Padding = new Padding(10, 8, 10, 8);
-            yoloSettings.Size = new Size(704, 163);
+            yoloSettings.Size = new Size(741, 163);
             yoloSettings.TabIndex = 0;
             yoloSettings.TabStop = false;
             yoloSettings.Text = "识别设置";
@@ -1222,7 +1222,7 @@ namespace WinFormsApp
             yoloSettingsLayout.RowStyles.Add(new RowStyle());
             yoloSettingsLayout.RowStyles.Add(new RowStyle());
             yoloSettingsLayout.RowStyles.Add(new RowStyle());
-            yoloSettingsLayout.Size = new Size(684, 131);
+            yoloSettingsLayout.Size = new Size(721, 131);
             yoloSettingsLayout.TabIndex = 0;
             // 
             // yoloModelFileLabel
@@ -1247,7 +1247,7 @@ namespace WinFormsApp
             yoloModelFile.Margin = new Padding(3, 4, 4, 4);
             yoloModelFile.Name = "yoloModelFile";
             yoloModelFile.ReadOnly = true;
-            yoloModelFile.Size = new Size(452, 23);
+            yoloModelFile.Size = new Size(490, 23);
             yoloModelFile.TabIndex = 1;
             // 
             // yoloModelButton
@@ -1259,9 +1259,9 @@ namespace WinFormsApp
             yoloModelButton.FlatAppearance.MouseOverBackColor = Color.FromArgb(239, 246, 255);
             yoloModelButton.FlatStyle = FlatStyle.Flat;
             yoloModelButton.ForeColor = Color.FromArgb(30, 41, 59);
-            yoloModelButton.Location = new Point(548, 3);
+            yoloModelButton.Location = new Point(586, 3);
             yoloModelButton.Name = "yoloModelButton";
-            yoloModelButton.Size = new Size(133, 30);
+            yoloModelButton.Size = new Size(132, 30);
             yoloModelButton.TabIndex = 2;
             yoloModelButton.Text = "选择模型";
             yoloModelButton.UseVisualStyleBackColor = false;
@@ -1288,7 +1288,7 @@ namespace WinFormsApp
             yoloModel.Location = new Point(89, 40);
             yoloModel.Margin = new Padding(3, 4, 10, 4);
             yoloModel.Name = "yoloModel";
-            yoloModel.Size = new Size(188, 25);
+            yoloModel.Size = new Size(208, 25);
             yoloModel.TabIndex = 3;
             // 
             // yoloSetting1B
@@ -1296,7 +1296,7 @@ namespace WinFormsApp
             yoloSetting1B.Anchor = AnchorStyles.Right;
             yoloSetting1B.AutoSize = true;
             yoloSetting1B.ForeColor = Color.FromArgb(71, 85, 105);
-            yoloSetting1B.Location = new Point(319, 44);
+            yoloSetting1B.Location = new Point(339, 44);
             yoloSetting1B.Margin = new Padding(4, 0, 8, 0);
             yoloSetting1B.Name = "yoloSetting1B";
             yoloSetting1B.Size = new Size(32, 17);
@@ -1309,10 +1309,10 @@ namespace WinFormsApp
             yoloDevice.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             yoloDevice.DropDownStyle = ComboBoxStyle.DropDownList;
             yoloDevice.Items.AddRange(new object[] { "CPU", "GPU" });
-            yoloDevice.Location = new Point(362, 40);
+            yoloDevice.Location = new Point(382, 40);
             yoloDevice.Margin = new Padding(3, 4, 10, 4);
             yoloDevice.Name = "yoloDevice";
-            yoloDevice.Size = new Size(173, 25);
+            yoloDevice.Size = new Size(191, 25);
             yoloDevice.TabIndex = 5;
             yoloDevice.SelectedIndexChanged += UpdateStatus;
             // 
@@ -1344,7 +1344,7 @@ namespace WinFormsApp
             yoloSetting2B.Anchor = AnchorStyles.Right;
             yoloSetting2B.AutoSize = true;
             yoloSetting2B.ForeColor = Color.FromArgb(71, 85, 105);
-            yoloSetting2B.Location = new Point(291, 76);
+            yoloSetting2B.Location = new Point(311, 76);
             yoloSetting2B.Margin = new Padding(4, 0, 8, 0);
             yoloSetting2B.Name = "yoloSetting2B";
             yoloSetting2B.Size = new Size(60, 17);
@@ -1355,7 +1355,7 @@ namespace WinFormsApp
             // yoloThreads
             // 
             yoloThreads.Anchor = AnchorStyles.Left;
-            yoloThreads.Location = new Point(362, 73);
+            yoloThreads.Location = new Point(382, 73);
             yoloThreads.Margin = new Padding(3, 4, 10, 4);
             yoloThreads.Maximum = new decimal(new int[] { 128, 0, 0, 0 });
             yoloThreads.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
@@ -1396,7 +1396,7 @@ namespace WinFormsApp
             yoloSetting3B.Anchor = AnchorStyles.Right;
             yoloSetting3B.AutoSize = true;
             yoloSetting3B.ForeColor = Color.FromArgb(71, 85, 105);
-            yoloSetting3B.Location = new Point(322, 107);
+            yoloSetting3B.Location = new Point(342, 107);
             yoloSetting3B.Margin = new Padding(4, 0, 8, 0);
             yoloSetting3B.Name = "yoloSetting3B";
             yoloSetting3B.Size = new Size(29, 17);
@@ -1409,7 +1409,7 @@ namespace WinFormsApp
             yoloIou.Anchor = AnchorStyles.Left;
             yoloIou.DecimalPlaces = 2;
             yoloIou.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
-            yoloIou.Location = new Point(362, 104);
+            yoloIou.Location = new Point(382, 104);
             yoloIou.Margin = new Padding(3, 4, 10, 4);
             yoloIou.Maximum = new decimal(new int[] { 1, 0, 0, 0 });
             yoloIou.Minimum = new decimal(new int[] { 1, 0, 0, 131072 });
@@ -1422,7 +1422,7 @@ namespace WinFormsApp
             // 
             yoloTensor.Anchor = AnchorStyles.Left;
             yoloTensor.AutoSize = true;
-            yoloTensor.Location = new Point(548, 42);
+            yoloTensor.Location = new Point(586, 42);
             yoloTensor.Margin = new Padding(3, 4, 5, 4);
             yoloTensor.Name = "yoloTensor";
             yoloTensor.Size = new Size(95, 21);
@@ -1436,7 +1436,7 @@ namespace WinFormsApp
             yoloNativeVisualization.AutoSize = true;
             yoloNativeVisualization.Checked = true;
             yoloNativeVisualization.CheckState = CheckState.Checked;
-            yoloNativeVisualization.Location = new Point(548, 74);
+            yoloNativeVisualization.Location = new Point(586, 74);
             yoloNativeVisualization.Margin = new Padding(3, 4, 5, 4);
             yoloNativeVisualization.Name = "yoloNativeVisualization";
             yoloNativeVisualization.Size = new Size(123, 21);
@@ -1448,7 +1448,7 @@ namespace WinFormsApp
             // 
             yoloNativeLog.Anchor = AnchorStyles.Left;
             yoloNativeLog.AutoSize = true;
-            yoloNativeLog.Location = new Point(548, 105);
+            yoloNativeLog.Location = new Point(586, 105);
             yoloNativeLog.Margin = new Padding(3, 4, 5, 4);
             yoloNativeLog.Name = "yoloNativeLog";
             yoloNativeLog.Size = new Size(75, 21);
@@ -1463,11 +1463,11 @@ namespace WinFormsApp
             yoloActions.BackColor = Color.White;
             yoloActions.Controls.Add(yoloActionButtons);
             yoloActions.Dock = DockStyle.Fill;
-            yoloActions.Location = new Point(712, 0);
+            yoloActions.Location = new Point(749, 0);
             yoloActions.Margin = new Padding(0);
             yoloActions.Name = "yoloActions";
             yoloActions.Padding = new Padding(10, 8, 10, 8);
-            yoloActions.Size = new Size(456, 163);
+            yoloActions.Size = new Size(479, 163);
             yoloActions.TabIndex = 1;
             yoloActions.TabStop = false;
             yoloActions.Text = "操作";
@@ -1498,7 +1498,7 @@ namespace WinFormsApp
             yoloActionButtons.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
             yoloActionButtons.RowStyles.Add(new RowStyle(SizeType.Absolute, 22F));
             yoloActionButtons.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            yoloActionButtons.Size = new Size(436, 131);
+            yoloActionButtons.Size = new Size(459, 131);
             yoloActionButtons.TabIndex = 0;
             yoloActionButtons.ClientSizeChanged += ActionGrid_ClientSizeChanged;
             // 
@@ -1581,7 +1581,7 @@ namespace WinFormsApp
             yoloClear.ForeColor = Color.FromArgb(30, 41, 59);
             yoloClear.Location = new Point(285, 51);
             yoloClear.Name = "yoloClear";
-            yoloClear.Size = new Size(148, 32);
+            yoloClear.Size = new Size(171, 32);
             yoloClear.TabIndex = 4;
             yoloClear.Text = "清空列表";
             yoloClear.UseVisualStyleBackColor = false;
@@ -1697,7 +1697,7 @@ namespace WinFormsApp
             yoloContentSplit.Panel2.Controls.Add(yoloResultTools);
             yoloContentSplit.Panel2MinSize = 180;
             yoloContentSplit.Size = new Size(1040, 488);
-            yoloContentSplit.SplitterDistance = 504;
+            yoloContentSplit.SplitterDistance = 503;
             yoloContentSplit.SplitterWidth = 7;
             yoloContentSplit.TabIndex = 0;
             // 
@@ -1711,7 +1711,7 @@ namespace WinFormsApp
             yoloPreviewArea.Dock = DockStyle.Fill;
             yoloPreviewArea.Location = new Point(0, 41);
             yoloPreviewArea.Name = "yoloPreviewArea";
-            yoloPreviewArea.Size = new Size(504, 447);
+            yoloPreviewArea.Size = new Size(503, 447);
             yoloPreviewArea.TabIndex = 0;
             yoloPreviewArea.DragDrop += yolo_DragDrop;
             yoloPreviewArea.DragEnter += Image_DragEnter;
@@ -1739,7 +1739,7 @@ namespace WinFormsApp
             yoloPreviewHint.ForeColor = Color.FromArgb(71, 85, 105);
             yoloPreviewHint.Location = new Point(0, 0);
             yoloPreviewHint.Name = "yoloPreviewHint";
-            yoloPreviewHint.Size = new Size(504, 447);
+            yoloPreviewHint.Size = new Size(503, 447);
             yoloPreviewHint.TabIndex = 1;
             yoloPreviewHint.Text = "打开、拖入或粘贴图片";
             yoloPreviewHint.TextAlign = ContentAlignment.MiddleCenter;
@@ -1759,7 +1759,7 @@ namespace WinFormsApp
             yoloPreviewTools.Margin = new Padding(0);
             yoloPreviewTools.Name = "yoloPreviewTools";
             yoloPreviewTools.Padding = new Padding(4);
-            yoloPreviewTools.Size = new Size(504, 41);
+            yoloPreviewTools.Size = new Size(503, 41);
             yoloPreviewTools.TabIndex = 1;
             // 
             // yoloPreviewLabel
@@ -1808,7 +1808,7 @@ namespace WinFormsApp
             yoloResultTabs.Location = new Point(0, 0);
             yoloResultTabs.Name = "yoloResultTabs";
             yoloResultTabs.SelectedIndex = 0;
-            yoloResultTabs.Size = new Size(529, 442);
+            yoloResultTabs.Size = new Size(530, 442);
             yoloResultTabs.TabIndex = 0;
             yoloResultTabs.SelectedIndexChanged += UpdateStatus;
             // 
@@ -1819,7 +1819,7 @@ namespace WinFormsApp
             yoloResultTab.Location = new Point(4, 26);
             yoloResultTab.Name = "yoloResultTab";
             yoloResultTab.Padding = new Padding(8);
-            yoloResultTab.Size = new Size(521, 412);
+            yoloResultTab.Size = new Size(522, 412);
             yoloResultTab.TabIndex = 0;
             yoloResultTab.Text = "结果";
             // 
@@ -1835,7 +1835,7 @@ namespace WinFormsApp
             yoloResult.Name = "yoloResult";
             yoloResult.ReadOnly = true;
             yoloResult.ScrollBars = ScrollBars.Vertical;
-            yoloResult.Size = new Size(505, 396);
+            yoloResult.Size = new Size(506, 396);
             yoloResult.TabIndex = 0;
             // 
             // yoloJsonTab
@@ -1903,7 +1903,7 @@ namespace WinFormsApp
             yoloResultTools.Margin = new Padding(0);
             yoloResultTools.Name = "yoloResultTools";
             yoloResultTools.Padding = new Padding(4);
-            yoloResultTools.Size = new Size(529, 46);
+            yoloResultTools.Size = new Size(530, 46);
             yoloResultTools.TabIndex = 1;
             // 
             // yoloCopy
