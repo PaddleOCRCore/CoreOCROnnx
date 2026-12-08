@@ -23,6 +23,8 @@ namespace WinFormsApp.Services
     /// </summary>
     public class OCREngine
     {
+        internal const string InitializationSuccess = "文本识别初始化成功";
+
         private static readonly Lazy<IOCRService> _ocrService = new Lazy<IOCRService>(() => new OCRService());
         public static IOCRService ocrService => _ocrService.Value;
         public static string det_infer = "ch_PP-OCRv5_mobile_det.onnx";//OCR检测模型
@@ -30,7 +32,7 @@ namespace WinFormsApp.Services
         public static string cls_infer = "ch_PP-LCNet_x0_25_textline_ori_cls_mobile.onnx";
         public static string keys = "ppocrv5_dict.txt";
         public static int cpu_threads = 8; //CPU预测时的线程数
-        private static bool visualize = true;//是否对结果进行可视化，为true时，预测结果会保存在output文件夹下。
+        public static bool visualize = true;//是否对结果进行可视化，为true时，预测结果会保存在output文件夹下。
 
         public static bool use_gpu = false;//是否使用GPU
         public static int cpu_mem = 0;//CPU内存占用上限，单位MB。-1表示不限制，达到上限将自动回收
@@ -143,7 +145,7 @@ namespace WinFormsApp.Services
             para.ocrpara = oCRParameter;
             para.paraType = EnumParaType.Class;
             //初始化通用文字引擎
-            string msg = "文本识别初始化成功";
+            string msg = InitializationSuccess;
             try
             {
                 if (!ActivateGpuLicenseIfExists())
@@ -161,4 +163,3 @@ namespace WinFormsApp.Services
         }
     }
 }
-

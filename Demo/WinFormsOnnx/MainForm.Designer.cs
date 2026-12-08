@@ -1,816 +1,2177 @@
-﻿namespace WinFormsApp
+﻿#nullable disable
+
+using System.ComponentModel;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace WinFormsApp
 {
     partial class MainForm
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private IContainer components = null;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
+            if (disposing)
             {
-                components.Dispose();
+                DisposeRuntimeResources();
+                components?.Dispose();
             }
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
-            buttonInit = new Button();
-            buttonRec = new Button();
-            textBoxResult = new TextBox();
-            buttonGetBase64 = new Button();
-            groupBox1 = new GroupBox();
-            numericocr_instance_count = new NumericUpDown();
-            label9 = new Label();
-            chkJson = new CheckBox();
-            chkUseGpu = new CheckBox();
-            checkBoxreturnCharBoxes = new CheckBox();
-            buttonFreeEngine = new Button();
-            label7 = new Label();
-            comboBoxModel = new ComboBox();
-            buttonDownModels = new Button();
-            numericUpDowncpu_mem = new NumericUpDown();
-            label6 = new Label();
-            numericUpDownThread = new NumericUpDown();
-            label5 = new Label();
-            numDowncpu_threads = new NumericUpDown();
-            label3 = new Label();
-            numDowngpu_id = new NumericUpDown();
-            label2 = new Label();
-            pictureBoxImg = new PictureBox();
-            groupBox2 = new GroupBox();
-            tabControlMain = new TabControl();
-            tabPageOcr = new TabPage();
-            tabPageYolo = new TabPage();
-            groupBoxYolo = new GroupBox();
-            labelYoloModel = new Label();
-            comboBoxYoloModelType = new ComboBox();
-            textBoxYoloModel = new TextBox();
-            buttonBrowseYolo = new Button();
-            labelYoloType = new Label();
-            labelYoloGpu = new Label();
-            comboBoxYoloUseGpu = new ComboBox();
-            labelYoloGpuId = new Label();
-            numericUpDownYoloGpuId = new NumericUpDown();
-            labelYoloThreads = new Label();
-            numericUpDownYoloThreads = new NumericUpDown();
-            labelYoloConf = new Label();
-            numericUpDownYoloConfidence = new NumericUpDown();
-            labelYoloIou = new Label();
-            numericUpDownYoloIou = new NumericUpDown();
-            checkBoxYoloVisualize = new CheckBox();
-            checkBoxYoloLog = new CheckBox();
-            buttonYoloInit = new Button();
-            buttonYoloDetectTensor = new Button();
-            buttonYoloDetect = new Button();
-            buttonYoloFree = new Button();
-            groupBoxYoloImage = new GroupBox();
-            pictureBoxYolo = new PictureBox();
-            textBoxYoloResult = new TextBox();
-            menuStripMain = new MenuStrip();
-            toolStripMenuItemLicense = new ToolStripMenuItem();
-            toolStripMenuItemGetLicenseRequestCode = new ToolStripMenuItem();
-            ToolStripMenuItemApplyGPUTrial = new ToolStripMenuItem();
-            toolStripMenuItemCheckLicense = new ToolStripMenuItem();
-            groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numericocr_instance_count).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDowncpu_mem).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownThread).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numDowncpu_threads).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numDowngpu_id).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBoxImg).BeginInit();
-            groupBox2.SuspendLayout();
-            tabControlMain.SuspendLayout();
-            tabPageOcr.SuspendLayout();
-            tabPageYolo.SuspendLayout();
-            groupBoxYolo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownYoloGpuId).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownYoloThreads).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownYoloConfidence).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownYoloIou).BeginInit();
-            groupBoxYoloImage.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBoxYolo).BeginInit();
-            menuStripMain.SuspendLayout();
+            ComponentResourceManager resources = new ComponentResourceManager(typeof(MainForm));
+            mainMenu = new MenuStrip();
+            licenseMenu = new ToolStripMenuItem();
+            licenseRequestMenu = new ToolStripMenuItem();
+            licenseTrialMenu = new ToolStripMenuItem();
+            licenseStatusMenu = new ToolStripMenuItem();
+            toolsMenu = new ToolStripMenuItem();
+            modelsMenu = new ToolStripMenuItem();
+            base64Menu = new ToolStripMenuItem();
+            helpMenu = new ToolStripMenuItem();
+            projectMenu = new ToolStripMenuItem();
+            aboutMenu = new ToolStripMenuItem();
+            statusStrip = new StatusStrip();
+            configurationLabel = new ToolStripStatusLabel();
+            operationLabel = new ToolStripStatusLabel();
+            durationLabel = new ToolStripStatusLabel();
+            tabs = new TabControl();
+            ocrTab = new TabPage();
+            ocrLayout = new TableLayoutPanel();
+            ocrHeader = new TableLayoutPanel();
+            ocrSettings = new GroupBox();
+            ocrSettingsLayout = new TableLayoutPanel();
+            ocrSetting0A = new Label();
+            ocrModel = new ComboBox();
+            ocrSetting0B = new Label();
+            ocrDevice = new ComboBox();
+            ocrSetting1A = new Label();
+            ocrGpuId = new NumericUpDown();
+            ocrRepeatLabel = new Label();
+            ocrRepeat = new NumericUpDown();
+            ocrToggles = new FlowLayoutPanel();
+            ocrCharacterBoxes = new CheckBox();
+            ocrNativeVisualization = new CheckBox();
+            ocrSetting1B = new Label();
+            ocrThreads = new NumericUpDown();
+            ocrSetting2A = new Label();
+            ocrMemory = new NumericUpDown();
+            ocrSetting2B = new Label();
+            ocrInstances = new NumericUpDown();
+            ocrActions = new GroupBox();
+            ocrActionButtons = new TableLayoutPanel();
+            ocrInitialize = new Button();
+            ocrRelease = new Button();
+            ocrOpen = new Button();
+            ocrPaste = new Button();
+            ocrClear = new Button();
+            ocrRun = new Button();
+            ocrStop = new Button();
+            ocrSplit = new SplitContainer();
+            ocrFiles = new ListView();
+            ocrFileColumn = new ColumnHeader();
+            ocrStatusColumn = new ColumnHeader();
+            ocrContentSplit = new SplitContainer();
+            ocrPreviewArea = new Panel();
+            ocrPreview = new PictureBox();
+            ocrPreviewHint = new Label();
+            ocrPreviewTools = new FlowLayoutPanel();
+            ocrPreviewLabel = new Label();
+            ocrOverlay = new ComboBox();
+            ocrZoom = new ComboBox();
+            ocrResultTabs = new TabControl();
+            ocrResultTab = new TabPage();
+            ocrResult = new TextBox();
+            ocrJsonTab = new TabPage();
+            ocrJson = new TextBox();
+            ocrLogTab = new TabPage();
+            ocrLog = new TextBox();
+            ocrResultTools = new FlowLayoutPanel();
+            ocrCopy = new Button();
+            ocrExport = new Button();
+            yoloTab = new TabPage();
+            yoloLayout = new TableLayoutPanel();
+            yoloHeader = new TableLayoutPanel();
+            yoloSettings = new GroupBox();
+            yoloSettingsLayout = new TableLayoutPanel();
+            yoloModelFileLabel = new Label();
+            yoloModelFile = new TextBox();
+            yoloModelButton = new Button();
+            yoloSetting1A = new Label();
+            yoloModel = new ComboBox();
+            yoloSetting1B = new Label();
+            yoloDevice = new ComboBox();
+            yoloSetting2A = new Label();
+            yoloGpuId = new NumericUpDown();
+            yoloSetting2B = new Label();
+            yoloThreads = new NumericUpDown();
+            yoloSetting3A = new Label();
+            yoloConfidence = new NumericUpDown();
+            yoloSetting3B = new Label();
+            yoloIou = new NumericUpDown();
+            yoloTensor = new CheckBox();
+            yoloNativeVisualization = new CheckBox();
+            yoloNativeLog = new CheckBox();
+            yoloActions = new GroupBox();
+            yoloActionButtons = new TableLayoutPanel();
+            yoloInitialize = new Button();
+            yoloRelease = new Button();
+            yoloOpen = new Button();
+            yoloPaste = new Button();
+            yoloClear = new Button();
+            yoloRun = new Button();
+            yoloStop = new Button();
+            yoloSplit = new SplitContainer();
+            yoloFiles = new ListView();
+            yoloFileColumn = new ColumnHeader();
+            yoloStatusColumn = new ColumnHeader();
+            yoloContentSplit = new SplitContainer();
+            yoloPreviewArea = new Panel();
+            yoloPreview = new PictureBox();
+            yoloPreviewHint = new Label();
+            yoloPreviewTools = new FlowLayoutPanel();
+            yoloPreviewLabel = new Label();
+            yoloOverlay = new ComboBox();
+            yoloZoom = new ComboBox();
+            yoloResultTabs = new TabControl();
+            yoloResultTab = new TabPage();
+            yoloResult = new TextBox();
+            yoloJsonTab = new TabPage();
+            yoloJson = new TextBox();
+            yoloLogTab = new TabPage();
+            yoloLog = new TextBox();
+            yoloResultTools = new FlowLayoutPanel();
+            yoloCopy = new Button();
+            yoloExport = new Button();
+            mainMenu.SuspendLayout();
+            statusStrip.SuspendLayout();
+            tabs.SuspendLayout();
+            ocrTab.SuspendLayout();
+            ocrLayout.SuspendLayout();
+            ocrHeader.SuspendLayout();
+            ocrSettings.SuspendLayout();
+            ocrSettingsLayout.SuspendLayout();
+            ((ISupportInitialize)ocrGpuId).BeginInit();
+            ((ISupportInitialize)ocrRepeat).BeginInit();
+            ocrToggles.SuspendLayout();
+            ((ISupportInitialize)ocrThreads).BeginInit();
+            ((ISupportInitialize)ocrMemory).BeginInit();
+            ((ISupportInitialize)ocrInstances).BeginInit();
+            ocrActions.SuspendLayout();
+            ocrActionButtons.SuspendLayout();
+            ((ISupportInitialize)ocrSplit).BeginInit();
+            ocrSplit.Panel1.SuspendLayout();
+            ocrSplit.Panel2.SuspendLayout();
+            ocrSplit.SuspendLayout();
+            ((ISupportInitialize)ocrContentSplit).BeginInit();
+            ocrContentSplit.Panel1.SuspendLayout();
+            ocrContentSplit.Panel2.SuspendLayout();
+            ocrContentSplit.SuspendLayout();
+            ocrPreviewArea.SuspendLayout();
+            ((ISupportInitialize)ocrPreview).BeginInit();
+            ocrPreviewTools.SuspendLayout();
+            ocrResultTabs.SuspendLayout();
+            ocrResultTab.SuspendLayout();
+            ocrJsonTab.SuspendLayout();
+            ocrLogTab.SuspendLayout();
+            ocrResultTools.SuspendLayout();
+            yoloTab.SuspendLayout();
+            yoloLayout.SuspendLayout();
+            yoloHeader.SuspendLayout();
+            yoloSettings.SuspendLayout();
+            yoloSettingsLayout.SuspendLayout();
+            ((ISupportInitialize)yoloGpuId).BeginInit();
+            ((ISupportInitialize)yoloThreads).BeginInit();
+            ((ISupportInitialize)yoloConfidence).BeginInit();
+            ((ISupportInitialize)yoloIou).BeginInit();
+            yoloActions.SuspendLayout();
+            yoloActionButtons.SuspendLayout();
+            ((ISupportInitialize)yoloSplit).BeginInit();
+            yoloSplit.Panel1.SuspendLayout();
+            yoloSplit.Panel2.SuspendLayout();
+            yoloSplit.SuspendLayout();
+            ((ISupportInitialize)yoloContentSplit).BeginInit();
+            yoloContentSplit.Panel1.SuspendLayout();
+            yoloContentSplit.Panel2.SuspendLayout();
+            yoloContentSplit.SuspendLayout();
+            yoloPreviewArea.SuspendLayout();
+            ((ISupportInitialize)yoloPreview).BeginInit();
+            yoloPreviewTools.SuspendLayout();
+            yoloResultTabs.SuspendLayout();
+            yoloResultTab.SuspendLayout();
+            yoloJsonTab.SuspendLayout();
+            yoloLogTab.SuspendLayout();
+            yoloResultTools.SuspendLayout();
             SuspendLayout();
             // 
-            // buttonInit
-            // 
-            buttonInit.Location = new Point(606, 23);
-            buttonInit.Name = "buttonInit";
-            buttonInit.Size = new Size(87, 29);
-            buttonInit.TabIndex = 0;
-            buttonInit.Text = "初始化OCR";
-            buttonInit.UseVisualStyleBackColor = true;
-            buttonInit.Click += buttonInit_Click;
-            // 
-            // buttonRec
-            // 
-            buttonRec.Enabled = false;
-            buttonRec.Location = new Point(699, 22);
-            buttonRec.Name = "buttonRec";
-            buttonRec.Size = new Size(214, 60);
-            buttonRec.TabIndex = 1;
-            buttonRec.Text = "OCR文本识别";
-            buttonRec.UseVisualStyleBackColor = true;
-            buttonRec.Click += buttonRec_Click;
-            // 
-            // textBoxResult
-            // 
-            textBoxResult.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            textBoxResult.Location = new Point(534, 143);
-            textBoxResult.Multiline = true;
-            textBoxResult.Name = "textBoxResult";
-            textBoxResult.ScrollBars = ScrollBars.Both;
-            textBoxResult.Size = new Size(547, 482);
-            textBoxResult.TabIndex = 2;
-            // 
-            // buttonGetBase64
-            // 
-            buttonGetBase64.Location = new Point(919, 22);
-            buttonGetBase64.Name = "buttonGetBase64";
-            buttonGetBase64.Size = new Size(120, 28);
-            buttonGetBase64.TabIndex = 3;
-            buttonGetBase64.Text = "获取图片Base64";
-            buttonGetBase64.UseVisualStyleBackColor = true;
-            buttonGetBase64.Click += buttonGetBase64_Click;
-            // 
-            // groupBox1
-            // 
-            groupBox1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            groupBox1.Controls.Add(numericocr_instance_count);
-            groupBox1.Controls.Add(label9);
-            groupBox1.Controls.Add(chkJson);
-            groupBox1.Controls.Add(chkUseGpu);
-            groupBox1.Controls.Add(checkBoxreturnCharBoxes);
-            groupBox1.Controls.Add(buttonFreeEngine);
-            groupBox1.Controls.Add(label7);
-            groupBox1.Controls.Add(comboBoxModel);
-            groupBox1.Controls.Add(buttonDownModels);
-            groupBox1.Controls.Add(numericUpDowncpu_mem);
-            groupBox1.Controls.Add(label6);
-            groupBox1.Controls.Add(numericUpDownThread);
-            groupBox1.Controls.Add(label5);
-            groupBox1.Controls.Add(numDowncpu_threads);
-            groupBox1.Controls.Add(label3);
-            groupBox1.Controls.Add(numDowngpu_id);
-            groupBox1.Controls.Add(label2);
-            groupBox1.Controls.Add(buttonGetBase64);
-            groupBox1.Controls.Add(buttonInit);
-            groupBox1.Controls.Add(buttonRec);
-            groupBox1.Location = new Point(12, 12);
-            groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(1069, 125);
-            groupBox1.TabIndex = 4;
-            groupBox1.TabStop = false;
-            groupBox1.Text = "功能选项";
-            // 
-            // numericocr_instance_count
-            // 
-            numericocr_instance_count.Location = new Point(188, 26);
-            numericocr_instance_count.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
-            numericocr_instance_count.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            numericocr_instance_count.Name = "numericocr_instance_count";
-            numericocr_instance_count.Size = new Size(55, 23);
-            numericocr_instance_count.TabIndex = 32;
-            numericocr_instance_count.Value = new decimal(new int[] { 3, 0, 0, 0 });
-            numericocr_instance_count.ValueChanged += numericocr_instance_count_ValueChanged;
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Location = new Point(100, 29);
-            label9.Name = "label9";
-            label9.Size = new Size(82, 17);
-            label9.TabIndex = 31;
-            label9.Text = "OCR实例数：";
-            label9.TextAlign = ContentAlignment.TopRight;
-            label9.UseWaitCursor = true;
-            // 
-            // chkJson
-            // 
-            chkJson.AutoSize = true;
-            chkJson.Location = new Point(18, 58);
-            chkJson.Name = "chkJson";
-            chkJson.Size = new Size(83, 21);
-            chkJson.TabIndex = 30;
-            chkJson.Text = "输出JSON";
-            chkJson.UseVisualStyleBackColor = true;
-            chkJson.CheckedChanged += chkJson_CheckedChanged;
-            // 
-            // chkUseGpu
-            // 
-            chkUseGpu.AutoSize = true;
-            chkUseGpu.Location = new Point(18, 27);
-            chkUseGpu.Name = "chkUseGpu";
-            chkUseGpu.Size = new Size(76, 21);
-            chkUseGpu.TabIndex = 29;
-            chkUseGpu.Text = "启用GPU";
-            chkUseGpu.UseVisualStyleBackColor = true;
-            chkUseGpu.CheckedChanged += chkUseGpu_CheckedChanged;
-            // 
-            // checkBoxreturnCharBoxes
-            // 
-            checkBoxreturnCharBoxes.AutoSize = true;
-            checkBoxreturnCharBoxes.Location = new Point(107, 58);
-            checkBoxreturnCharBoxes.Name = "checkBoxreturnCharBoxes";
-            checkBoxreturnCharBoxes.Size = new Size(99, 21);
-            checkBoxreturnCharBoxes.TabIndex = 24;
-            checkBoxreturnCharBoxes.Text = "生成单字坐标";
-            checkBoxreturnCharBoxes.UseVisualStyleBackColor = true;
-            // 
-            // buttonFreeEngine
-            // 
-            buttonFreeEngine.Enabled = false;
-            buttonFreeEngine.Location = new Point(606, 54);
-            buttonFreeEngine.Name = "buttonFreeEngine";
-            buttonFreeEngine.Size = new Size(87, 29);
-            buttonFreeEngine.TabIndex = 23;
-            buttonFreeEngine.Text = "释放OCR";
-            buttonFreeEngine.UseVisualStyleBackColor = true;
-            buttonFreeEngine.Click += buttonFreeEngine_Click;
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Location = new Point(18, 92);
-            label7.Name = "label7";
-            label7.Size = new Size(68, 17);
-            label7.TabIndex = 19;
-            label7.Text = "模型方案：";
-            // 
-            // comboBoxModel
-            // 
-            comboBoxModel.FormattingEnabled = true;
-            comboBoxModel.Items.AddRange(new object[] { "PP-OCRv6_tiny", "PP-OCRv6_small", "PP-OCRv6_medium", "PP-OCRv5_mobile", "PP-OCRv5_server", "ch_PP-OCRv4" });
-            comboBoxModel.Location = new Point(92, 89);
-            comboBoxModel.Name = "comboBoxModel";
-            comboBoxModel.Size = new Size(321, 25);
-            comboBoxModel.TabIndex = 18;
-            comboBoxModel.SelectedIndexChanged += comboBoxModel_SelectedIndexChanged;
-            // 
-            // buttonDownModels
-            // 
-            buttonDownModels.Location = new Point(919, 54);
-            buttonDownModels.Name = "buttonDownModels";
-            buttonDownModels.Size = new Size(120, 28);
-            buttonDownModels.TabIndex = 16;
-            buttonDownModels.Text = "下载OCR模型";
-            buttonDownModels.UseVisualStyleBackColor = true;
-            buttonDownModels.Click += buttonDownModels_Click;
-            // 
-            // numericUpDowncpu_mem
-            // 
-            numericUpDowncpu_mem.Location = new Point(534, 57);
-            numericUpDowncpu_mem.Maximum = new decimal(new int[] { 8000, 0, 0, 0 });
-            numericUpDowncpu_mem.Name = "numericUpDowncpu_mem";
-            numericUpDowncpu_mem.Size = new Size(57, 23);
-            numericUpDowncpu_mem.TabIndex = 15;
-            numericUpDowncpu_mem.ValueChanged += numericUpDowncpu_mem_ValueChanged;
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Location = new Point(432, 60);
-            label6.Name = "label6";
-            label6.Size = new Size(96, 17);
-            label6.TabIndex = 14;
-            label6.Text = "内存上限(MB)：";
-            label6.TextAlign = ContentAlignment.TopRight;
-            label6.UseWaitCursor = true;
-            // 
-            // numericUpDownThread
-            // 
-            numericUpDownThread.Location = new Point(534, 26);
-            numericUpDownThread.Name = "numericUpDownThread";
-            numericUpDownThread.Size = new Size(57, 23);
-            numericUpDownThread.TabIndex = 13;
-            numericUpDownThread.Value = new decimal(new int[] { 3, 0, 0, 0 });
-            numericUpDownThread.ValueChanged += numericUpDownThread_ValueChanged;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(436, 29);
-            label5.Name = "label5";
-            label5.Size = new Size(92, 17);
-            label5.TabIndex = 12;
-            label5.Text = "模拟循环识别：";
-            label5.TextAlign = ContentAlignment.TopRight;
-            label5.UseWaitCursor = true;
-            // 
-            // numDowncpu_threads
-            // 
-            numDowncpu_threads.Location = new Point(356, 26);
-            numDowncpu_threads.Name = "numDowncpu_threads";
-            numDowncpu_threads.Size = new Size(57, 23);
-            numDowncpu_threads.TabIndex = 9;
-            numDowncpu_threads.Value = new decimal(new int[] { 8, 0, 0, 0 });
-            numDowncpu_threads.ValueChanged += numDowncpu_threads_ValueChanged;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(272, 29);
-            label3.Name = "label3";
-            label3.Size = new Size(80, 17);
-            label3.TabIndex = 8;
-            label3.Text = "CPU线程数：";
-            label3.TextAlign = ContentAlignment.TopRight;
-            label3.UseWaitCursor = true;
-            // 
-            // numDowngpu_id
-            // 
-            numDowngpu_id.Location = new Point(356, 57);
-            numDowngpu_id.Name = "numDowngpu_id";
-            numDowngpu_id.Size = new Size(57, 23);
-            numDowngpu_id.TabIndex = 7;
-            numDowngpu_id.ValueChanged += numDowngpu_id_ValueChanged;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(287, 60);
-            label2.Name = "label2";
-            label2.Size = new Size(63, 17);
-            label2.TabIndex = 6;
-            label2.Text = "GPU_ID：";
-            label2.TextAlign = ContentAlignment.TopRight;
-            // 
-            // pictureBoxImg
-            // 
-            pictureBoxImg.Dock = DockStyle.Fill;
-            pictureBoxImg.Location = new Point(3, 19);
-            pictureBoxImg.Name = "pictureBoxImg";
-            pictureBoxImg.Size = new Size(510, 460);
-            pictureBoxImg.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBoxImg.TabIndex = 5;
-            pictureBoxImg.TabStop = false;
-            // 
-            // groupBox2
-            // 
-            groupBox2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            groupBox2.Controls.Add(pictureBoxImg);
-            groupBox2.Location = new Point(12, 143);
-            groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(516, 482);
-            groupBox2.TabIndex = 6;
-            groupBox2.TabStop = false;
-            groupBox2.Text = "图片";
-            // 
-            // tabControlMain
-            // 
-            tabControlMain.Controls.Add(tabPageOcr);
-            tabControlMain.Controls.Add(tabPageYolo);
-            tabControlMain.Dock = DockStyle.Fill;
-            tabControlMain.Location = new Point(0, 25);
-            tabControlMain.Name = "tabControlMain";
-            tabControlMain.SelectedIndex = 0;
-            tabControlMain.Size = new Size(1093, 658);
-            tabControlMain.TabIndex = 7;
-            // 
-            // tabPageOcr
-            // 
-            tabPageOcr.Controls.Add(groupBox2);
-            tabPageOcr.Controls.Add(groupBox1);
-            tabPageOcr.Controls.Add(textBoxResult);
-            tabPageOcr.Location = new Point(4, 26);
-            tabPageOcr.Name = "tabPageOcr";
-            tabPageOcr.Padding = new Padding(3);
-            tabPageOcr.Size = new Size(1085, 628);
-            tabPageOcr.TabIndex = 0;
-            tabPageOcr.Text = "OCR";
-            tabPageOcr.UseVisualStyleBackColor = true;
-            // 
-            // tabPageYolo
-            // 
-            tabPageYolo.Controls.Add(groupBoxYolo);
-            tabPageYolo.Controls.Add(groupBoxYoloImage);
-            tabPageYolo.Controls.Add(textBoxYoloResult);
-            tabPageYolo.Location = new Point(4, 26);
-            tabPageYolo.Name = "tabPageYolo";
-            tabPageYolo.Padding = new Padding(3);
-            tabPageYolo.Size = new Size(1085, 628);
-            tabPageYolo.TabIndex = 1;
-            tabPageYolo.Text = "YOLO";
-            tabPageYolo.UseVisualStyleBackColor = true;
-            // 
-            // groupBoxYolo
-            // 
-            groupBoxYolo.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            groupBoxYolo.Controls.Add(labelYoloModel);
-            groupBoxYolo.Controls.Add(comboBoxYoloModelType);
-            groupBoxYolo.Controls.Add(textBoxYoloModel);
-            groupBoxYolo.Controls.Add(buttonBrowseYolo);
-            groupBoxYolo.Controls.Add(labelYoloType);
-            groupBoxYolo.Controls.Add(labelYoloGpu);
-            groupBoxYolo.Controls.Add(comboBoxYoloUseGpu);
-            groupBoxYolo.Controls.Add(labelYoloGpuId);
-            groupBoxYolo.Controls.Add(numericUpDownYoloGpuId);
-            groupBoxYolo.Controls.Add(labelYoloThreads);
-            groupBoxYolo.Controls.Add(numericUpDownYoloThreads);
-            groupBoxYolo.Controls.Add(labelYoloConf);
-            groupBoxYolo.Controls.Add(numericUpDownYoloConfidence);
-            groupBoxYolo.Controls.Add(labelYoloIou);
-            groupBoxYolo.Controls.Add(numericUpDownYoloIou);
-            groupBoxYolo.Controls.Add(checkBoxYoloVisualize);
-            groupBoxYolo.Controls.Add(checkBoxYoloLog);
-            groupBoxYolo.Controls.Add(buttonYoloInit);
-            groupBoxYolo.Controls.Add(buttonYoloDetectTensor);
-            groupBoxYolo.Controls.Add(buttonYoloDetect);
-            groupBoxYolo.Controls.Add(buttonYoloFree);
-            groupBoxYolo.Location = new Point(12, 12);
-            groupBoxYolo.Name = "groupBoxYolo";
-            groupBoxYolo.Size = new Size(1069, 125);
-            groupBoxYolo.TabIndex = 0;
-            groupBoxYolo.TabStop = false;
-            groupBoxYolo.Text = "YOLO功能选项";
-            // 
-            // labelYoloModel
-            // 
-            labelYoloModel.AutoSize = true;
-            labelYoloModel.Location = new Point(16, 30);
-            labelYoloModel.Name = "labelYoloModel";
-            labelYoloModel.Size = new Size(68, 17);
-            labelYoloModel.TabIndex = 0;
-            labelYoloModel.Text = "模型文件：";
-            // 
-            // comboBoxYoloModelType
-            // 
-            comboBoxYoloModelType.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboBoxYoloModelType.Items.AddRange(new object[] { "Detect", "Pose", "Cls", "Seg", "OBB" });
-            comboBoxYoloModelType.Location = new Point(92, 87);
-            comboBoxYoloModelType.Name = "comboBoxYoloModelType";
-            comboBoxYoloModelType.Size = new Size(100, 25);
-            comboBoxYoloModelType.TabIndex = 4;
-            // 
-            // textBoxYoloModel
-            // 
-            textBoxYoloModel.Location = new Point(92, 26);
-            textBoxYoloModel.Name = "textBoxYoloModel";
-            textBoxYoloModel.ReadOnly = true;
-            textBoxYoloModel.Size = new Size(363, 23);
-            textBoxYoloModel.TabIndex = 1;
-            // 
-            // buttonBrowseYolo
-            // 
-            buttonBrowseYolo.Location = new Point(461, 26);
-            buttonBrowseYolo.Name = "buttonBrowseYolo";
-            buttonBrowseYolo.Size = new Size(80, 25);
-            buttonBrowseYolo.TabIndex = 2;
-            buttonBrowseYolo.Text = "选择";
-            buttonBrowseYolo.UseVisualStyleBackColor = true;
-            buttonBrowseYolo.Click += buttonBrowseYolo_Click;
-            // 
-            // labelYoloType
-            // 
-            labelYoloType.AutoSize = true;
-            labelYoloType.Location = new Point(16, 91);
-            labelYoloType.Name = "labelYoloType";
-            labelYoloType.Size = new Size(68, 17);
-            labelYoloType.TabIndex = 3;
-            labelYoloType.Text = "模型类型：";
-            // 
-            // labelYoloGpu
-            // 
-            labelYoloGpu.AutoSize = true;
-            labelYoloGpu.Location = new Point(18, 59);
-            labelYoloGpu.Name = "labelYoloGpu";
-            labelYoloGpu.Size = new Size(68, 17);
-            labelYoloGpu.TabIndex = 5;
-            labelYoloGpu.Text = "推理设备：";
-            // 
-            // comboBoxYoloUseGpu
-            // 
-            comboBoxYoloUseGpu.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboBoxYoloUseGpu.Items.AddRange(new object[] { "CPU", "GPU" });
-            comboBoxYoloUseGpu.Location = new Point(92, 56);
-            comboBoxYoloUseGpu.Name = "comboBoxYoloUseGpu";
-            comboBoxYoloUseGpu.Size = new Size(100, 25);
-            comboBoxYoloUseGpu.TabIndex = 6;
-            // 
-            // labelYoloGpuId
-            // 
-            labelYoloGpuId.AutoSize = true;
-            labelYoloGpuId.Location = new Point(200, 60);
-            labelYoloGpuId.Name = "labelYoloGpuId";
-            labelYoloGpuId.Size = new Size(63, 17);
-            labelYoloGpuId.TabIndex = 7;
-            labelYoloGpuId.Text = "GPU_ID：";
-            // 
-            // numericUpDownYoloGpuId
-            // 
-            numericUpDownYoloGpuId.Location = new Point(269, 57);
-            numericUpDownYoloGpuId.Maximum = new decimal(new int[] { 16, 0, 0, 0 });
-            numericUpDownYoloGpuId.Name = "numericUpDownYoloGpuId";
-            numericUpDownYoloGpuId.Size = new Size(53, 23);
-            numericUpDownYoloGpuId.TabIndex = 8;
-            // 
-            // labelYoloThreads
-            // 
-            labelYoloThreads.AutoSize = true;
-            labelYoloThreads.Location = new Point(349, 60);
-            labelYoloThreads.Name = "labelYoloThreads";
-            labelYoloThreads.Size = new Size(44, 17);
-            labelYoloThreads.TabIndex = 9;
-            labelYoloThreads.Text = "线程：";
-            // 
-            // numericUpDownYoloThreads
-            // 
-            numericUpDownYoloThreads.Location = new Point(395, 57);
-            numericUpDownYoloThreads.Maximum = new decimal(new int[] { 128, 0, 0, 0 });
-            numericUpDownYoloThreads.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            numericUpDownYoloThreads.Name = "numericUpDownYoloThreads";
-            numericUpDownYoloThreads.Size = new Size(60, 23);
-            numericUpDownYoloThreads.TabIndex = 10;
-            numericUpDownYoloThreads.Value = new decimal(new int[] { 30, 0, 0, 0 });
-            // 
-            // labelYoloConf
-            // 
-            labelYoloConf.AutoSize = true;
-            labelYoloConf.Location = new Point(337, 90);
-            labelYoloConf.Name = "labelYoloConf";
-            labelYoloConf.Size = new Size(56, 17);
-            labelYoloConf.TabIndex = 11;
-            labelYoloConf.Text = "置信度：";
-            // 
-            // numericUpDownYoloConfidence
-            // 
-            numericUpDownYoloConfidence.DecimalPlaces = 2;
-            numericUpDownYoloConfidence.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
-            numericUpDownYoloConfidence.Location = new Point(395, 88);
-            numericUpDownYoloConfidence.Maximum = new decimal(new int[] { 1, 0, 0, 0 });
-            numericUpDownYoloConfidence.Minimum = new decimal(new int[] { 1, 0, 0, 131072 });
-            numericUpDownYoloConfidence.Name = "numericUpDownYoloConfidence";
-            numericUpDownYoloConfidence.Size = new Size(60, 23);
-            numericUpDownYoloConfidence.TabIndex = 12;
-            numericUpDownYoloConfidence.Value = new decimal(new int[] { 25, 0, 0, 131072 });
-            // 
-            // labelYoloIou
-            // 
-            labelYoloIou.AutoSize = true;
-            labelYoloIou.Location = new Point(220, 92);
-            labelYoloIou.Name = "labelYoloIou";
-            labelYoloIou.Size = new Size(43, 17);
-            labelYoloIou.TabIndex = 13;
-            labelYoloIou.Text = "IOU：";
-            // 
-            // numericUpDownYoloIou
-            // 
-            numericUpDownYoloIou.DecimalPlaces = 2;
-            numericUpDownYoloIou.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
-            numericUpDownYoloIou.Location = new Point(269, 88);
-            numericUpDownYoloIou.Maximum = new decimal(new int[] { 1, 0, 0, 0 });
-            numericUpDownYoloIou.Minimum = new decimal(new int[] { 1, 0, 0, 131072 });
-            numericUpDownYoloIou.Name = "numericUpDownYoloIou";
-            numericUpDownYoloIou.Size = new Size(53, 23);
-            numericUpDownYoloIou.TabIndex = 14;
-            numericUpDownYoloIou.Value = new decimal(new int[] { 45, 0, 0, 131072 });
-            // 
-            // checkBoxYoloVisualize
-            // 
-            checkBoxYoloVisualize.AutoSize = true;
-            checkBoxYoloVisualize.Checked = true;
-            checkBoxYoloVisualize.CheckState = CheckState.Checked;
-            checkBoxYoloVisualize.Location = new Point(461, 59);
-            checkBoxYoloVisualize.Name = "checkBoxYoloVisualize";
-            checkBoxYoloVisualize.Size = new Size(87, 21);
-            checkBoxYoloVisualize.TabIndex = 15;
-            checkBoxYoloVisualize.Text = "可视化输出";
-            checkBoxYoloVisualize.UseVisualStyleBackColor = true;
-            // 
-            // checkBoxYoloLog
-            // 
-            checkBoxYoloLog.AutoSize = true;
-            checkBoxYoloLog.Location = new Point(461, 89);
-            checkBoxYoloLog.Name = "checkBoxYoloLog";
-            checkBoxYoloLog.Size = new Size(75, 21);
-            checkBoxYoloLog.TabIndex = 16;
-            checkBoxYoloLog.Text = "启用日志";
-            checkBoxYoloLog.UseVisualStyleBackColor = true;
-            // 
-            // buttonYoloInit
-            // 
-            buttonYoloInit.Location = new Point(558, 26);
-            buttonYoloInit.Name = "buttonYoloInit";
-            buttonYoloInit.Size = new Size(100, 35);
-            buttonYoloInit.TabIndex = 17;
-            buttonYoloInit.Text = "初始化YOLO";
-            buttonYoloInit.UseVisualStyleBackColor = true;
-            buttonYoloInit.Click += buttonYoloInit_Click;
-            // 
-            // buttonYoloDetectTensor
-            // 
-            buttonYoloDetectTensor.Enabled = false;
-            buttonYoloDetectTensor.Location = new Point(792, 26);
-            buttonYoloDetectTensor.Name = "buttonYoloDetectTensor";
-            buttonYoloDetectTensor.Size = new Size(122, 81);
-            buttonYoloDetectTensor.TabIndex = 18;
-            buttonYoloDetectTensor.Text = "YOLO识别Tensor";
-            buttonYoloDetectTensor.UseVisualStyleBackColor = true;
-            buttonYoloDetectTensor.Click += buttonYoloDetectTensor_Click;
-            // 
-            // buttonYoloDetect
-            // 
-            buttonYoloDetect.Enabled = false;
-            buttonYoloDetect.Location = new Point(664, 26);
-            buttonYoloDetect.Name = "buttonYoloDetect";
-            buttonYoloDetect.Size = new Size(122, 81);
-            buttonYoloDetect.TabIndex = 18;
-            buttonYoloDetect.Text = "YOLO识别Json";
-            buttonYoloDetect.UseVisualStyleBackColor = true;
-            buttonYoloDetect.Click += buttonYoloDetect_Click;
-            // 
-            // buttonYoloFree
-            // 
-            buttonYoloFree.Enabled = false;
-            buttonYoloFree.Location = new Point(558, 72);
-            buttonYoloFree.Name = "buttonYoloFree";
-            buttonYoloFree.Size = new Size(100, 35);
-            buttonYoloFree.TabIndex = 19;
-            buttonYoloFree.Text = "释放YOLO";
-            buttonYoloFree.UseVisualStyleBackColor = true;
-            buttonYoloFree.Click += buttonYoloFree_Click;
-            // 
-            // groupBoxYoloImage
-            // 
-            groupBoxYoloImage.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            groupBoxYoloImage.Controls.Add(pictureBoxYolo);
-            groupBoxYoloImage.Location = new Point(12, 143);
-            groupBoxYoloImage.Name = "groupBoxYoloImage";
-            groupBoxYoloImage.Size = new Size(516, 507);
-            groupBoxYoloImage.TabIndex = 1;
-            groupBoxYoloImage.TabStop = false;
-            groupBoxYoloImage.Text = "YOLO图片";
-            // 
-            // pictureBoxYolo
-            // 
-            pictureBoxYolo.Dock = DockStyle.Fill;
-            pictureBoxYolo.Location = new Point(3, 19);
-            pictureBoxYolo.Name = "pictureBoxYolo";
-            pictureBoxYolo.Size = new Size(510, 485);
-            pictureBoxYolo.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBoxYolo.TabIndex = 0;
-            pictureBoxYolo.TabStop = false;
-            // 
-            // textBoxYoloResult
-            // 
-            textBoxYoloResult.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            textBoxYoloResult.Location = new Point(534, 143);
-            textBoxYoloResult.Multiline = true;
-            textBoxYoloResult.Name = "textBoxYoloResult";
-            textBoxYoloResult.ScrollBars = ScrollBars.Both;
-            textBoxYoloResult.Size = new Size(547, 507);
-            textBoxYoloResult.TabIndex = 2;
-            // 
-            // menuStripMain
-            // 
-            menuStripMain.Items.AddRange(new ToolStripItem[] { toolStripMenuItemLicense });
-            menuStripMain.Location = new Point(0, 0);
-            menuStripMain.Name = "menuStripMain";
-            menuStripMain.Size = new Size(1093, 25);
-            menuStripMain.TabIndex = 0;
-            menuStripMain.Text = "menuStripMain";
-            // 
-            // toolStripMenuItemLicense
-            // 
-            toolStripMenuItemLicense.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemGetLicenseRequestCode, ToolStripMenuItemApplyGPUTrial, toolStripMenuItemCheckLicense });
-            toolStripMenuItemLicense.Name = "toolStripMenuItemLicense";
-            toolStripMenuItemLicense.Size = new Size(69, 21);
-            toolStripMenuItemLicense.Text = "GPU授权";
-            // 
-            // toolStripMenuItemGetLicenseRequestCode
-            // 
-            toolStripMenuItemGetLicenseRequestCode.Name = "toolStripMenuItemGetLicenseRequestCode";
-            toolStripMenuItemGetLicenseRequestCode.Size = new Size(160, 22);
-            toolStripMenuItemGetLicenseRequestCode.Text = "生成授权申请码";
-            toolStripMenuItemGetLicenseRequestCode.Click += ToolStripMenuItemGetLicenseRequestCode_Click;
-            // 
-            // ToolStripMenuItemApplyGPUTrial
-            // 
-            ToolStripMenuItemApplyGPUTrial.Name = "ToolStripMenuItemApplyGPUTrial";
-            ToolStripMenuItemApplyGPUTrial.Size = new Size(160, 22);
-            ToolStripMenuItemApplyGPUTrial.Text = "免费试用GPU";
-            ToolStripMenuItemApplyGPUTrial.Click += ToolStripMenuItemApplyGPUTrial_Click;
-            // 
-            // toolStripMenuItemCheckLicense
-            // 
-            toolStripMenuItemCheckLicense.Name = "toolStripMenuItemCheckLicense";
-            toolStripMenuItemCheckLicense.Size = new Size(160, 22);
-            toolStripMenuItemCheckLicense.Text = "查看GPU授权";
-            toolStripMenuItemCheckLicense.Click += ToolStripMenuItemCheckLicense_Click;
+            // mainMenu
+            // 
+            mainMenu.BackColor = Color.White;
+            mainMenu.Items.AddRange(new ToolStripItem[] { licenseMenu, toolsMenu, helpMenu });
+            mainMenu.Location = new Point(0, 0);
+            mainMenu.Name = "mainMenu";
+            mainMenu.Size = new Size(1200, 25);
+            mainMenu.TabIndex = 2;
+            // 
+            // licenseMenu
+            // 
+            licenseMenu.DropDownItems.AddRange(new ToolStripItem[] { licenseRequestMenu, licenseTrialMenu, licenseStatusMenu });
+            licenseMenu.Name = "licenseMenu";
+            licenseMenu.Size = new Size(73, 21);
+            licenseMenu.Text = "GPU 授权";
+            // 
+            // licenseRequestMenu
+            // 
+            licenseRequestMenu.Name = "licenseRequestMenu";
+            licenseRequestMenu.Size = new Size(180, 22);
+            licenseRequestMenu.Text = "生成授权申请码";
+            licenseRequestMenu.Click += ToolStripMenuItemGetLicenseRequestCode_Click;
+            // 
+            // licenseTrialMenu
+            // 
+            licenseTrialMenu.Name = "licenseTrialMenu";
+            licenseTrialMenu.Size = new Size(180, 22);
+            licenseTrialMenu.Text = "免费试用 GPU";
+            licenseTrialMenu.Click += ToolStripMenuItemApplyGPUTrial_Click;
+            // 
+            // licenseStatusMenu
+            // 
+            licenseStatusMenu.Name = "licenseStatusMenu";
+            licenseStatusMenu.Size = new Size(180, 22);
+            licenseStatusMenu.Text = "查看 GPU 授权";
+            licenseStatusMenu.Click += ToolStripMenuItemCheckLicense_Click;
+            // 
+            // toolsMenu
+            // 
+            toolsMenu.DropDownItems.AddRange(new ToolStripItem[] { modelsMenu, base64Menu });
+            toolsMenu.Name = "toolsMenu";
+            toolsMenu.Size = new Size(44, 21);
+            toolsMenu.Text = "工具";
+            // 
+            // modelsMenu
+            // 
+            modelsMenu.Name = "modelsMenu";
+            modelsMenu.Size = new Size(158, 22);
+            modelsMenu.Text = "下载 OCR 模型";
+            modelsMenu.Click += DownloadModels_Click;
+            // 
+            // base64Menu
+            // 
+            base64Menu.Name = "base64Menu";
+            base64Menu.Size = new Size(158, 22);
+            base64Menu.Text = "图片 Base64";
+            base64Menu.Click += Base64_Click;
+            // 
+            // helpMenu
+            // 
+            helpMenu.DropDownItems.AddRange(new ToolStripItem[] { projectMenu, aboutMenu });
+            helpMenu.Name = "helpMenu";
+            helpMenu.Size = new Size(44, 21);
+            helpMenu.Text = "帮助";
+            // 
+            // projectMenu
+            // 
+            projectMenu.Name = "projectMenu";
+            projectMenu.Size = new Size(124, 22);
+            projectMenu.Text = "项目主页";
+            projectMenu.Click += ProjectHome_Click;
+            // 
+            // aboutMenu
+            // 
+            aboutMenu.Name = "aboutMenu";
+            aboutMenu.Size = new Size(124, 22);
+            aboutMenu.Text = "关于";
+            aboutMenu.Click += About_Click;
+            // 
+            // statusStrip
+            // 
+            statusStrip.BackColor = Color.White;
+            statusStrip.Items.AddRange(new ToolStripItem[] { configurationLabel, operationLabel, durationLabel });
+            statusStrip.Location = new Point(0, 738);
+            statusStrip.Name = "statusStrip";
+            statusStrip.Size = new Size(1200, 22);
+            statusStrip.SizingGrip = false;
+            statusStrip.TabIndex = 1;
+            // 
+            // configurationLabel
+            // 
+            configurationLabel.Name = "configurationLabel";
+            configurationLabel.Size = new Size(1185, 17);
+            configurationLabel.Spring = true;
+            configurationLabel.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // operationLabel
+            // 
+            operationLabel.ForeColor = Color.FromArgb(71, 85, 105);
+            operationLabel.Name = "operationLabel";
+            operationLabel.Size = new Size(0, 17);
+            // 
+            // durationLabel
+            // 
+            durationLabel.ForeColor = Color.FromArgb(71, 85, 105);
+            durationLabel.Name = "durationLabel";
+            durationLabel.Size = new Size(0, 17);
+            // 
+            // tabs
+            // 
+            tabs.Controls.Add(ocrTab);
+            tabs.Controls.Add(yoloTab);
+            tabs.Dock = DockStyle.Fill;
+            tabs.Location = new Point(0, 25);
+            tabs.Name = "tabs";
+            tabs.SelectedIndex = 0;
+            tabs.Size = new Size(1260, 713);
+            tabs.TabIndex = 0;
+            tabs.SelectedIndexChanged += UpdateStatus;
+            // 
+            // ocrTab
+            // 
+            ocrTab.AllowDrop = true;
+            ocrTab.BackColor = Color.FromArgb(243, 246, 250);
+            ocrTab.Controls.Add(ocrLayout);
+            ocrTab.Location = new Point(4, 26);
+            ocrTab.Name = "ocrTab";
+            ocrTab.Padding = new Padding(12, 8, 12, 10);
+            ocrTab.Size = new Size(1252, 683);
+            ocrTab.TabIndex = 0;
+            ocrTab.Text = "OCR";
+            ocrTab.DragDrop += ocr_DragDrop;
+            ocrTab.DragEnter += Image_DragEnter;
+            // 
+            // ocrLayout
+            // 
+            ocrLayout.ColumnCount = 1;
+            ocrLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            ocrLayout.Controls.Add(ocrHeader, 0, 0);
+            ocrLayout.Controls.Add(ocrSplit, 0, 1);
+            ocrLayout.Dock = DockStyle.Fill;
+            ocrLayout.Location = new Point(12, 8);
+            ocrLayout.Margin = new Padding(0);
+            ocrLayout.Name = "ocrLayout";
+            ocrLayout.RowCount = 2;
+            ocrLayout.RowStyles.Add(new RowStyle());
+            ocrLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            ocrLayout.Size = new Size(1228, 665);
+            ocrLayout.TabIndex = 0;
+            // 
+            // ocrHeader
+            // 
+            ocrHeader.AutoSize = true;
+            ocrHeader.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            ocrHeader.ColumnCount = 2;
+            ocrHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 61F));
+            ocrHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 39F));
+            ocrHeader.Controls.Add(ocrSettings, 0, 0);
+            ocrHeader.Controls.Add(ocrActions, 1, 0);
+            ocrHeader.Dock = DockStyle.Fill;
+            ocrHeader.Location = new Point(0, 0);
+            ocrHeader.Margin = new Padding(0, 0, 0, 8);
+            ocrHeader.Name = "ocrHeader";
+            ocrHeader.RowCount = 1;
+            ocrHeader.RowStyles.Add(new RowStyle());
+            ocrHeader.Size = new Size(1168, 140);
+            ocrHeader.TabIndex = 0;
+            // 
+            // ocrSettings
+            // 
+            ocrSettings.AutoSize = true;
+            ocrSettings.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            ocrSettings.BackColor = Color.White;
+            ocrSettings.Controls.Add(ocrSettingsLayout);
+            ocrSettings.Dock = DockStyle.Fill;
+            ocrSettings.Location = new Point(0, 0);
+            ocrSettings.Margin = new Padding(0, 0, 8, 0);
+            ocrSettings.Name = "ocrSettings";
+            ocrSettings.Padding = new Padding(10, 8, 10, 8);
+            ocrSettings.Size = new Size(704, 140);
+            ocrSettings.TabIndex = 0;
+            ocrSettings.TabStop = false;
+            ocrSettings.Text = "识别设置";
+            // 
+            // ocrSettingsLayout
+            // 
+            ocrSettingsLayout.AutoSize = true;
+            ocrSettingsLayout.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            ocrSettingsLayout.ColumnCount = 6;
+            ocrSettingsLayout.ColumnStyles.Add(new ColumnStyle());
+            ocrSettingsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 36F));
+            ocrSettingsLayout.ColumnStyles.Add(new ColumnStyle());
+            ocrSettingsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 34F));
+            ocrSettingsLayout.ColumnStyles.Add(new ColumnStyle());
+            ocrSettingsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
+            ocrSettingsLayout.Controls.Add(ocrSetting0A, 0, 0);
+            ocrSettingsLayout.Controls.Add(ocrModel, 1, 0);
+            ocrSettingsLayout.Controls.Add(ocrSetting0B, 2, 0);
+            ocrSettingsLayout.Controls.Add(ocrDevice, 3, 0);
+            ocrSettingsLayout.Controls.Add(ocrSetting1A, 0, 1);
+            ocrSettingsLayout.Controls.Add(ocrGpuId, 1, 1);
+            ocrSettingsLayout.Controls.Add(ocrRepeatLabel, 0, 2);
+            ocrSettingsLayout.Controls.Add(ocrRepeat, 1, 2);
+            ocrSettingsLayout.Controls.Add(ocrToggles, 2, 2);
+            ocrSettingsLayout.Controls.Add(ocrSetting1B, 4, 0);
+            ocrSettingsLayout.Controls.Add(ocrThreads, 5, 0);
+            ocrSettingsLayout.Controls.Add(ocrSetting2A, 2, 1);
+            ocrSettingsLayout.Controls.Add(ocrMemory, 3, 1);
+            ocrSettingsLayout.Controls.Add(ocrSetting2B, 4, 1);
+            ocrSettingsLayout.Controls.Add(ocrInstances, 5, 1);
+            ocrSettingsLayout.Dock = DockStyle.Fill;
+            ocrSettingsLayout.Location = new Point(10, 24);
+            ocrSettingsLayout.Margin = new Padding(0);
+            ocrSettingsLayout.Name = "ocrSettingsLayout";
+            ocrSettingsLayout.RowCount = 3;
+            ocrSettingsLayout.RowStyles.Add(new RowStyle());
+            ocrSettingsLayout.RowStyles.Add(new RowStyle());
+            ocrSettingsLayout.RowStyles.Add(new RowStyle());
+            ocrSettingsLayout.Size = new Size(684, 108);
+            ocrSettingsLayout.TabIndex = 0;
+            // 
+            // ocrSetting0A
+            // 
+            ocrSetting0A.Anchor = AnchorStyles.Right;
+            ocrSetting0A.AutoSize = true;
+            ocrSetting0A.ForeColor = Color.FromArgb(71, 85, 105);
+            ocrSetting0A.Location = new Point(28, 8);
+            ocrSetting0A.Margin = new Padding(4, 0, 8, 0);
+            ocrSetting0A.Name = "ocrSetting0A";
+            ocrSetting0A.Size = new Size(56, 17);
+            ocrSetting0A.TabIndex = 0;
+            ocrSetting0A.Text = "模型方案";
+            ocrSetting0A.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // ocrModel
+            // 
+            ocrModel.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            ocrModel.DropDownStyle = ComboBoxStyle.DropDownList;
+            ocrModel.Items.AddRange(new object[] { "PP-OCRv6_tiny", "PP-OCRv6_small", "PP-OCRv6_medium", "PP-OCRv5_mobile", "PP-OCRv5_server", "ch_PP-OCRv4" });
+            ocrModel.Location = new Point(95, 4);
+            ocrModel.Margin = new Padding(3, 4, 5, 4);
+            ocrModel.Name = "ocrModel";
+            ocrModel.Size = new Size(138, 25);
+            ocrModel.TabIndex = 1;
+            // 
+            // ocrSetting0B
+            // 
+            ocrSetting0B.Anchor = AnchorStyles.Right;
+            ocrSetting0B.AutoSize = true;
+            ocrSetting0B.ForeColor = Color.FromArgb(71, 85, 105);
+            ocrSetting0B.Location = new Point(310, 8);
+            ocrSetting0B.Margin = new Padding(4, 0, 8, 0);
+            ocrSetting0B.Name = "ocrSetting0B";
+            ocrSetting0B.Size = new Size(32, 17);
+            ocrSetting0B.TabIndex = 2;
+            ocrSetting0B.Text = "设备";
+            ocrSetting0B.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // ocrDevice
+            // 
+            ocrDevice.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            ocrDevice.DropDownStyle = ComboBoxStyle.DropDownList;
+            ocrDevice.Items.AddRange(new object[] { "CPU", "GPU" });
+            ocrDevice.Location = new Point(353, 4);
+            ocrDevice.Margin = new Padding(3, 4, 5, 4);
+            ocrDevice.Name = "ocrDevice";
+            ocrDevice.Size = new Size(130, 25);
+            ocrDevice.TabIndex = 3;
+            ocrDevice.SelectedIndexChanged += UpdateStatus;
+            // 
+            // ocrSetting1A
+            // 
+            ocrSetting1A.Anchor = AnchorStyles.Right;
+            ocrSetting1A.AutoSize = true;
+            ocrSetting1A.ForeColor = Color.FromArgb(71, 85, 105);
+            ocrSetting1A.Location = new Point(34, 40);
+            ocrSetting1A.Margin = new Padding(4, 0, 8, 0);
+            ocrSetting1A.Name = "ocrSetting1A";
+            ocrSetting1A.Size = new Size(50, 17);
+            ocrSetting1A.TabIndex = 4;
+            ocrSetting1A.Text = "GPU ID";
+            ocrSetting1A.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // ocrGpuId
+            // 
+            ocrGpuId.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            ocrGpuId.Location = new Point(95, 37);
+            ocrGpuId.Margin = new Padding(3, 4, 5, 4);
+            ocrGpuId.Name = "ocrGpuId";
+            ocrGpuId.Size = new Size(138, 23);
+            ocrGpuId.TabIndex = 5;
+            // 
+            // ocrRepeatLabel
+            // 
+            ocrRepeatLabel.Anchor = AnchorStyles.Right;
+            ocrRepeatLabel.AutoSize = true;
+            ocrRepeatLabel.ForeColor = Color.FromArgb(71, 85, 105);
+            ocrRepeatLabel.Location = new Point(4, 77);
+            ocrRepeatLabel.Margin = new Padding(4, 0, 8, 0);
+            ocrRepeatLabel.Name = "ocrRepeatLabel";
+            ocrRepeatLabel.Size = new Size(80, 17);
+            ocrRepeatLabel.TabIndex = 12;
+            ocrRepeatLabel.Text = "每图运行次数";
+            ocrRepeatLabel.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // ocrRepeat
+            // 
+            ocrRepeat.Anchor = AnchorStyles.Left;
+            ocrRepeat.Location = new Point(95, 74);
+            ocrRepeat.Margin = new Padding(3, 4, 5, 4);
+            ocrRepeat.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
+            ocrRepeat.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            ocrRepeat.Name = "ocrRepeat";
+            ocrRepeat.Size = new Size(67, 23);
+            ocrRepeat.TabIndex = 13;
+            ocrRepeat.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // 
+            // ocrToggles
+            // 
+            ocrToggles.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            ocrToggles.AutoSize = true;
+            ocrToggles.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            ocrSettingsLayout.SetColumnSpan(ocrToggles, 4);
+            ocrToggles.Controls.Add(ocrCharacterBoxes);
+            ocrToggles.Controls.Add(ocrNativeVisualization);
+            ocrToggles.Location = new Point(238, 70);
+            ocrToggles.Margin = new Padding(0);
+            ocrToggles.Name = "ocrToggles";
+            ocrToggles.Size = new Size(446, 31);
+            ocrToggles.TabIndex = 14;
+            // 
+            // ocrCharacterBoxes
+            // 
+            ocrCharacterBoxes.AutoSize = true;
+            ocrCharacterBoxes.Location = new Point(3, 6);
+            ocrCharacterBoxes.Margin = new Padding(3, 6, 13, 4);
+            ocrCharacterBoxes.Name = "ocrCharacterBoxes";
+            ocrCharacterBoxes.Size = new Size(99, 21);
+            ocrCharacterBoxes.TabIndex = 0;
+            ocrCharacterBoxes.Text = "生成单字坐标";
+            ocrCharacterBoxes.UseVisualStyleBackColor = true;
+            // 
+            // ocrNativeVisualization
+            // 
+            ocrNativeVisualization.AutoSize = true;
+            ocrNativeVisualization.Checked = true;
+            ocrNativeVisualization.CheckState = CheckState.Checked;
+            ocrNativeVisualization.Location = new Point(118, 6);
+            ocrNativeVisualization.Margin = new Padding(3, 6, 13, 4);
+            ocrNativeVisualization.Name = "ocrNativeVisualization";
+            ocrNativeVisualization.Size = new Size(123, 21);
+            ocrNativeVisualization.TabIndex = 1;
+            ocrNativeVisualization.Text = "保存引擎可视化图";
+            ocrNativeVisualization.UseVisualStyleBackColor = true;
+            // 
+            // ocrSetting1B
+            // 
+            ocrSetting1B.Anchor = AnchorStyles.Right;
+            ocrSetting1B.AutoSize = true;
+            ocrSetting1B.ForeColor = Color.FromArgb(71, 85, 105);
+            ocrSetting1B.Location = new Point(492, 8);
+            ocrSetting1B.Margin = new Padding(4, 0, 8, 0);
+            ocrSetting1B.Name = "ocrSetting1B";
+            ocrSetting1B.Size = new Size(60, 17);
+            ocrSetting1B.TabIndex = 6;
+            ocrSetting1B.Text = "CPU 线程";
+            ocrSetting1B.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // ocrThreads
+            // 
+            ocrThreads.Anchor = AnchorStyles.Left;
+            ocrThreads.Location = new Point(563, 5);
+            ocrThreads.Margin = new Padding(3, 4, 5, 4);
+            ocrThreads.Name = "ocrThreads";
+            ocrThreads.Size = new Size(69, 23);
+            ocrThreads.TabIndex = 7;
+            ocrThreads.Value = new decimal(new int[] { 8, 0, 0, 0 });
+            // 
+            // ocrSetting2A
+            // 
+            ocrSetting2A.Anchor = AnchorStyles.Right;
+            ocrSetting2A.AutoSize = true;
+            ocrSetting2A.ForeColor = Color.FromArgb(71, 85, 105);
+            ocrSetting2A.Location = new Point(242, 40);
+            ocrSetting2A.Margin = new Padding(4, 0, 8, 0);
+            ocrSetting2A.Name = "ocrSetting2A";
+            ocrSetting2A.Size = new Size(100, 17);
+            ocrSetting2A.TabIndex = 8;
+            ocrSetting2A.Text = "内存上限（MB）";
+            ocrSetting2A.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // ocrMemory
+            // 
+            ocrMemory.Anchor = AnchorStyles.Left;
+            ocrMemory.Location = new Point(353, 37);
+            ocrMemory.Margin = new Padding(3, 4, 5, 4);
+            ocrMemory.Maximum = new decimal(new int[] { 8000, 0, 0, 0 });
+            ocrMemory.Minimum = new decimal(new int[] { 1, 0, 0, int.MinValue });
+            ocrMemory.Name = "ocrMemory";
+            ocrMemory.Size = new Size(130, 23);
+            ocrMemory.TabIndex = 9;
+            // 
+            // ocrSetting2B
+            // 
+            ocrSetting2B.Anchor = AnchorStyles.Right;
+            ocrSetting2B.AutoSize = true;
+            ocrSetting2B.ForeColor = Color.FromArgb(71, 85, 105);
+            ocrSetting2B.Location = new Point(508, 40);
+            ocrSetting2B.Margin = new Padding(4, 0, 8, 0);
+            ocrSetting2B.Name = "ocrSetting2B";
+            ocrSetting2B.Size = new Size(44, 17);
+            ocrSetting2B.TabIndex = 10;
+            ocrSetting2B.Text = "实例数";
+            ocrSetting2B.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // ocrInstances
+            // 
+            ocrInstances.Anchor = AnchorStyles.Left;
+            ocrInstances.Location = new Point(563, 37);
+            ocrInstances.Margin = new Padding(3, 4, 5, 4);
+            ocrInstances.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
+            ocrInstances.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            ocrInstances.Name = "ocrInstances";
+            ocrInstances.Size = new Size(69, 23);
+            ocrInstances.TabIndex = 11;
+            ocrInstances.Value = new decimal(new int[] { 3, 0, 0, 0 });
+            // 
+            // ocrActions
+            // 
+            ocrActions.AutoSize = true;
+            ocrActions.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            ocrActions.BackColor = Color.White;
+            ocrActions.Controls.Add(ocrActionButtons);
+            ocrActions.Dock = DockStyle.Fill;
+            ocrActions.Location = new Point(712, 0);
+            ocrActions.Margin = new Padding(0);
+            ocrActions.Name = "ocrActions";
+            ocrActions.Padding = new Padding(10, 8, 10, 8);
+            ocrActions.Size = new Size(456, 140);
+            ocrActions.TabIndex = 1;
+            ocrActions.TabStop = false;
+            ocrActions.Text = "操作";
+            // 
+            // ocrActionButtons
+            // 
+            ocrActionButtons.AutoSize = true;
+            ocrActionButtons.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            ocrActionButtons.ColumnCount = 3;
+            ocrActionButtons.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 147F));
+            ocrActionButtons.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 139F));
+            ocrActionButtons.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 101F));
+            ocrActionButtons.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            ocrActionButtons.Controls.Add(ocrInitialize, 0, 0);
+            ocrActionButtons.Controls.Add(ocrRelease, 1, 0);
+            ocrActionButtons.Controls.Add(ocrOpen, 0, 1);
+            ocrActionButtons.Controls.Add(ocrPaste, 1, 1);
+            ocrActionButtons.Controls.Add(ocrClear, 2, 1);
+            ocrActionButtons.Controls.Add(ocrRun, 0, 2);
+            ocrActionButtons.Controls.Add(ocrStop, 1, 2);
+            ocrActionButtons.Dock = DockStyle.Fill;
+            ocrActionButtons.Location = new Point(10, 24);
+            ocrActionButtons.Margin = new Padding(0);
+            ocrActionButtons.Name = "ocrActionButtons";
+            ocrActionButtons.RowCount = 3;
+            ocrActionButtons.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
+            ocrActionButtons.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
+            ocrActionButtons.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
+            ocrActionButtons.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            ocrActionButtons.Size = new Size(436, 108);
+            ocrActionButtons.TabIndex = 0;
+            ocrActionButtons.ClientSizeChanged += ActionGrid_ClientSizeChanged;
+            // 
+            // ocrInitialize
+            // 
+            ocrInitialize.BackColor = Color.FromArgb(248, 250, 252);
+            ocrInitialize.Dock = DockStyle.Fill;
+            ocrInitialize.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            ocrInitialize.FlatAppearance.MouseDownBackColor = Color.FromArgb(219, 234, 254);
+            ocrInitialize.FlatAppearance.MouseOverBackColor = Color.FromArgb(239, 246, 255);
+            ocrInitialize.FlatStyle = FlatStyle.Flat;
+            ocrInitialize.ForeColor = Color.FromArgb(30, 41, 59);
+            ocrInitialize.Location = new Point(3, 3);
+            ocrInitialize.Name = "ocrInitialize";
+            ocrInitialize.Size = new Size(141, 30);
+            ocrInitialize.TabIndex = 0;
+            ocrInitialize.Text = "初始化 OCR";
+            ocrInitialize.UseVisualStyleBackColor = false;
+            ocrInitialize.Click += ocrInitialize_Click;
+            // 
+            // ocrRelease
+            // 
+            ocrRelease.BackColor = Color.FromArgb(248, 250, 252);
+            ocrRelease.Dock = DockStyle.Fill;
+            ocrRelease.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            ocrRelease.FlatAppearance.MouseDownBackColor = Color.FromArgb(219, 234, 254);
+            ocrRelease.FlatAppearance.MouseOverBackColor = Color.FromArgb(239, 246, 255);
+            ocrRelease.FlatStyle = FlatStyle.Flat;
+            ocrRelease.ForeColor = Color.FromArgb(30, 41, 59);
+            ocrRelease.Location = new Point(150, 3);
+            ocrRelease.Name = "ocrRelease";
+            ocrRelease.Size = new Size(133, 30);
+            ocrRelease.TabIndex = 1;
+            ocrRelease.Text = "释放 OCR";
+            ocrRelease.UseVisualStyleBackColor = false;
+            ocrRelease.Click += ocrRelease_Click;
+            // 
+            // ocrOpen
+            // 
+            ocrOpen.BackColor = Color.FromArgb(248, 250, 252);
+            ocrOpen.Dock = DockStyle.Fill;
+            ocrOpen.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            ocrOpen.FlatAppearance.MouseDownBackColor = Color.FromArgb(219, 234, 254);
+            ocrOpen.FlatAppearance.MouseOverBackColor = Color.FromArgb(239, 246, 255);
+            ocrOpen.FlatStyle = FlatStyle.Flat;
+            ocrOpen.ForeColor = Color.FromArgb(30, 41, 59);
+            ocrOpen.Location = new Point(3, 39);
+            ocrOpen.Name = "ocrOpen";
+            ocrOpen.Size = new Size(141, 30);
+            ocrOpen.TabIndex = 2;
+            ocrOpen.Text = "打开图片";
+            ocrOpen.UseVisualStyleBackColor = false;
+            ocrOpen.Click += ocrOpen_Click;
+            // 
+            // ocrPaste
+            // 
+            ocrPaste.BackColor = Color.FromArgb(248, 250, 252);
+            ocrPaste.Dock = DockStyle.Fill;
+            ocrPaste.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            ocrPaste.FlatAppearance.MouseDownBackColor = Color.FromArgb(219, 234, 254);
+            ocrPaste.FlatAppearance.MouseOverBackColor = Color.FromArgb(239, 246, 255);
+            ocrPaste.FlatStyle = FlatStyle.Flat;
+            ocrPaste.ForeColor = Color.FromArgb(30, 41, 59);
+            ocrPaste.Location = new Point(150, 39);
+            ocrPaste.Name = "ocrPaste";
+            ocrPaste.Size = new Size(133, 30);
+            ocrPaste.TabIndex = 3;
+            ocrPaste.Text = "粘贴图片";
+            ocrPaste.UseVisualStyleBackColor = false;
+            ocrPaste.Click += ocrPaste_Click;
+            // 
+            // ocrClear
+            // 
+            ocrClear.BackColor = Color.FromArgb(248, 250, 252);
+            ocrClear.Dock = DockStyle.Fill;
+            ocrClear.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            ocrClear.FlatAppearance.MouseDownBackColor = Color.FromArgb(219, 234, 254);
+            ocrClear.FlatAppearance.MouseOverBackColor = Color.FromArgb(239, 246, 255);
+            ocrClear.FlatStyle = FlatStyle.Flat;
+            ocrClear.ForeColor = Color.FromArgb(30, 41, 59);
+            ocrClear.Location = new Point(289, 39);
+            ocrClear.Name = "ocrClear";
+            ocrClear.Size = new Size(144, 30);
+            ocrClear.TabIndex = 4;
+            ocrClear.Text = "清空列表";
+            ocrClear.UseVisualStyleBackColor = false;
+            ocrClear.Click += ocrClear_Click;
+            // 
+            // ocrRun
+            // 
+            ocrRun.BackColor = Color.FromArgb(29, 78, 216);
+            ocrRun.Dock = DockStyle.Fill;
+            ocrRun.FlatAppearance.BorderColor = Color.FromArgb(29, 78, 216);
+            ocrRun.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 58, 138);
+            ocrRun.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 64, 175);
+            ocrRun.FlatStyle = FlatStyle.Flat;
+            ocrRun.ForeColor = Color.FromArgb(255, 255, 255);
+            ocrRun.Location = new Point(3, 75);
+            ocrRun.Name = "ocrRun";
+            ocrRun.Size = new Size(141, 30);
+            ocrRun.TabIndex = 5;
+            ocrRun.Text = "开始识别";
+            ocrRun.UseVisualStyleBackColor = false;
+            ocrRun.Click += ocrRun_Click;
+            // 
+            // ocrStop
+            // 
+            ocrStop.BackColor = Color.FromArgb(255, 247, 237);
+            ocrStop.Dock = DockStyle.Fill;
+            ocrStop.FlatAppearance.BorderColor = Color.FromArgb(253, 186, 116);
+            ocrStop.FlatAppearance.MouseDownBackColor = Color.FromArgb(254, 215, 170);
+            ocrStop.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 237, 213);
+            ocrStop.FlatStyle = FlatStyle.Flat;
+            ocrStop.ForeColor = Color.FromArgb(154, 52, 18);
+            ocrStop.Location = new Point(150, 75);
+            ocrStop.Name = "ocrStop";
+            ocrStop.Size = new Size(133, 30);
+            ocrStop.TabIndex = 6;
+            ocrStop.Text = "停止批次";
+            ocrStop.UseVisualStyleBackColor = false;
+            ocrStop.Click += ocrStop_Click;
+            // 
+            // ocrSplit
+            // 
+            ocrSplit.BackColor = Color.FromArgb(243, 246, 250);
+            ocrSplit.Dock = DockStyle.Fill;
+            ocrSplit.FixedPanel = FixedPanel.Panel1;
+            ocrSplit.Location = new Point(3, 151);
+            ocrSplit.Name = "ocrSplit";
+            // 
+            // ocrSplit.Panel1
+            // 
+            ocrSplit.Panel1.BackColor = Color.White;
+            ocrSplit.Panel1.Controls.Add(ocrFiles);
+            ocrSplit.Panel1MinSize = 115;
+            // 
+            // ocrSplit.Panel2
+            // 
+            ocrSplit.Panel2.BackColor = Color.White;
+            ocrSplit.Panel2.Controls.Add(ocrContentSplit);
+            ocrSplit.Panel2MinSize = 380;
+            ocrSplit.Size = new Size(1222, 511);
+            ocrSplit.SplitterDistance = 175;
+            ocrSplit.SplitterWidth = 7;
+            ocrSplit.TabIndex = 1;
+            // 
+            // ocrFiles
+            // 
+            ocrFiles.AccessibleName = "待识别图片";
+            ocrFiles.AllowDrop = true;
+            ocrFiles.BorderStyle = BorderStyle.None;
+            ocrFiles.Columns.AddRange(new ColumnHeader[] { ocrFileColumn, ocrStatusColumn });
+            ocrFiles.Dock = DockStyle.Fill;
+            ocrFiles.FullRowSelect = true;
+            ocrFiles.Location = new Point(0, 0);
+            ocrFiles.MultiSelect = false;
+            ocrFiles.Name = "ocrFiles";
+            ocrFiles.ShowItemToolTips = true;
+            ocrFiles.Size = new Size(175, 511);
+            ocrFiles.TabIndex = 0;
+            ocrFiles.UseCompatibleStateImageBehavior = false;
+            ocrFiles.View = View.Details;
+            ocrFiles.SelectedIndexChanged += ocrFiles_SelectedIndexChanged;
+            ocrFiles.ClientSizeChanged += ocrFiles_ClientSizeChanged;
+            ocrFiles.DragDrop += ocr_DragDrop;
+            ocrFiles.DragEnter += Image_DragEnter;
+            // 
+            // ocrFileColumn
+            // 
+            ocrFileColumn.Text = "图片";
+            ocrFileColumn.Width = 95;
+            // 
+            // ocrStatusColumn
+            // 
+            ocrStatusColumn.Text = "状态";
+            ocrStatusColumn.Width = 70;
+            // 
+            // ocrContentSplit
+            // 
+            ocrContentSplit.BackColor = Color.FromArgb(243, 246, 250);
+            ocrContentSplit.Dock = DockStyle.Fill;
+            ocrContentSplit.Location = new Point(0, 0);
+            ocrContentSplit.Name = "ocrContentSplit";
+            // 
+            // ocrContentSplit.Panel1
+            // 
+            ocrContentSplit.Panel1.BackColor = Color.White;
+            ocrContentSplit.Panel1.Controls.Add(ocrPreviewArea);
+            ocrContentSplit.Panel1.Controls.Add(ocrPreviewTools);
+            ocrContentSplit.Panel1MinSize = 130;
+            // 
+            // ocrContentSplit.Panel2
+            // 
+            ocrContentSplit.Panel2.BackColor = Color.White;
+            ocrContentSplit.Panel2.Controls.Add(ocrResultTabs);
+            ocrContentSplit.Panel2.Controls.Add(ocrResultTools);
+            ocrContentSplit.Panel2MinSize = 180;
+            ocrContentSplit.Size = new Size(1040, 511);
+            ocrContentSplit.SplitterDistance = 504;
+            ocrContentSplit.SplitterWidth = 7;
+            ocrContentSplit.TabIndex = 0;
+            // 
+            // ocrPreviewArea
+            // 
+            ocrPreviewArea.AllowDrop = true;
+            ocrPreviewArea.AutoScroll = true;
+            ocrPreviewArea.BackColor = Color.FromArgb(243, 246, 250);
+            ocrPreviewArea.Controls.Add(ocrPreview);
+            ocrPreviewArea.Controls.Add(ocrPreviewHint);
+            ocrPreviewArea.Dock = DockStyle.Fill;
+            ocrPreviewArea.Location = new Point(0, 41);
+            ocrPreviewArea.Name = "ocrPreviewArea";
+            ocrPreviewArea.Size = new Size(504, 470);
+            ocrPreviewArea.TabIndex = 0;
+            ocrPreviewArea.DragDrop += ocr_DragDrop;
+            ocrPreviewArea.DragEnter += Image_DragEnter;
+            ocrPreviewArea.Resize += ocrPreviewArea_Resize;
+            // 
+            // ocrPreview
+            // 
+            ocrPreview.AccessibleName = "图片预览";
+            ocrPreview.AllowDrop = true;
+            ocrPreview.Location = new Point(0, 0);
+            ocrPreview.Name = "ocrPreview";
+            ocrPreview.Size = new Size(100, 50);
+            ocrPreview.SizeMode = PictureBoxSizeMode.Zoom;
+            ocrPreview.TabIndex = 0;
+            ocrPreview.TabStop = false;
+            ocrPreview.Visible = false;
+            ocrPreview.DragDrop += ocr_DragDrop;
+            ocrPreview.DragEnter += Image_DragEnter;
+            ocrPreview.Paint += ocrPreview_Paint;
+            // 
+            // ocrPreviewHint
+            // 
+            ocrPreviewHint.AllowDrop = true;
+            ocrPreviewHint.Dock = DockStyle.Fill;
+            ocrPreviewHint.ForeColor = Color.FromArgb(71, 85, 105);
+            ocrPreviewHint.Location = new Point(0, 0);
+            ocrPreviewHint.Name = "ocrPreviewHint";
+            ocrPreviewHint.Size = new Size(504, 470);
+            ocrPreviewHint.TabIndex = 1;
+            ocrPreviewHint.Text = "打开、拖入或粘贴图片";
+            ocrPreviewHint.TextAlign = ContentAlignment.MiddleCenter;
+            ocrPreviewHint.DragDrop += ocr_DragDrop;
+            ocrPreviewHint.DragEnter += Image_DragEnter;
+            // 
+            // ocrPreviewTools
+            // 
+            ocrPreviewTools.AutoSize = true;
+            ocrPreviewTools.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            ocrPreviewTools.BackColor = Color.White;
+            ocrPreviewTools.Controls.Add(ocrPreviewLabel);
+            ocrPreviewTools.Controls.Add(ocrOverlay);
+            ocrPreviewTools.Controls.Add(ocrZoom);
+            ocrPreviewTools.Dock = DockStyle.Top;
+            ocrPreviewTools.Location = new Point(0, 0);
+            ocrPreviewTools.Margin = new Padding(0);
+            ocrPreviewTools.Name = "ocrPreviewTools";
+            ocrPreviewTools.Padding = new Padding(4);
+            ocrPreviewTools.Size = new Size(504, 41);
+            ocrPreviewTools.TabIndex = 1;
+            // 
+            // ocrPreviewLabel
+            // 
+            ocrPreviewLabel.Anchor = AnchorStyles.Left;
+            ocrPreviewLabel.AutoSize = true;
+            ocrPreviewLabel.ForeColor = Color.FromArgb(71, 85, 105);
+            ocrPreviewLabel.Location = new Point(8, 12);
+            ocrPreviewLabel.Margin = new Padding(4, 0, 8, 0);
+            ocrPreviewLabel.Name = "ocrPreviewLabel";
+            ocrPreviewLabel.Size = new Size(32, 17);
+            ocrPreviewLabel.TabIndex = 0;
+            ocrPreviewLabel.Text = "预览";
+            ocrPreviewLabel.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // ocrOverlay
+            // 
+            ocrOverlay.Anchor = AnchorStyles.Left;
+            ocrOverlay.DropDownStyle = ComboBoxStyle.DropDownList;
+            ocrOverlay.Items.AddRange(new object[] { "文字框", "原图", "单字框" });
+            ocrOverlay.Location = new Point(51, 8);
+            ocrOverlay.Margin = new Padding(3, 4, 10, 4);
+            ocrOverlay.Name = "ocrOverlay";
+            ocrOverlay.Size = new Size(88, 25);
+            ocrOverlay.TabIndex = 1;
+            ocrOverlay.SelectedIndexChanged += ocrOverlay_SelectedIndexChanged;
+            // 
+            // ocrZoom
+            // 
+            ocrZoom.Anchor = AnchorStyles.Left;
+            ocrZoom.DropDownStyle = ComboBoxStyle.DropDownList;
+            ocrZoom.Items.AddRange(new object[] { "适应窗口", "100%", "150%", "200%" });
+            ocrZoom.Location = new Point(152, 8);
+            ocrZoom.Margin = new Padding(3, 4, 10, 4);
+            ocrZoom.Name = "ocrZoom";
+            ocrZoom.Size = new Size(94, 25);
+            ocrZoom.TabIndex = 2;
+            ocrZoom.SelectedIndexChanged += ocrZoom_SelectedIndexChanged;
+            // 
+            // ocrResultTabs
+            // 
+            ocrResultTabs.Controls.Add(ocrResultTab);
+            ocrResultTabs.Controls.Add(ocrJsonTab);
+            ocrResultTabs.Controls.Add(ocrLogTab);
+            ocrResultTabs.Dock = DockStyle.Fill;
+            ocrResultTabs.Location = new Point(0, 0);
+            ocrResultTabs.Name = "ocrResultTabs";
+            ocrResultTabs.SelectedIndex = 0;
+            ocrResultTabs.Size = new Size(529, 465);
+            ocrResultTabs.TabIndex = 0;
+            ocrResultTabs.SelectedIndexChanged += UpdateStatus;
+            // 
+            // ocrResultTab
+            // 
+            ocrResultTab.BackColor = Color.White;
+            ocrResultTab.Controls.Add(ocrResult);
+            ocrResultTab.Location = new Point(4, 26);
+            ocrResultTab.Name = "ocrResultTab";
+            ocrResultTab.Padding = new Padding(8);
+            ocrResultTab.Size = new Size(521, 435);
+            ocrResultTab.TabIndex = 0;
+            ocrResultTab.Text = "结果";
+            // 
+            // ocrResult
+            // 
+            ocrResult.AccessibleName = "结果";
+            ocrResult.BackColor = Color.White;
+            ocrResult.BorderStyle = BorderStyle.None;
+            ocrResult.Dock = DockStyle.Fill;
+            ocrResult.Location = new Point(8, 8);
+            ocrResult.MaxLength = 0;
+            ocrResult.Multiline = true;
+            ocrResult.Name = "ocrResult";
+            ocrResult.ReadOnly = true;
+            ocrResult.ScrollBars = ScrollBars.Vertical;
+            ocrResult.Size = new Size(505, 419);
+            ocrResult.TabIndex = 0;
+            // 
+            // ocrJsonTab
+            // 
+            ocrJsonTab.BackColor = Color.White;
+            ocrJsonTab.Controls.Add(ocrJson);
+            ocrJsonTab.Location = new Point(4, 26);
+            ocrJsonTab.Name = "ocrJsonTab";
+            ocrJsonTab.Padding = new Padding(8);
+            ocrJsonTab.Size = new Size(521, 435);
+            ocrJsonTab.TabIndex = 1;
+            ocrJsonTab.Text = "JSON";
+            // 
+            // ocrJson
+            // 
+            ocrJson.AccessibleName = "JSON";
+            ocrJson.BackColor = Color.White;
+            ocrJson.BorderStyle = BorderStyle.None;
+            ocrJson.Dock = DockStyle.Fill;
+            ocrJson.Location = new Point(8, 8);
+            ocrJson.MaxLength = 0;
+            ocrJson.Multiline = true;
+            ocrJson.Name = "ocrJson";
+            ocrJson.ReadOnly = true;
+            ocrJson.ScrollBars = ScrollBars.Both;
+            ocrJson.Size = new Size(505, 419);
+            ocrJson.TabIndex = 0;
+            ocrJson.WordWrap = false;
+            // 
+            // ocrLogTab
+            // 
+            ocrLogTab.BackColor = Color.White;
+            ocrLogTab.Controls.Add(ocrLog);
+            ocrLogTab.Location = new Point(4, 26);
+            ocrLogTab.Name = "ocrLogTab";
+            ocrLogTab.Padding = new Padding(8);
+            ocrLogTab.Size = new Size(521, 435);
+            ocrLogTab.TabIndex = 2;
+            ocrLogTab.Text = "日志";
+            // 
+            // ocrLog
+            // 
+            ocrLog.AccessibleName = "日志";
+            ocrLog.BackColor = Color.White;
+            ocrLog.BorderStyle = BorderStyle.None;
+            ocrLog.Dock = DockStyle.Fill;
+            ocrLog.Location = new Point(8, 8);
+            ocrLog.MaxLength = 0;
+            ocrLog.Multiline = true;
+            ocrLog.Name = "ocrLog";
+            ocrLog.ReadOnly = true;
+            ocrLog.ScrollBars = ScrollBars.Vertical;
+            ocrLog.Size = new Size(505, 419);
+            ocrLog.TabIndex = 0;
+            // 
+            // ocrResultTools
+            // 
+            ocrResultTools.AutoSize = true;
+            ocrResultTools.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            ocrResultTools.BackColor = Color.White;
+            ocrResultTools.Controls.Add(ocrCopy);
+            ocrResultTools.Controls.Add(ocrExport);
+            ocrResultTools.Dock = DockStyle.Bottom;
+            ocrResultTools.Location = new Point(0, 465);
+            ocrResultTools.Margin = new Padding(0);
+            ocrResultTools.Name = "ocrResultTools";
+            ocrResultTools.Padding = new Padding(4);
+            ocrResultTools.Size = new Size(529, 46);
+            ocrResultTools.TabIndex = 1;
+            // 
+            // ocrCopy
+            // 
+            ocrCopy.AutoSize = true;
+            ocrCopy.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            ocrCopy.BackColor = Color.White;
+            ocrCopy.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            ocrCopy.FlatStyle = FlatStyle.Flat;
+            ocrCopy.ForeColor = Color.FromArgb(30, 41, 59);
+            ocrCopy.Location = new Point(7, 7);
+            ocrCopy.Margin = new Padding(3, 3, 5, 3);
+            ocrCopy.MinimumSize = new Size(77, 32);
+            ocrCopy.Name = "ocrCopy";
+            ocrCopy.Padding = new Padding(7, 1, 7, 1);
+            ocrCopy.Size = new Size(77, 32);
+            ocrCopy.TabIndex = 0;
+            ocrCopy.Text = "复制";
+            ocrCopy.UseVisualStyleBackColor = false;
+            ocrCopy.Click += ocrCopy_Click;
+            // 
+            // ocrExport
+            // 
+            ocrExport.AutoSize = true;
+            ocrExport.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            ocrExport.BackColor = Color.White;
+            ocrExport.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            ocrExport.FlatStyle = FlatStyle.Flat;
+            ocrExport.ForeColor = Color.FromArgb(30, 41, 59);
+            ocrExport.Location = new Point(92, 7);
+            ocrExport.Margin = new Padding(3, 3, 5, 3);
+            ocrExport.MinimumSize = new Size(77, 32);
+            ocrExport.Name = "ocrExport";
+            ocrExport.Padding = new Padding(7, 1, 7, 1);
+            ocrExport.Size = new Size(77, 32);
+            ocrExport.TabIndex = 1;
+            ocrExport.Text = "导出";
+            ocrExport.UseVisualStyleBackColor = false;
+            ocrExport.Click += ocrExport_Click;
+            // 
+            // yoloTab
+            // 
+            yoloTab.AllowDrop = true;
+            yoloTab.BackColor = Color.FromArgb(243, 246, 250);
+            yoloTab.Controls.Add(yoloLayout);
+            yoloTab.Location = new Point(4, 26);
+            yoloTab.Name = "yoloTab";
+            yoloTab.Padding = new Padding(12, 8, 12, 10);
+            yoloTab.Size = new Size(1252, 683);
+            yoloTab.TabIndex = 1;
+            yoloTab.Text = "YOLO";
+            yoloTab.DragDrop += yolo_DragDrop;
+            yoloTab.DragEnter += Image_DragEnter;
+            // 
+            // yoloLayout
+            // 
+            yoloLayout.ColumnCount = 1;
+            yoloLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            yoloLayout.Controls.Add(yoloHeader, 0, 0);
+            yoloLayout.Controls.Add(yoloSplit, 0, 1);
+            yoloLayout.Dock = DockStyle.Fill;
+            yoloLayout.Location = new Point(12, 8);
+            yoloLayout.Margin = new Padding(0);
+            yoloLayout.Name = "yoloLayout";
+            yoloLayout.RowCount = 2;
+            yoloLayout.RowStyles.Add(new RowStyle());
+            yoloLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            yoloLayout.Size = new Size(1228, 665);
+            yoloLayout.TabIndex = 0;
+            // 
+            // yoloHeader
+            // 
+            yoloHeader.AutoSize = true;
+            yoloHeader.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            yoloHeader.ColumnCount = 2;
+            yoloHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 61F));
+            yoloHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 39F));
+            yoloHeader.Controls.Add(yoloSettings, 0, 0);
+            yoloHeader.Controls.Add(yoloActions, 1, 0);
+            yoloHeader.Dock = DockStyle.Fill;
+            yoloHeader.Location = new Point(0, 0);
+            yoloHeader.Margin = new Padding(0, 0, 0, 8);
+            yoloHeader.Name = "yoloHeader";
+            yoloHeader.RowCount = 1;
+            yoloHeader.RowStyles.Add(new RowStyle());
+            yoloHeader.Size = new Size(1168, 163);
+            yoloHeader.TabIndex = 0;
+            // 
+            // yoloSettings
+            // 
+            yoloSettings.AutoSize = true;
+            yoloSettings.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            yoloSettings.BackColor = Color.White;
+            yoloSettings.Controls.Add(yoloSettingsLayout);
+            yoloSettings.Dock = DockStyle.Fill;
+            yoloSettings.Location = new Point(0, 0);
+            yoloSettings.Margin = new Padding(0, 0, 8, 0);
+            yoloSettings.Name = "yoloSettings";
+            yoloSettings.Padding = new Padding(10, 8, 10, 8);
+            yoloSettings.Size = new Size(704, 163);
+            yoloSettings.TabIndex = 0;
+            yoloSettings.TabStop = false;
+            yoloSettings.Text = "识别设置";
+            // 
+            // yoloSettingsLayout
+            // 
+            yoloSettingsLayout.AutoSize = true;
+            yoloSettingsLayout.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            yoloSettingsLayout.ColumnCount = 5;
+            yoloSettingsLayout.ColumnStyles.Add(new ColumnStyle());
+            yoloSettingsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 52F));
+            yoloSettingsLayout.ColumnStyles.Add(new ColumnStyle());
+            yoloSettingsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 48F));
+            yoloSettingsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 138F));
+            yoloSettingsLayout.Controls.Add(yoloModelFileLabel, 0, 0);
+            yoloSettingsLayout.Controls.Add(yoloModelFile, 1, 0);
+            yoloSettingsLayout.Controls.Add(yoloModelButton, 4, 0);
+            yoloSettingsLayout.Controls.Add(yoloSetting1A, 0, 1);
+            yoloSettingsLayout.Controls.Add(yoloModel, 1, 1);
+            yoloSettingsLayout.Controls.Add(yoloSetting1B, 2, 1);
+            yoloSettingsLayout.Controls.Add(yoloDevice, 3, 1);
+            yoloSettingsLayout.Controls.Add(yoloSetting2A, 0, 2);
+            yoloSettingsLayout.Controls.Add(yoloGpuId, 1, 2);
+            yoloSettingsLayout.Controls.Add(yoloSetting2B, 2, 2);
+            yoloSettingsLayout.Controls.Add(yoloThreads, 3, 2);
+            yoloSettingsLayout.Controls.Add(yoloSetting3A, 0, 3);
+            yoloSettingsLayout.Controls.Add(yoloConfidence, 1, 3);
+            yoloSettingsLayout.Controls.Add(yoloSetting3B, 2, 3);
+            yoloSettingsLayout.Controls.Add(yoloIou, 3, 3);
+            yoloSettingsLayout.Controls.Add(yoloTensor, 4, 1);
+            yoloSettingsLayout.Controls.Add(yoloNativeVisualization, 4, 2);
+            yoloSettingsLayout.Controls.Add(yoloNativeLog, 4, 3);
+            yoloSettingsLayout.Dock = DockStyle.Fill;
+            yoloSettingsLayout.Location = new Point(10, 24);
+            yoloSettingsLayout.Margin = new Padding(0);
+            yoloSettingsLayout.Name = "yoloSettingsLayout";
+            yoloSettingsLayout.RowCount = 4;
+            yoloSettingsLayout.RowStyles.Add(new RowStyle());
+            yoloSettingsLayout.RowStyles.Add(new RowStyle());
+            yoloSettingsLayout.RowStyles.Add(new RowStyle());
+            yoloSettingsLayout.RowStyles.Add(new RowStyle());
+            yoloSettingsLayout.Size = new Size(684, 131);
+            yoloSettingsLayout.TabIndex = 0;
+            // 
+            // yoloModelFileLabel
+            // 
+            yoloModelFileLabel.Anchor = AnchorStyles.Right;
+            yoloModelFileLabel.AutoSize = true;
+            yoloModelFileLabel.ForeColor = Color.FromArgb(71, 85, 105);
+            yoloModelFileLabel.Location = new Point(4, 9);
+            yoloModelFileLabel.Margin = new Padding(4, 0, 8, 0);
+            yoloModelFileLabel.Name = "yoloModelFileLabel";
+            yoloModelFileLabel.Size = new Size(74, 17);
+            yoloModelFileLabel.TabIndex = 0;
+            yoloModelFileLabel.Text = "ONNX 文件";
+            yoloModelFileLabel.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // yoloModelFile
+            // 
+            yoloModelFile.AccessibleName = "YOLO 模型文件";
+            yoloModelFile.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            yoloSettingsLayout.SetColumnSpan(yoloModelFile, 3);
+            yoloModelFile.Location = new Point(89, 6);
+            yoloModelFile.Margin = new Padding(3, 4, 4, 4);
+            yoloModelFile.Name = "yoloModelFile";
+            yoloModelFile.ReadOnly = true;
+            yoloModelFile.Size = new Size(452, 23);
+            yoloModelFile.TabIndex = 1;
+            // 
+            // yoloModelButton
+            // 
+            yoloModelButton.BackColor = Color.FromArgb(248, 250, 252);
+            yoloModelButton.Dock = DockStyle.Fill;
+            yoloModelButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            yoloModelButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(219, 234, 254);
+            yoloModelButton.FlatAppearance.MouseOverBackColor = Color.FromArgb(239, 246, 255);
+            yoloModelButton.FlatStyle = FlatStyle.Flat;
+            yoloModelButton.ForeColor = Color.FromArgb(30, 41, 59);
+            yoloModelButton.Location = new Point(548, 3);
+            yoloModelButton.Name = "yoloModelButton";
+            yoloModelButton.Size = new Size(133, 30);
+            yoloModelButton.TabIndex = 2;
+            yoloModelButton.Text = "选择模型";
+            yoloModelButton.UseVisualStyleBackColor = false;
+            yoloModelButton.Click += yoloModelButton_Click;
+            // 
+            // yoloSetting1A
+            // 
+            yoloSetting1A.Anchor = AnchorStyles.Right;
+            yoloSetting1A.AutoSize = true;
+            yoloSetting1A.ForeColor = Color.FromArgb(71, 85, 105);
+            yoloSetting1A.Location = new Point(22, 44);
+            yoloSetting1A.Margin = new Padding(4, 0, 8, 0);
+            yoloSetting1A.Name = "yoloSetting1A";
+            yoloSetting1A.Size = new Size(56, 17);
+            yoloSetting1A.TabIndex = 2;
+            yoloSetting1A.Text = "模型类型";
+            yoloSetting1A.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // yoloModel
+            // 
+            yoloModel.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            yoloModel.DropDownStyle = ComboBoxStyle.DropDownList;
+            yoloModel.Items.AddRange(new object[] { "Detect", "Pose", "Cls", "Seg", "OBB" });
+            yoloModel.Location = new Point(89, 40);
+            yoloModel.Margin = new Padding(3, 4, 10, 4);
+            yoloModel.Name = "yoloModel";
+            yoloModel.Size = new Size(188, 25);
+            yoloModel.TabIndex = 3;
+            // 
+            // yoloSetting1B
+            // 
+            yoloSetting1B.Anchor = AnchorStyles.Right;
+            yoloSetting1B.AutoSize = true;
+            yoloSetting1B.ForeColor = Color.FromArgb(71, 85, 105);
+            yoloSetting1B.Location = new Point(319, 44);
+            yoloSetting1B.Margin = new Padding(4, 0, 8, 0);
+            yoloSetting1B.Name = "yoloSetting1B";
+            yoloSetting1B.Size = new Size(32, 17);
+            yoloSetting1B.TabIndex = 4;
+            yoloSetting1B.Text = "设备";
+            yoloSetting1B.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // yoloDevice
+            // 
+            yoloDevice.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            yoloDevice.DropDownStyle = ComboBoxStyle.DropDownList;
+            yoloDevice.Items.AddRange(new object[] { "CPU", "GPU" });
+            yoloDevice.Location = new Point(362, 40);
+            yoloDevice.Margin = new Padding(3, 4, 10, 4);
+            yoloDevice.Name = "yoloDevice";
+            yoloDevice.Size = new Size(173, 25);
+            yoloDevice.TabIndex = 5;
+            yoloDevice.SelectedIndexChanged += UpdateStatus;
+            // 
+            // yoloSetting2A
+            // 
+            yoloSetting2A.Anchor = AnchorStyles.Right;
+            yoloSetting2A.AutoSize = true;
+            yoloSetting2A.ForeColor = Color.FromArgb(71, 85, 105);
+            yoloSetting2A.Location = new Point(28, 76);
+            yoloSetting2A.Margin = new Padding(4, 0, 8, 0);
+            yoloSetting2A.Name = "yoloSetting2A";
+            yoloSetting2A.Size = new Size(50, 17);
+            yoloSetting2A.TabIndex = 6;
+            yoloSetting2A.Text = "GPU ID";
+            yoloSetting2A.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // yoloGpuId
+            // 
+            yoloGpuId.Anchor = AnchorStyles.Left;
+            yoloGpuId.Location = new Point(89, 73);
+            yoloGpuId.Margin = new Padding(3, 4, 10, 4);
+            yoloGpuId.Maximum = new decimal(new int[] { 16, 0, 0, 0 });
+            yoloGpuId.Name = "yoloGpuId";
+            yoloGpuId.Size = new Size(75, 23);
+            yoloGpuId.TabIndex = 7;
+            // 
+            // yoloSetting2B
+            // 
+            yoloSetting2B.Anchor = AnchorStyles.Right;
+            yoloSetting2B.AutoSize = true;
+            yoloSetting2B.ForeColor = Color.FromArgb(71, 85, 105);
+            yoloSetting2B.Location = new Point(291, 76);
+            yoloSetting2B.Margin = new Padding(4, 0, 8, 0);
+            yoloSetting2B.Name = "yoloSetting2B";
+            yoloSetting2B.Size = new Size(60, 17);
+            yoloSetting2B.TabIndex = 8;
+            yoloSetting2B.Text = "CPU 线程";
+            yoloSetting2B.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // yoloThreads
+            // 
+            yoloThreads.Anchor = AnchorStyles.Left;
+            yoloThreads.Location = new Point(362, 73);
+            yoloThreads.Margin = new Padding(3, 4, 10, 4);
+            yoloThreads.Maximum = new decimal(new int[] { 128, 0, 0, 0 });
+            yoloThreads.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            yoloThreads.Name = "yoloThreads";
+            yoloThreads.Size = new Size(75, 23);
+            yoloThreads.TabIndex = 9;
+            yoloThreads.Value = new decimal(new int[] { 30, 0, 0, 0 });
+            // 
+            // yoloSetting3A
+            // 
+            yoloSetting3A.Anchor = AnchorStyles.Right;
+            yoloSetting3A.AutoSize = true;
+            yoloSetting3A.ForeColor = Color.FromArgb(71, 85, 105);
+            yoloSetting3A.Location = new Point(34, 107);
+            yoloSetting3A.Margin = new Padding(4, 0, 8, 0);
+            yoloSetting3A.Name = "yoloSetting3A";
+            yoloSetting3A.Size = new Size(44, 17);
+            yoloSetting3A.TabIndex = 10;
+            yoloSetting3A.Text = "置信度";
+            yoloSetting3A.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // yoloConfidence
+            // 
+            yoloConfidence.Anchor = AnchorStyles.Left;
+            yoloConfidence.DecimalPlaces = 2;
+            yoloConfidence.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
+            yoloConfidence.Location = new Point(89, 104);
+            yoloConfidence.Margin = new Padding(3, 4, 10, 4);
+            yoloConfidence.Maximum = new decimal(new int[] { 1, 0, 0, 0 });
+            yoloConfidence.Minimum = new decimal(new int[] { 1, 0, 0, 131072 });
+            yoloConfidence.Name = "yoloConfidence";
+            yoloConfidence.Size = new Size(75, 23);
+            yoloConfidence.TabIndex = 11;
+            yoloConfidence.Value = new decimal(new int[] { 25, 0, 0, 131072 });
+            // 
+            // yoloSetting3B
+            // 
+            yoloSetting3B.Anchor = AnchorStyles.Right;
+            yoloSetting3B.AutoSize = true;
+            yoloSetting3B.ForeColor = Color.FromArgb(71, 85, 105);
+            yoloSetting3B.Location = new Point(322, 107);
+            yoloSetting3B.Margin = new Padding(4, 0, 8, 0);
+            yoloSetting3B.Name = "yoloSetting3B";
+            yoloSetting3B.Size = new Size(29, 17);
+            yoloSetting3B.TabIndex = 12;
+            yoloSetting3B.Text = "IoU";
+            yoloSetting3B.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // yoloIou
+            // 
+            yoloIou.Anchor = AnchorStyles.Left;
+            yoloIou.DecimalPlaces = 2;
+            yoloIou.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
+            yoloIou.Location = new Point(362, 104);
+            yoloIou.Margin = new Padding(3, 4, 10, 4);
+            yoloIou.Maximum = new decimal(new int[] { 1, 0, 0, 0 });
+            yoloIou.Minimum = new decimal(new int[] { 1, 0, 0, 131072 });
+            yoloIou.Name = "yoloIou";
+            yoloIou.Size = new Size(75, 23);
+            yoloIou.TabIndex = 13;
+            yoloIou.Value = new decimal(new int[] { 45, 0, 0, 131072 });
+            // 
+            // yoloTensor
+            // 
+            yoloTensor.Anchor = AnchorStyles.Left;
+            yoloTensor.AutoSize = true;
+            yoloTensor.Location = new Point(548, 42);
+            yoloTensor.Margin = new Padding(3, 4, 5, 4);
+            yoloTensor.Name = "yoloTensor";
+            yoloTensor.Size = new Size(95, 21);
+            yoloTensor.TabIndex = 14;
+            yoloTensor.Text = "Tensor 诊断";
+            yoloTensor.UseVisualStyleBackColor = true;
+            // 
+            // yoloNativeVisualization
+            // 
+            yoloNativeVisualization.Anchor = AnchorStyles.Left;
+            yoloNativeVisualization.AutoSize = true;
+            yoloNativeVisualization.Checked = true;
+            yoloNativeVisualization.CheckState = CheckState.Checked;
+            yoloNativeVisualization.Location = new Point(548, 74);
+            yoloNativeVisualization.Margin = new Padding(3, 4, 5, 4);
+            yoloNativeVisualization.Name = "yoloNativeVisualization";
+            yoloNativeVisualization.Size = new Size(123, 21);
+            yoloNativeVisualization.TabIndex = 15;
+            yoloNativeVisualization.Text = "保存引擎可视化图";
+            yoloNativeVisualization.UseVisualStyleBackColor = true;
+            // 
+            // yoloNativeLog
+            // 
+            yoloNativeLog.Anchor = AnchorStyles.Left;
+            yoloNativeLog.AutoSize = true;
+            yoloNativeLog.Location = new Point(548, 105);
+            yoloNativeLog.Margin = new Padding(3, 4, 5, 4);
+            yoloNativeLog.Name = "yoloNativeLog";
+            yoloNativeLog.Size = new Size(75, 21);
+            yoloNativeLog.TabIndex = 16;
+            yoloNativeLog.Text = "引擎日志";
+            yoloNativeLog.UseVisualStyleBackColor = true;
+            // 
+            // yoloActions
+            // 
+            yoloActions.AutoSize = true;
+            yoloActions.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            yoloActions.BackColor = Color.White;
+            yoloActions.Controls.Add(yoloActionButtons);
+            yoloActions.Dock = DockStyle.Fill;
+            yoloActions.Location = new Point(712, 0);
+            yoloActions.Margin = new Padding(0);
+            yoloActions.Name = "yoloActions";
+            yoloActions.Padding = new Padding(10, 8, 10, 8);
+            yoloActions.Size = new Size(456, 163);
+            yoloActions.TabIndex = 1;
+            yoloActions.TabStop = false;
+            yoloActions.Text = "操作";
+            // 
+            // yoloActionButtons
+            // 
+            yoloActionButtons.AutoSize = true;
+            yoloActionButtons.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            yoloActionButtons.CausesValidation = false;
+            yoloActionButtons.ColumnCount = 3;
+            yoloActionButtons.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 151F));
+            yoloActionButtons.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 131F));
+            yoloActionButtons.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 105F));
+            yoloActionButtons.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            yoloActionButtons.Controls.Add(yoloInitialize, 0, 0);
+            yoloActionButtons.Controls.Add(yoloRelease, 1, 0);
+            yoloActionButtons.Controls.Add(yoloOpen, 0, 1);
+            yoloActionButtons.Controls.Add(yoloPaste, 1, 1);
+            yoloActionButtons.Controls.Add(yoloClear, 2, 1);
+            yoloActionButtons.Controls.Add(yoloRun, 0, 2);
+            yoloActionButtons.Controls.Add(yoloStop, 1, 2);
+            yoloActionButtons.Dock = DockStyle.Fill;
+            yoloActionButtons.Location = new Point(10, 24);
+            yoloActionButtons.Margin = new Padding(0);
+            yoloActionButtons.Name = "yoloActionButtons";
+            yoloActionButtons.RowCount = 3;
+            yoloActionButtons.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
+            yoloActionButtons.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+            yoloActionButtons.RowStyles.Add(new RowStyle(SizeType.Absolute, 22F));
+            yoloActionButtons.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            yoloActionButtons.Size = new Size(436, 131);
+            yoloActionButtons.TabIndex = 0;
+            yoloActionButtons.ClientSizeChanged += ActionGrid_ClientSizeChanged;
+            // 
+            // yoloInitialize
+            // 
+            yoloInitialize.BackColor = Color.FromArgb(248, 250, 252);
+            yoloInitialize.Dock = DockStyle.Fill;
+            yoloInitialize.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            yoloInitialize.FlatAppearance.MouseDownBackColor = Color.FromArgb(219, 234, 254);
+            yoloInitialize.FlatAppearance.MouseOverBackColor = Color.FromArgb(239, 246, 255);
+            yoloInitialize.FlatStyle = FlatStyle.Flat;
+            yoloInitialize.ForeColor = Color.FromArgb(30, 41, 59);
+            yoloInitialize.Location = new Point(3, 3);
+            yoloInitialize.Name = "yoloInitialize";
+            yoloInitialize.Size = new Size(145, 42);
+            yoloInitialize.TabIndex = 0;
+            yoloInitialize.Text = "初始化 YOLO";
+            yoloInitialize.UseVisualStyleBackColor = false;
+            yoloInitialize.Click += yoloInitialize_Click;
+            // 
+            // yoloRelease
+            // 
+            yoloRelease.BackColor = Color.FromArgb(248, 250, 252);
+            yoloRelease.Dock = DockStyle.Fill;
+            yoloRelease.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            yoloRelease.FlatAppearance.MouseDownBackColor = Color.FromArgb(219, 234, 254);
+            yoloRelease.FlatAppearance.MouseOverBackColor = Color.FromArgb(239, 246, 255);
+            yoloRelease.FlatStyle = FlatStyle.Flat;
+            yoloRelease.ForeColor = Color.FromArgb(30, 41, 59);
+            yoloRelease.Location = new Point(154, 3);
+            yoloRelease.Name = "yoloRelease";
+            yoloRelease.Size = new Size(125, 42);
+            yoloRelease.TabIndex = 1;
+            yoloRelease.Text = "释放 YOLO";
+            yoloRelease.UseVisualStyleBackColor = false;
+            yoloRelease.Click += yoloRelease_Click;
+            // 
+            // yoloOpen
+            // 
+            yoloOpen.BackColor = Color.FromArgb(248, 250, 252);
+            yoloOpen.Dock = DockStyle.Fill;
+            yoloOpen.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            yoloOpen.FlatAppearance.MouseDownBackColor = Color.FromArgb(219, 234, 254);
+            yoloOpen.FlatAppearance.MouseOverBackColor = Color.FromArgb(239, 246, 255);
+            yoloOpen.FlatStyle = FlatStyle.Flat;
+            yoloOpen.ForeColor = Color.FromArgb(30, 41, 59);
+            yoloOpen.Location = new Point(3, 51);
+            yoloOpen.Name = "yoloOpen";
+            yoloOpen.Size = new Size(145, 32);
+            yoloOpen.TabIndex = 2;
+            yoloOpen.Text = "打开图片";
+            yoloOpen.UseVisualStyleBackColor = false;
+            yoloOpen.Click += yoloOpen_Click;
+            // 
+            // yoloPaste
+            // 
+            yoloPaste.BackColor = Color.FromArgb(248, 250, 252);
+            yoloPaste.Dock = DockStyle.Fill;
+            yoloPaste.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            yoloPaste.FlatAppearance.MouseDownBackColor = Color.FromArgb(219, 234, 254);
+            yoloPaste.FlatAppearance.MouseOverBackColor = Color.FromArgb(239, 246, 255);
+            yoloPaste.FlatStyle = FlatStyle.Flat;
+            yoloPaste.ForeColor = Color.FromArgb(30, 41, 59);
+            yoloPaste.Location = new Point(154, 51);
+            yoloPaste.Name = "yoloPaste";
+            yoloPaste.Size = new Size(125, 32);
+            yoloPaste.TabIndex = 3;
+            yoloPaste.Text = "粘贴图片";
+            yoloPaste.UseVisualStyleBackColor = false;
+            yoloPaste.Click += yoloPaste_Click;
+            // 
+            // yoloClear
+            // 
+            yoloClear.BackColor = Color.FromArgb(248, 250, 252);
+            yoloClear.Dock = DockStyle.Fill;
+            yoloClear.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            yoloClear.FlatAppearance.MouseDownBackColor = Color.FromArgb(219, 234, 254);
+            yoloClear.FlatAppearance.MouseOverBackColor = Color.FromArgb(239, 246, 255);
+            yoloClear.FlatStyle = FlatStyle.Flat;
+            yoloClear.ForeColor = Color.FromArgb(30, 41, 59);
+            yoloClear.Location = new Point(285, 51);
+            yoloClear.Name = "yoloClear";
+            yoloClear.Size = new Size(148, 32);
+            yoloClear.TabIndex = 4;
+            yoloClear.Text = "清空列表";
+            yoloClear.UseVisualStyleBackColor = false;
+            yoloClear.Click += yoloClear_Click;
+            // 
+            // yoloRun
+            // 
+            yoloRun.BackColor = Color.FromArgb(29, 78, 216);
+            yoloRun.Dock = DockStyle.Fill;
+            yoloRun.FlatAppearance.BorderColor = Color.FromArgb(29, 78, 216);
+            yoloRun.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 58, 138);
+            yoloRun.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 64, 175);
+            yoloRun.FlatStyle = FlatStyle.Flat;
+            yoloRun.ForeColor = Color.FromArgb(255, 255, 255);
+            yoloRun.Location = new Point(3, 89);
+            yoloRun.Name = "yoloRun";
+            yoloRun.Size = new Size(145, 39);
+            yoloRun.TabIndex = 5;
+            yoloRun.Text = "开始识别";
+            yoloRun.UseVisualStyleBackColor = false;
+            yoloRun.Click += yoloRun_Click;
+            // 
+            // yoloStop
+            // 
+            yoloStop.BackColor = Color.FromArgb(255, 247, 237);
+            yoloStop.Dock = DockStyle.Fill;
+            yoloStop.FlatAppearance.BorderColor = Color.FromArgb(253, 186, 116);
+            yoloStop.FlatAppearance.MouseDownBackColor = Color.FromArgb(254, 215, 170);
+            yoloStop.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 237, 213);
+            yoloStop.FlatStyle = FlatStyle.Flat;
+            yoloStop.ForeColor = Color.FromArgb(154, 52, 18);
+            yoloStop.Location = new Point(154, 89);
+            yoloStop.Name = "yoloStop";
+            yoloStop.Size = new Size(125, 39);
+            yoloStop.TabIndex = 6;
+            yoloStop.Text = "停止批次";
+            yoloStop.UseVisualStyleBackColor = false;
+            yoloStop.Click += yoloStop_Click;
+            // 
+            // yoloSplit
+            // 
+            yoloSplit.BackColor = Color.FromArgb(243, 246, 250);
+            yoloSplit.Dock = DockStyle.Fill;
+            yoloSplit.FixedPanel = FixedPanel.Panel1;
+            yoloSplit.Location = new Point(3, 174);
+            yoloSplit.Name = "yoloSplit";
+            // 
+            // yoloSplit.Panel1
+            // 
+            yoloSplit.Panel1.BackColor = Color.White;
+            yoloSplit.Panel1.Controls.Add(yoloFiles);
+            yoloSplit.Panel1MinSize = 115;
+            // 
+            // yoloSplit.Panel2
+            // 
+            yoloSplit.Panel2.BackColor = Color.White;
+            yoloSplit.Panel2.Controls.Add(yoloContentSplit);
+            yoloSplit.Panel2MinSize = 380;
+            yoloSplit.Size = new Size(1222, 488);
+            yoloSplit.SplitterDistance = 175;
+            yoloSplit.SplitterWidth = 7;
+            yoloSplit.TabIndex = 1;
+            // 
+            // yoloFiles
+            // 
+            yoloFiles.AccessibleName = "待识别图片";
+            yoloFiles.AllowDrop = true;
+            yoloFiles.BorderStyle = BorderStyle.None;
+            yoloFiles.Columns.AddRange(new ColumnHeader[] { yoloFileColumn, yoloStatusColumn });
+            yoloFiles.Dock = DockStyle.Fill;
+            yoloFiles.FullRowSelect = true;
+            yoloFiles.Location = new Point(0, 0);
+            yoloFiles.MultiSelect = false;
+            yoloFiles.Name = "yoloFiles";
+            yoloFiles.ShowItemToolTips = true;
+            yoloFiles.Size = new Size(175, 488);
+            yoloFiles.TabIndex = 0;
+            yoloFiles.UseCompatibleStateImageBehavior = false;
+            yoloFiles.View = View.Details;
+            yoloFiles.SelectedIndexChanged += yoloFiles_SelectedIndexChanged;
+            yoloFiles.ClientSizeChanged += yoloFiles_ClientSizeChanged;
+            yoloFiles.DragDrop += yolo_DragDrop;
+            yoloFiles.DragEnter += Image_DragEnter;
+            // 
+            // yoloFileColumn
+            // 
+            yoloFileColumn.Text = "图片";
+            yoloFileColumn.Width = 95;
+            // 
+            // yoloStatusColumn
+            // 
+            yoloStatusColumn.Text = "状态";
+            yoloStatusColumn.Width = 70;
+            // 
+            // yoloContentSplit
+            // 
+            yoloContentSplit.BackColor = Color.FromArgb(243, 246, 250);
+            yoloContentSplit.Dock = DockStyle.Fill;
+            yoloContentSplit.Location = new Point(0, 0);
+            yoloContentSplit.Name = "yoloContentSplit";
+            // 
+            // yoloContentSplit.Panel1
+            // 
+            yoloContentSplit.Panel1.BackColor = Color.White;
+            yoloContentSplit.Panel1.Controls.Add(yoloPreviewArea);
+            yoloContentSplit.Panel1.Controls.Add(yoloPreviewTools);
+            yoloContentSplit.Panel1MinSize = 130;
+            // 
+            // yoloContentSplit.Panel2
+            // 
+            yoloContentSplit.Panel2.BackColor = Color.White;
+            yoloContentSplit.Panel2.Controls.Add(yoloResultTabs);
+            yoloContentSplit.Panel2.Controls.Add(yoloResultTools);
+            yoloContentSplit.Panel2MinSize = 180;
+            yoloContentSplit.Size = new Size(1040, 488);
+            yoloContentSplit.SplitterDistance = 504;
+            yoloContentSplit.SplitterWidth = 7;
+            yoloContentSplit.TabIndex = 0;
+            // 
+            // yoloPreviewArea
+            // 
+            yoloPreviewArea.AllowDrop = true;
+            yoloPreviewArea.AutoScroll = true;
+            yoloPreviewArea.BackColor = Color.FromArgb(243, 246, 250);
+            yoloPreviewArea.Controls.Add(yoloPreview);
+            yoloPreviewArea.Controls.Add(yoloPreviewHint);
+            yoloPreviewArea.Dock = DockStyle.Fill;
+            yoloPreviewArea.Location = new Point(0, 41);
+            yoloPreviewArea.Name = "yoloPreviewArea";
+            yoloPreviewArea.Size = new Size(504, 447);
+            yoloPreviewArea.TabIndex = 0;
+            yoloPreviewArea.DragDrop += yolo_DragDrop;
+            yoloPreviewArea.DragEnter += Image_DragEnter;
+            yoloPreviewArea.Resize += yoloPreviewArea_Resize;
+            // 
+            // yoloPreview
+            // 
+            yoloPreview.AccessibleName = "图片预览";
+            yoloPreview.AllowDrop = true;
+            yoloPreview.Location = new Point(0, 0);
+            yoloPreview.Name = "yoloPreview";
+            yoloPreview.Size = new Size(100, 50);
+            yoloPreview.SizeMode = PictureBoxSizeMode.Zoom;
+            yoloPreview.TabIndex = 0;
+            yoloPreview.TabStop = false;
+            yoloPreview.Visible = false;
+            yoloPreview.DragDrop += yolo_DragDrop;
+            yoloPreview.DragEnter += Image_DragEnter;
+            yoloPreview.Paint += yoloPreview_Paint;
+            // 
+            // yoloPreviewHint
+            // 
+            yoloPreviewHint.AllowDrop = true;
+            yoloPreviewHint.Dock = DockStyle.Fill;
+            yoloPreviewHint.ForeColor = Color.FromArgb(71, 85, 105);
+            yoloPreviewHint.Location = new Point(0, 0);
+            yoloPreviewHint.Name = "yoloPreviewHint";
+            yoloPreviewHint.Size = new Size(504, 447);
+            yoloPreviewHint.TabIndex = 1;
+            yoloPreviewHint.Text = "打开、拖入或粘贴图片";
+            yoloPreviewHint.TextAlign = ContentAlignment.MiddleCenter;
+            yoloPreviewHint.DragDrop += yolo_DragDrop;
+            yoloPreviewHint.DragEnter += Image_DragEnter;
+            // 
+            // yoloPreviewTools
+            // 
+            yoloPreviewTools.AutoSize = true;
+            yoloPreviewTools.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            yoloPreviewTools.BackColor = Color.White;
+            yoloPreviewTools.Controls.Add(yoloPreviewLabel);
+            yoloPreviewTools.Controls.Add(yoloOverlay);
+            yoloPreviewTools.Controls.Add(yoloZoom);
+            yoloPreviewTools.Dock = DockStyle.Top;
+            yoloPreviewTools.Location = new Point(0, 0);
+            yoloPreviewTools.Margin = new Padding(0);
+            yoloPreviewTools.Name = "yoloPreviewTools";
+            yoloPreviewTools.Padding = new Padding(4);
+            yoloPreviewTools.Size = new Size(504, 41);
+            yoloPreviewTools.TabIndex = 1;
+            // 
+            // yoloPreviewLabel
+            // 
+            yoloPreviewLabel.Anchor = AnchorStyles.Left;
+            yoloPreviewLabel.AutoSize = true;
+            yoloPreviewLabel.ForeColor = Color.FromArgb(71, 85, 105);
+            yoloPreviewLabel.Location = new Point(8, 12);
+            yoloPreviewLabel.Margin = new Padding(4, 0, 8, 0);
+            yoloPreviewLabel.Name = "yoloPreviewLabel";
+            yoloPreviewLabel.Size = new Size(32, 17);
+            yoloPreviewLabel.TabIndex = 0;
+            yoloPreviewLabel.Text = "预览";
+            yoloPreviewLabel.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // yoloOverlay
+            // 
+            yoloOverlay.Anchor = AnchorStyles.Left;
+            yoloOverlay.DropDownStyle = ComboBoxStyle.DropDownList;
+            yoloOverlay.Items.AddRange(new object[] { "叠加框", "原图" });
+            yoloOverlay.Location = new Point(51, 8);
+            yoloOverlay.Margin = new Padding(3, 4, 10, 4);
+            yoloOverlay.Name = "yoloOverlay";
+            yoloOverlay.Size = new Size(88, 25);
+            yoloOverlay.TabIndex = 1;
+            yoloOverlay.SelectedIndexChanged += yoloOverlay_SelectedIndexChanged;
+            // 
+            // yoloZoom
+            // 
+            yoloZoom.Anchor = AnchorStyles.Left;
+            yoloZoom.DropDownStyle = ComboBoxStyle.DropDownList;
+            yoloZoom.Items.AddRange(new object[] { "适应窗口", "100%", "150%", "200%" });
+            yoloZoom.Location = new Point(152, 8);
+            yoloZoom.Margin = new Padding(3, 4, 10, 4);
+            yoloZoom.Name = "yoloZoom";
+            yoloZoom.Size = new Size(94, 25);
+            yoloZoom.TabIndex = 2;
+            yoloZoom.SelectedIndexChanged += yoloZoom_SelectedIndexChanged;
+            // 
+            // yoloResultTabs
+            // 
+            yoloResultTabs.Controls.Add(yoloResultTab);
+            yoloResultTabs.Controls.Add(yoloJsonTab);
+            yoloResultTabs.Controls.Add(yoloLogTab);
+            yoloResultTabs.Dock = DockStyle.Fill;
+            yoloResultTabs.Location = new Point(0, 0);
+            yoloResultTabs.Name = "yoloResultTabs";
+            yoloResultTabs.SelectedIndex = 0;
+            yoloResultTabs.Size = new Size(529, 442);
+            yoloResultTabs.TabIndex = 0;
+            yoloResultTabs.SelectedIndexChanged += UpdateStatus;
+            // 
+            // yoloResultTab
+            // 
+            yoloResultTab.BackColor = Color.White;
+            yoloResultTab.Controls.Add(yoloResult);
+            yoloResultTab.Location = new Point(4, 26);
+            yoloResultTab.Name = "yoloResultTab";
+            yoloResultTab.Padding = new Padding(8);
+            yoloResultTab.Size = new Size(521, 412);
+            yoloResultTab.TabIndex = 0;
+            yoloResultTab.Text = "结果";
+            // 
+            // yoloResult
+            // 
+            yoloResult.AccessibleName = "结果";
+            yoloResult.BackColor = Color.White;
+            yoloResult.BorderStyle = BorderStyle.None;
+            yoloResult.Dock = DockStyle.Fill;
+            yoloResult.Location = new Point(8, 8);
+            yoloResult.MaxLength = 0;
+            yoloResult.Multiline = true;
+            yoloResult.Name = "yoloResult";
+            yoloResult.ReadOnly = true;
+            yoloResult.ScrollBars = ScrollBars.Vertical;
+            yoloResult.Size = new Size(505, 396);
+            yoloResult.TabIndex = 0;
+            // 
+            // yoloJsonTab
+            // 
+            yoloJsonTab.BackColor = Color.White;
+            yoloJsonTab.Controls.Add(yoloJson);
+            yoloJsonTab.Location = new Point(4, 26);
+            yoloJsonTab.Name = "yoloJsonTab";
+            yoloJsonTab.Padding = new Padding(8);
+            yoloJsonTab.Size = new Size(521, 412);
+            yoloJsonTab.TabIndex = 1;
+            yoloJsonTab.Text = "JSON";
+            // 
+            // yoloJson
+            // 
+            yoloJson.AccessibleName = "JSON";
+            yoloJson.BackColor = Color.White;
+            yoloJson.BorderStyle = BorderStyle.None;
+            yoloJson.Dock = DockStyle.Fill;
+            yoloJson.Location = new Point(8, 8);
+            yoloJson.MaxLength = 0;
+            yoloJson.Multiline = true;
+            yoloJson.Name = "yoloJson";
+            yoloJson.ReadOnly = true;
+            yoloJson.ScrollBars = ScrollBars.Both;
+            yoloJson.Size = new Size(505, 396);
+            yoloJson.TabIndex = 0;
+            yoloJson.WordWrap = false;
+            // 
+            // yoloLogTab
+            // 
+            yoloLogTab.BackColor = Color.White;
+            yoloLogTab.Controls.Add(yoloLog);
+            yoloLogTab.Location = new Point(4, 26);
+            yoloLogTab.Name = "yoloLogTab";
+            yoloLogTab.Padding = new Padding(8);
+            yoloLogTab.Size = new Size(521, 412);
+            yoloLogTab.TabIndex = 2;
+            yoloLogTab.Text = "日志";
+            // 
+            // yoloLog
+            // 
+            yoloLog.AccessibleName = "日志";
+            yoloLog.BackColor = Color.White;
+            yoloLog.BorderStyle = BorderStyle.None;
+            yoloLog.Dock = DockStyle.Fill;
+            yoloLog.Location = new Point(8, 8);
+            yoloLog.MaxLength = 0;
+            yoloLog.Multiline = true;
+            yoloLog.Name = "yoloLog";
+            yoloLog.ReadOnly = true;
+            yoloLog.ScrollBars = ScrollBars.Vertical;
+            yoloLog.Size = new Size(505, 396);
+            yoloLog.TabIndex = 0;
+            // 
+            // yoloResultTools
+            // 
+            yoloResultTools.AutoSize = true;
+            yoloResultTools.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            yoloResultTools.BackColor = Color.White;
+            yoloResultTools.Controls.Add(yoloCopy);
+            yoloResultTools.Controls.Add(yoloExport);
+            yoloResultTools.Dock = DockStyle.Bottom;
+            yoloResultTools.Location = new Point(0, 442);
+            yoloResultTools.Margin = new Padding(0);
+            yoloResultTools.Name = "yoloResultTools";
+            yoloResultTools.Padding = new Padding(4);
+            yoloResultTools.Size = new Size(529, 46);
+            yoloResultTools.TabIndex = 1;
+            // 
+            // yoloCopy
+            // 
+            yoloCopy.AutoSize = true;
+            yoloCopy.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            yoloCopy.BackColor = Color.White;
+            yoloCopy.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            yoloCopy.FlatStyle = FlatStyle.Flat;
+            yoloCopy.ForeColor = Color.FromArgb(30, 41, 59);
+            yoloCopy.Location = new Point(7, 7);
+            yoloCopy.Margin = new Padding(3, 3, 5, 3);
+            yoloCopy.MinimumSize = new Size(77, 32);
+            yoloCopy.Name = "yoloCopy";
+            yoloCopy.Padding = new Padding(7, 1, 7, 1);
+            yoloCopy.Size = new Size(77, 32);
+            yoloCopy.TabIndex = 0;
+            yoloCopy.Text = "复制";
+            yoloCopy.UseVisualStyleBackColor = false;
+            yoloCopy.Click += yoloCopy_Click;
+            // 
+            // yoloExport
+            // 
+            yoloExport.AutoSize = true;
+            yoloExport.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            yoloExport.BackColor = Color.White;
+            yoloExport.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            yoloExport.FlatStyle = FlatStyle.Flat;
+            yoloExport.ForeColor = Color.FromArgb(30, 41, 59);
+            yoloExport.Location = new Point(92, 7);
+            yoloExport.Margin = new Padding(3, 3, 5, 3);
+            yoloExport.MinimumSize = new Size(77, 32);
+            yoloExport.Name = "yoloExport";
+            yoloExport.Padding = new Padding(7, 1, 7, 1);
+            yoloExport.Size = new Size(77, 32);
+            yoloExport.TabIndex = 1;
+            yoloExport.Text = "导出";
+            yoloExport.UseVisualStyleBackColor = false;
+            yoloExport.Click += yoloExport_Click;
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 17F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1093, 683);
-            Controls.Add(tabControlMain);
-            Controls.Add(menuStripMain);
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            BackColor = Color.FromArgb(243, 246, 250);
+            ClientSize = new Size(1260, 760);
+            Controls.Add(tabs);
+            Controls.Add(statusStrip);
+            Controls.Add(mainMenu);
+            ForeColor = Color.FromArgb(30, 41, 59);
             Icon = (Icon)resources.GetObject("$this.Icon");
+            MainMenuStrip = mainMenu;
+            MinimumSize = new Size(790, 580);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "CoreOCR识别（后端支持OnnxRuntime、OpenVino、TensorRT）";
-            Load += MainForm_Load;
-            groupBox1.ResumeLayout(false);
-            groupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)numericocr_instance_count).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDowncpu_mem).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownThread).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numDowncpu_threads).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numDowngpu_id).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBoxImg).EndInit();
-            groupBox2.ResumeLayout(false);
-            tabControlMain.ResumeLayout(false);
-            tabPageOcr.ResumeLayout(false);
-            tabPageOcr.PerformLayout();
-            tabPageYolo.ResumeLayout(false);
-            tabPageYolo.PerformLayout();
-            groupBoxYolo.ResumeLayout(false);
-            groupBoxYolo.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownYoloGpuId).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownYoloThreads).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownYoloConfidence).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownYoloIou).EndInit();
-            groupBoxYoloImage.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBoxYolo).EndInit();
-            menuStripMain.ResumeLayout(false);
-            menuStripMain.PerformLayout();
+            mainMenu.ResumeLayout(false);
+            mainMenu.PerformLayout();
+            statusStrip.ResumeLayout(false);
+            statusStrip.PerformLayout();
+            tabs.ResumeLayout(false);
+            ocrTab.ResumeLayout(false);
+            ocrLayout.ResumeLayout(false);
+            ocrLayout.PerformLayout();
+            ocrHeader.ResumeLayout(false);
+            ocrHeader.PerformLayout();
+            ocrSettings.ResumeLayout(false);
+            ocrSettings.PerformLayout();
+            ocrSettingsLayout.ResumeLayout(false);
+            ocrSettingsLayout.PerformLayout();
+            ((ISupportInitialize)ocrGpuId).EndInit();
+            ((ISupportInitialize)ocrRepeat).EndInit();
+            ocrToggles.ResumeLayout(false);
+            ocrToggles.PerformLayout();
+            ((ISupportInitialize)ocrThreads).EndInit();
+            ((ISupportInitialize)ocrMemory).EndInit();
+            ((ISupportInitialize)ocrInstances).EndInit();
+            ocrActions.ResumeLayout(false);
+            ocrActions.PerformLayout();
+            ocrActionButtons.ResumeLayout(false);
+            ocrSplit.Panel1.ResumeLayout(false);
+            ocrSplit.Panel2.ResumeLayout(false);
+            ((ISupportInitialize)ocrSplit).EndInit();
+            ocrSplit.ResumeLayout(false);
+            ocrContentSplit.Panel1.ResumeLayout(false);
+            ocrContentSplit.Panel1.PerformLayout();
+            ocrContentSplit.Panel2.ResumeLayout(false);
+            ocrContentSplit.Panel2.PerformLayout();
+            ((ISupportInitialize)ocrContentSplit).EndInit();
+            ocrContentSplit.ResumeLayout(false);
+            ocrPreviewArea.ResumeLayout(false);
+            ((ISupportInitialize)ocrPreview).EndInit();
+            ocrPreviewTools.ResumeLayout(false);
+            ocrPreviewTools.PerformLayout();
+            ocrResultTabs.ResumeLayout(false);
+            ocrResultTab.ResumeLayout(false);
+            ocrResultTab.PerformLayout();
+            ocrJsonTab.ResumeLayout(false);
+            ocrJsonTab.PerformLayout();
+            ocrLogTab.ResumeLayout(false);
+            ocrLogTab.PerformLayout();
+            ocrResultTools.ResumeLayout(false);
+            ocrResultTools.PerformLayout();
+            yoloTab.ResumeLayout(false);
+            yoloLayout.ResumeLayout(false);
+            yoloLayout.PerformLayout();
+            yoloHeader.ResumeLayout(false);
+            yoloHeader.PerformLayout();
+            yoloSettings.ResumeLayout(false);
+            yoloSettings.PerformLayout();
+            yoloSettingsLayout.ResumeLayout(false);
+            yoloSettingsLayout.PerformLayout();
+            ((ISupportInitialize)yoloGpuId).EndInit();
+            ((ISupportInitialize)yoloThreads).EndInit();
+            ((ISupportInitialize)yoloConfidence).EndInit();
+            ((ISupportInitialize)yoloIou).EndInit();
+            yoloActions.ResumeLayout(false);
+            yoloActions.PerformLayout();
+            yoloActionButtons.ResumeLayout(false);
+            yoloSplit.Panel1.ResumeLayout(false);
+            yoloSplit.Panel2.ResumeLayout(false);
+            ((ISupportInitialize)yoloSplit).EndInit();
+            yoloSplit.ResumeLayout(false);
+            yoloContentSplit.Panel1.ResumeLayout(false);
+            yoloContentSplit.Panel1.PerformLayout();
+            yoloContentSplit.Panel2.ResumeLayout(false);
+            yoloContentSplit.Panel2.PerformLayout();
+            ((ISupportInitialize)yoloContentSplit).EndInit();
+            yoloContentSplit.ResumeLayout(false);
+            yoloPreviewArea.ResumeLayout(false);
+            ((ISupportInitialize)yoloPreview).EndInit();
+            yoloPreviewTools.ResumeLayout(false);
+            yoloPreviewTools.PerformLayout();
+            yoloResultTabs.ResumeLayout(false);
+            yoloResultTab.ResumeLayout(false);
+            yoloResultTab.PerformLayout();
+            yoloJsonTab.ResumeLayout(false);
+            yoloJsonTab.PerformLayout();
+            yoloLogTab.ResumeLayout(false);
+            yoloLogTab.PerformLayout();
+            yoloResultTools.ResumeLayout(false);
+            yoloResultTools.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
 
-        #endregion
-
-        private Button buttonInit;
-        private Button buttonRec;
-        private TextBox textBoxResult;
-        private Button buttonGetBase64;
-        private GroupBox groupBox1;
-        private Label label2;
-        private NumericUpDown numDowngpu_id;
-        private NumericUpDown numDowncpu_threads;
-        private Label label3;
-        private PictureBox pictureBoxImg;
-        private GroupBox groupBox2;
-        private NumericUpDown numericUpDownThread;
-        private Label label5;
-        private NumericUpDown numericUpDowncpu_mem;
-        private Label label6;
-        private Button buttonDownModels;
-        private Label label7;
-        private ComboBox comboBoxModel;
-        private Button buttonFreeEngine;
-        private TabControl tabControlMain;
-        private TabPage tabPageOcr;
-        private TabPage tabPageYolo;
-        private GroupBox groupBoxYolo;
-        private Label labelYoloModel;
-        private TextBox textBoxYoloModel;
-        private Button buttonBrowseYolo;
-        private Label labelYoloType;
-        private ComboBox comboBoxYoloModelType;
-        private Label labelYoloGpu;
-        private ComboBox comboBoxYoloUseGpu;
-        private Label labelYoloGpuId;
-        private NumericUpDown numericUpDownYoloGpuId;
-        private Label labelYoloThreads;
-        private NumericUpDown numericUpDownYoloThreads;
-        private Label labelYoloConf;
-        private NumericUpDown numericUpDownYoloConfidence;
-        private Label labelYoloIou;
-        private NumericUpDown numericUpDownYoloIou;
-        private CheckBox checkBoxYoloVisualize;
-        private CheckBox checkBoxYoloLog;
-        private Button buttonYoloInit;
-        private Button buttonYoloDetect;
-        private Button buttonYoloFree;
-        private GroupBox groupBoxYoloImage;
-        private PictureBox pictureBoxYolo;
-        private TextBox textBoxYoloResult;
-        private MenuStrip menuStripMain;
-        private ToolStripMenuItem toolStripMenuItemLicense;
-        private ToolStripMenuItem toolStripMenuItemGetLicenseRequestCode;
-        private ToolStripMenuItem ToolStripMenuItemApplyGPUTrial;
-        private ToolStripMenuItem toolStripMenuItemCheckLicense;
-        private Button buttonYoloDetectTensor;
-        private CheckBox checkBoxreturnCharBoxes;
-        private CheckBox chkJson;
-        private CheckBox chkUseGpu;
-        private NumericUpDown numericocr_instance_count;
-        private Label label9;
+        private MenuStrip mainMenu;
+        private ToolStripMenuItem licenseMenu;
+        private ToolStripMenuItem licenseRequestMenu;
+        private ToolStripMenuItem licenseTrialMenu;
+        private ToolStripMenuItem licenseStatusMenu;
+        private ToolStripMenuItem toolsMenu;
+        private ToolStripMenuItem modelsMenu;
+        private ToolStripMenuItem base64Menu;
+        private ToolStripMenuItem helpMenu;
+        private ToolStripMenuItem projectMenu;
+        private ToolStripMenuItem aboutMenu;
+        private StatusStrip statusStrip;
+        private ToolStripStatusLabel configurationLabel;
+        private ToolStripStatusLabel operationLabel;
+        private ToolStripStatusLabel durationLabel;
+        private TabControl tabs;
+        private TabPage ocrTab;
+        private TableLayoutPanel ocrLayout;
+        private TableLayoutPanel ocrHeader;
+        private GroupBox ocrSettings;
+        private GroupBox ocrActions;
+        private TableLayoutPanel ocrSettingsLayout;
+        private ComboBox ocrDevice;
+        private ComboBox ocrModel;
+        private NumericUpDown ocrGpuId;
+        private NumericUpDown ocrThreads;
+        private CheckBox ocrNativeVisualization;
+        private FlowLayoutPanel ocrToggles;
+        private Label ocrSetting0A;
+        private Label ocrSetting0B;
+        private Label ocrSetting1A;
+        private Label ocrSetting1B;
+        private NumericUpDown ocrMemory;
+        private NumericUpDown ocrInstances;
+        private Label ocrSetting2A;
+        private Label ocrSetting2B;
+        private Label ocrRepeatLabel;
+        private NumericUpDown ocrRepeat;
+        private CheckBox ocrCharacterBoxes;
+        private TableLayoutPanel ocrActionButtons;
+        private Button ocrInitialize;
+        private Button ocrRelease;
+        private Button ocrOpen;
+        private Button ocrPaste;
+        private Button ocrRun;
+        private Button ocrStop;
+        private Button ocrClear;
+        private SplitContainer ocrSplit;
+        private SplitContainer ocrContentSplit;
+        private ListView ocrFiles;
+        private ColumnHeader ocrFileColumn;
+        private ColumnHeader ocrStatusColumn;
+        private FlowLayoutPanel ocrPreviewTools;
+        private Label ocrPreviewLabel;
+        private ComboBox ocrOverlay;
+        private ComboBox ocrZoom;
+        private Panel ocrPreviewArea;
+        private PictureBox ocrPreview;
+        private Label ocrPreviewHint;
+        private TabControl ocrResultTabs;
+        private TabPage ocrResultTab;
+        private TextBox ocrResult;
+        private TabPage ocrJsonTab;
+        private TextBox ocrJson;
+        private TabPage ocrLogTab;
+        private TextBox ocrLog;
+        private FlowLayoutPanel ocrResultTools;
+        private Button ocrCopy;
+        private Button ocrExport;
+        private TabPage yoloTab;
+        private TableLayoutPanel yoloLayout;
+        private TableLayoutPanel yoloHeader;
+        private GroupBox yoloSettings;
+        private GroupBox yoloActions;
+        private TableLayoutPanel yoloSettingsLayout;
+        private ComboBox yoloDevice;
+        private ComboBox yoloModel;
+        private NumericUpDown yoloGpuId;
+        private NumericUpDown yoloThreads;
+        private CheckBox yoloNativeVisualization;
+        private TextBox yoloModelFile;
+        private Label yoloModelFileLabel;
+        private Label yoloSetting1A;
+        private Label yoloSetting1B;
+        private Label yoloSetting2A;
+        private Label yoloSetting2B;
+        private NumericUpDown yoloConfidence;
+        private NumericUpDown yoloIou;
+        private Label yoloSetting3A;
+        private Label yoloSetting3B;
+        private CheckBox yoloNativeLog;
+        private CheckBox yoloTensor;
+        private TableLayoutPanel yoloActionButtons;
+        private Button yoloModelButton;
+        private Button yoloInitialize;
+        private Button yoloRelease;
+        private Button yoloOpen;
+        private Button yoloPaste;
+        private Button yoloRun;
+        private Button yoloStop;
+        private Button yoloClear;
+        private SplitContainer yoloSplit;
+        private SplitContainer yoloContentSplit;
+        private ListView yoloFiles;
+        private ColumnHeader yoloFileColumn;
+        private ColumnHeader yoloStatusColumn;
+        private FlowLayoutPanel yoloPreviewTools;
+        private Label yoloPreviewLabel;
+        private ComboBox yoloOverlay;
+        private ComboBox yoloZoom;
+        private Panel yoloPreviewArea;
+        private PictureBox yoloPreview;
+        private Label yoloPreviewHint;
+        private TabControl yoloResultTabs;
+        private TabPage yoloResultTab;
+        private TextBox yoloResult;
+        private TabPage yoloJsonTab;
+        private TextBox yoloJson;
+        private TabPage yoloLogTab;
+        private TextBox yoloLog;
+        private FlowLayoutPanel yoloResultTools;
+        private Button yoloCopy;
+        private Button yoloExport;
     }
 }

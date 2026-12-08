@@ -2,7 +2,7 @@
   <PropertyGroup>
 	  <!-- Package Identity -->
 	  <PackageId>CoreOCROnnx.SDK</PackageId>
-	  <Version>4.3.0</Version>
+	  <Version>4.3.1</Version>
 	  <Authors>PaddleOCRCore</Authors>
 	  <Company>PaddleOCRCore</Company>
 
