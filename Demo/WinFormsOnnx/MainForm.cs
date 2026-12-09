@@ -33,6 +33,7 @@ namespace WinFormsApp
         private CancellationTokenSource? batchCancellation;
         private Workspace? batchWorkspace;
         private Size yoloInputSize;
+        private string? yoloClassNamesPath;
 
         private static readonly Color SurfaceColor = Color.FromArgb(243, 246, 250);
         private static readonly Color MutedColor = Color.FromArgb(71, 85, 105);
@@ -78,8 +79,6 @@ namespace WinFormsApp
             public CheckBox? CharacterBoxes { get; init; }
             public CheckBox? NativeLog { get; init; }
             public CheckBox? Tensor { get; init; }
-            public Button? ModelButton { get; init; }
-            public TextBox? ModelFile { get; init; }
             public Control[] InitializationFields { get; set; } = [];
             public string ModelPath { get; set; } = "";
             public string? Configuration { get; set; }
@@ -484,6 +483,15 @@ namespace WinFormsApp
             }
 
             string path = yolo.ModelPath;
+            string? classNamesPath = yoloClassNamesPath;
+            if (classNamesPath != null && !File.Exists(classNamesPath))
+            {
+                yolo.Status = "类别名文件不可用";
+                UpdateState();
+                AddPageLog(yolo, $"找不到类别名文件，请重新选择：{classNamesPath}");
+                return;
+            }
+
             bool useGpu = yoloDevice.SelectedIndex == 1;
             int gpuId = (int)yoloGpuId.Value;
             int threads = (int)yoloThreads.Value;
@@ -499,7 +507,12 @@ namespace WinFormsApp
                 confidence_threshold = (float)yoloConfidence.Value,
                 iou_threshold = (float)yoloIou.Value,
                 visualize = yoloNativeVisualization.Checked,
-                enable_log = yoloNativeLog.Checked
+                enable_log = yoloNativeLog.Checked,
+                class_names_file = classNamesPath
+            }, new JsonSerializerSettings
+            {
+                NullValueHandling = NullValueHandling.Ignore,
+                StringEscapeHandling = StringEscapeHandling.EscapeNonAscii
             });
 
             BeginOperation(yolo, "正在初始化引擎…");
@@ -509,8 +522,17 @@ namespace WinFormsApp
                 {
                     if (useGpu && !OCREngine.ActivateLicenseIfExists())
                         throw new InvalidOperationException($"GPU 授权未激活，请检查 {OCREngine.ResolveLicensePath()}。{ocrService.GetError()}");
-                    if (!ocrService.YoloInitJson(path, parameters))
-                        throw new InvalidOperationException(ocrService.GetError());
+                    try
+                    {
+                        if (!ocrService.YoloInitJson(path, parameters))
+                            throw new InvalidOperationException(ocrService.GetError());
+                    }
+                    catch when (classNamesPath != null)
+                    {
+                        // The native initializer can load the detector before reading the names file.
+                        ocrService.YoloFreeEngine();
+                        throw;
+                    }
                 });
                 yoloInputSize = Size.Empty;
                 yolo.Configuration = description;
@@ -796,6 +818,22 @@ namespace WinFormsApp
                 SetYoloModel(dialog.FileName);
         }
 
+        private void yoloClassNamesButton_Click(object? sender, EventArgs e)
+        {
+            using var dialog = new OpenFileDialog
+            {
+                Filter = "类别名文件 (*.txt;*.names)|*.txt;*.names|所有文件 (*.*)|*.*",
+                FileName = yoloClassNamesPath ?? "",
+                RestoreDirectory = true
+            };
+            if (dialog.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            yoloClassNamesPath = dialog.FileName;
+            yoloClassNamesFileName.Text = Path.GetFileName(dialog.FileName);
+            workspaceToolTips.SetToolTip(yoloClassNamesFileName, dialog.FileName);
+        }
+
         #endregion
 
         #region 窗体控件事件
@@ -894,7 +932,8 @@ namespace WinFormsApp
         private void SetYoloModel(string path)
         {
             yolo.ModelPath = path;
-            yoloModelFile.Text = path;
+            yoloModelFileName.Text = Path.GetFileName(path);
+            workspaceToolTips.SetToolTip(yoloModelFileName, path);
         }
 
         private static void SetRowState(ListViewItem row, ImageInput input, string state, Color color)
@@ -1148,12 +1187,10 @@ namespace WinFormsApp
                 GpuId = yoloGpuId,
                 Threads = yoloThreads,
                 NativeVisualization = yoloNativeVisualization,
-                ModelFile = yoloModelFile,
                 Confidence = yoloConfidence,
                 Iou = yoloIou,
                 NativeLog = yoloNativeLog,
                 Tensor = yoloTensor,
-                ModelButton = yoloModelButton,
                 Initialize = yoloInitialize,
                 Release = yoloRelease,
                 Open = yoloOpen,
@@ -1173,7 +1210,7 @@ namespace WinFormsApp
                 Log = yoloLog,
                 Copy = yoloCopy,
                 Export = yoloExport,
-                InitializationFields = [yoloModel, yoloDevice, yoloModelButton, yoloGpuId, yoloThreads,
+                InitializationFields = [yoloModel, yoloDevice, yoloModelButton, yoloClassNamesButton, yoloGpuId, yoloThreads,
                     yoloNativeVisualization, yoloConfidence, yoloIou, yoloNativeLog]
             };
 

@@ -1,4 +1,4 @@
-﻿#nullable disable
+#nullable disable
 
 using System.ComponentModel;
 using System.Drawing;
@@ -97,9 +97,11 @@ namespace WinFormsApp
             yoloHeader = new TableLayoutPanel();
             yoloSettings = new GroupBox();
             yoloSettingsLayout = new TableLayoutPanel();
-            yoloModelFileLabel = new Label();
-            yoloModelFile = new TextBox();
+            yoloFileSelectors = new TableLayoutPanel();
             yoloModelButton = new Button();
+            yoloModelFileName = new Label();
+            yoloClassNamesButton = new Button();
+            yoloClassNamesFileName = new Label();
             yoloSetting1A = new Label();
             yoloModel = new ComboBox();
             yoloSetting1B = new Label();
@@ -183,6 +185,7 @@ namespace WinFormsApp
             yoloHeader.SuspendLayout();
             yoloSettings.SuspendLayout();
             yoloSettingsLayout.SuspendLayout();
+            yoloFileSelectors.SuspendLayout();
             ((ISupportInitialize)yoloGpuId).BeginInit();
             ((ISupportInitialize)yoloThreads).BeginInit();
             ((ISupportInitialize)yoloConfidence).BeginInit();
@@ -1195,9 +1198,7 @@ namespace WinFormsApp
             yoloSettingsLayout.ColumnStyles.Add(new ColumnStyle());
             yoloSettingsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 48F));
             yoloSettingsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 138F));
-            yoloSettingsLayout.Controls.Add(yoloModelFileLabel, 0, 0);
-            yoloSettingsLayout.Controls.Add(yoloModelFile, 1, 0);
-            yoloSettingsLayout.Controls.Add(yoloModelButton, 4, 0);
+            yoloSettingsLayout.Controls.Add(yoloFileSelectors, 0, 0);
             yoloSettingsLayout.Controls.Add(yoloSetting1A, 0, 1);
             yoloSettingsLayout.Controls.Add(yoloModel, 1, 1);
             yoloSettingsLayout.Controls.Add(yoloSetting1B, 2, 1);
@@ -1225,48 +1226,87 @@ namespace WinFormsApp
             yoloSettingsLayout.Size = new Size(721, 131);
             yoloSettingsLayout.TabIndex = 0;
             // 
-            // yoloModelFileLabel
-            // 
-            yoloModelFileLabel.Anchor = AnchorStyles.Right;
-            yoloModelFileLabel.AutoSize = true;
-            yoloModelFileLabel.ForeColor = Color.FromArgb(71, 85, 105);
-            yoloModelFileLabel.Location = new Point(4, 9);
-            yoloModelFileLabel.Margin = new Padding(4, 0, 8, 0);
-            yoloModelFileLabel.Name = "yoloModelFileLabel";
-            yoloModelFileLabel.Size = new Size(74, 17);
-            yoloModelFileLabel.TabIndex = 0;
-            yoloModelFileLabel.Text = "ONNX 文件";
-            yoloModelFileLabel.TextAlign = ContentAlignment.MiddleRight;
-            // 
-            // yoloModelFile
-            // 
-            yoloModelFile.AccessibleName = "YOLO 模型文件";
-            yoloModelFile.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            yoloSettingsLayout.SetColumnSpan(yoloModelFile, 3);
-            yoloModelFile.Location = new Point(89, 6);
-            yoloModelFile.Margin = new Padding(3, 4, 4, 4);
-            yoloModelFile.Name = "yoloModelFile";
-            yoloModelFile.ReadOnly = true;
-            yoloModelFile.Size = new Size(490, 23);
-            yoloModelFile.TabIndex = 1;
-            // 
+            // yoloFileSelectors
+            //
+            yoloSettingsLayout.SetColumnSpan(yoloFileSelectors, 5);
+            yoloFileSelectors.AutoSize = true;
+            yoloFileSelectors.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            yoloFileSelectors.ColumnCount = 4;
+            yoloFileSelectors.ColumnStyles.Add(new ColumnStyle());
+            yoloFileSelectors.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            yoloFileSelectors.ColumnStyles.Add(new ColumnStyle());
+            yoloFileSelectors.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            yoloFileSelectors.Controls.Add(yoloModelButton, 0, 0);
+            yoloFileSelectors.Controls.Add(yoloModelFileName, 1, 0);
+            yoloFileSelectors.Controls.Add(yoloClassNamesButton, 2, 0);
+            yoloFileSelectors.Controls.Add(yoloClassNamesFileName, 3, 0);
+            yoloFileSelectors.Dock = DockStyle.Fill;
+            yoloFileSelectors.Margin = new Padding(0);
+            yoloFileSelectors.Name = "yoloFileSelectors";
+            yoloFileSelectors.RowCount = 1;
+            yoloFileSelectors.RowStyles.Add(new RowStyle());
+            yoloFileSelectors.TabIndex = 0;
+            //
             // yoloModelButton
-            // 
+            //
             yoloModelButton.BackColor = Color.FromArgb(248, 250, 252);
+            yoloModelButton.AutoSize = true;
+            yoloModelButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             yoloModelButton.Dock = DockStyle.Fill;
             yoloModelButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
             yoloModelButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(219, 234, 254);
             yoloModelButton.FlatAppearance.MouseOverBackColor = Color.FromArgb(239, 246, 255);
             yoloModelButton.FlatStyle = FlatStyle.Flat;
             yoloModelButton.ForeColor = Color.FromArgb(30, 41, 59);
-            yoloModelButton.Location = new Point(586, 3);
+            yoloModelButton.MinimumSize = new Size(88, 28);
             yoloModelButton.Name = "yoloModelButton";
-            yoloModelButton.Size = new Size(132, 30);
-            yoloModelButton.TabIndex = 2;
+            yoloModelButton.Padding = new Padding(5, 0, 5, 0);
+            yoloModelButton.TabIndex = 0;
             yoloModelButton.Text = "选择模型";
             yoloModelButton.UseVisualStyleBackColor = false;
             yoloModelButton.Click += yoloModelButton_Click;
-            // 
+            //
+            // yoloModelFileName
+            //
+            yoloModelFileName.AccessibleName = "已选 YOLO 模型文件";
+            yoloModelFileName.AutoEllipsis = true;
+            yoloModelFileName.Dock = DockStyle.Fill;
+            yoloModelFileName.Margin = new Padding(4, 0, 10, 0);
+            yoloModelFileName.Name = "yoloModelFileName";
+            yoloModelFileName.Text = "未选择";
+            yoloModelFileName.TextAlign = ContentAlignment.MiddleLeft;
+            yoloModelFileName.UseMnemonic = false;
+            //
+            // yoloClassNamesButton
+            //
+            yoloClassNamesButton.AutoSize = true;
+            yoloClassNamesButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            yoloClassNamesButton.BackColor = Color.FromArgb(248, 250, 252);
+            yoloClassNamesButton.Dock = DockStyle.Fill;
+            yoloClassNamesButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            yoloClassNamesButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(219, 234, 254);
+            yoloClassNamesButton.FlatAppearance.MouseOverBackColor = Color.FromArgb(239, 246, 255);
+            yoloClassNamesButton.FlatStyle = FlatStyle.Flat;
+            yoloClassNamesButton.ForeColor = Color.FromArgb(30, 41, 59);
+            yoloClassNamesButton.MinimumSize = new Size(112, 28);
+            yoloClassNamesButton.Name = "yoloClassNamesButton";
+            yoloClassNamesButton.Padding = new Padding(5, 0, 5, 0);
+            yoloClassNamesButton.TabIndex = 1;
+            yoloClassNamesButton.Text = "选择类别名文件";
+            yoloClassNamesButton.UseVisualStyleBackColor = false;
+            yoloClassNamesButton.Click += yoloClassNamesButton_Click;
+            //
+            // yoloClassNamesFileName
+            //
+            yoloClassNamesFileName.AccessibleName = "已选类别名文件";
+            yoloClassNamesFileName.AutoEllipsis = true;
+            yoloClassNamesFileName.Dock = DockStyle.Fill;
+            yoloClassNamesFileName.Margin = new Padding(4, 0, 4, 0);
+            yoloClassNamesFileName.Name = "yoloClassNamesFileName";
+            yoloClassNamesFileName.Text = "未选择";
+            yoloClassNamesFileName.TextAlign = ContentAlignment.MiddleLeft;
+            yoloClassNamesFileName.UseMnemonic = false;
+            //
             // yoloSetting1A
             // 
             yoloSetting1A.Anchor = AnchorStyles.Right;
@@ -2014,6 +2054,8 @@ namespace WinFormsApp
             yoloHeader.PerformLayout();
             yoloSettings.ResumeLayout(false);
             yoloSettings.PerformLayout();
+            yoloFileSelectors.ResumeLayout(false);
+            yoloFileSelectors.PerformLayout();
             yoloSettingsLayout.ResumeLayout(false);
             yoloSettingsLayout.PerformLayout();
             ((ISupportInitialize)yoloGpuId).EndInit();
@@ -2130,8 +2172,10 @@ namespace WinFormsApp
         private NumericUpDown yoloGpuId;
         private NumericUpDown yoloThreads;
         private CheckBox yoloNativeVisualization;
-        private TextBox yoloModelFile;
-        private Label yoloModelFileLabel;
+        private TableLayoutPanel yoloFileSelectors;
+        private Label yoloModelFileName;
+        private Button yoloClassNamesButton;
+        private Label yoloClassNamesFileName;
         private Label yoloSetting1A;
         private Label yoloSetting1B;
         private Label yoloSetting2A;
